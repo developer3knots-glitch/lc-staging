@@ -10,13 +10,16 @@
     var INBOX_LOAD_MIN_MS = 2500;
 
     /**
-     * Inbox HTTP is a rare fallback — while WS is live, local patches own the list.
-     * Pass force=true only for: missing row, transfer/takeover, tab/search, long reconnect.
+     * Inbox HTTP is boot/tab/search/reconnect only — never from WS event handlers.
+     * Returning / reopen / messages must upsert locally (zero delay, zero poll).
      */
 
     function scheduleInboxRefresh(delayMs, force) {
-        if (!force && typeof isRealtimeWsLive === 'function' && isRealtimeWsLive()) {
-            return;
+        // While WS is healthy, ignore deferred inbox HTTP entirely (no polling, no lag).
+        if (typeof isRealtimeWsLive === 'function' && isRealtimeWsLive()) {
+            if (!force) return;
+            // force + WS live: only allow long-reconnect hydrate (caller checks age).
+            if ((Date.now() - (inboxLoadedAt || 0)) < 25000) return;
         }
         if (inboxRefreshTimer) clearTimeout(inboxRefreshTimer);
         inboxRefreshTimer = setTimeout(function () {

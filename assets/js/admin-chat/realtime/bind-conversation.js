@@ -5,7 +5,8 @@
 realtimeClient.on('conversation.updated', function (payload) {
             var cid = parseInt(payload && payload.conversation_id, 10) || 0;
             if (payload && (payload.transferred || payload.taken_over)) {
-                scheduleInboxRefresh(400, true);
+                // Local patch only — never HTTP-refresh inbox on WS frames.
+                upsertInboxRowFromRealtime(payload);
             }
             if (payload && payload.status === 'closed' && cid) {
                 if (isStaleAdminClose(cid, payload)) {
@@ -73,6 +74,7 @@ realtimeClient.on('conversation.updated', function (payload) {
                 }
                 // After visitor close, ignore plain waiting frames (no reopened_by).
                 // Those were flipping Closed → Unassigned while visitor already saw ended.
+                // Exception: row already purged from All — still allow waiting so returning lands.
                 if (payload.status === 'waiting' && !visitorResume
                     && (prevWait === 'closed' || (selectedId === cid && uiLooksClosedForSelected()))) {
                     return;
@@ -85,6 +87,9 @@ realtimeClient.on('conversation.updated', function (payload) {
                     fromReopen: visitorResume,
                     message_id: payload.message_id || (payload.message && payload.message.id) || 0
                 });
+                if (!inboxHasConversation(cid)) {
+                    upsertInboxRowFromRealtime(payload);
+                }
                 return;
             }
             if (selectedId && cid === selectedId) {

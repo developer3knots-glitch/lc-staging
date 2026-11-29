@@ -87,7 +87,10 @@ realtimeClient.on('visitor.presence', function (payload) {
             }
             var cid = parseInt(payload && payload.conversation_id, 10) || 0;
             if (cid) {
-                scheduleInboxRefresh(400, true);
+                upsertInboxRowFromRealtime(Object.assign({}, payload || {}, {
+                    conversation_id: cid,
+                    status: 'active'
+                }));
             }
         });
         

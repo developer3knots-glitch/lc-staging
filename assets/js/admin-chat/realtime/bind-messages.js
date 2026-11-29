@@ -34,7 +34,10 @@ realtimeClient.on('message.new', function (payload) {
             }
             if (cid && msg && isLiveAgentJoinMessage(cid, msg)) {
                 applyAgentRejoinLocally(cid, msg);
-            } else if (cid && msg && (isContinueSystemMessage(msg) || (msg.sender_type === 'visitor' && conversationRowStatus(cid) === 'closed'))) {
+            } else if (cid && msg && (isContinueSystemMessage(msg)
+                    || (msg.sender_type === 'visitor'
+                        && (conversationRowStatus(cid) === 'closed' || !inboxHasConversation(cid))))) {
+                // Purged closed row must still reopen instantly (returning visitor).
                 applyConversationWaitingLocally(cid, {
                     force: true,
                     fromReopen: !!isContinueSystemMessage(msg),
@@ -42,10 +45,38 @@ realtimeClient.on('message.new', function (payload) {
                     last_message: msg.message || undefined,
                     last_message_at: msg.created_at || undefined
                 });
+                if (!inboxHasConversation(cid)) {
+                    upsertInboxRowFromRealtime({
+                        conversation_id: cid,
+                        status: 'waiting',
+                        agent_id: 0,
+                        message: msg,
+                        visitor_presence: payload && payload.visitor_presence,
+                        is_returning: payload && payload.is_returning,
+                        visitor_name: payload && (payload.visitor_name || payload.name),
+                        visitor_uid: payload && payload.visitor_uid,
+                        visitor_id: payload && payload.visitor_id
+                    });
+                }
             } else {
                 applyCloseFromRealtimeMessage(cid, msg);
             }
-            if (cid && patchInboxRowActivity(cid, msg)) {
+            if (cid && !patchInboxRowActivity(cid, msg)) {
+                // Row missing — seed from WS, never HTTP-poll the inbox.
+                if (msg && (msg.sender_type === 'visitor' || isContinueSystemMessage(msg))) {
+                    upsertInboxRowFromRealtime({
+                        conversation_id: cid,
+                        status: 'waiting',
+                        agent_id: 0,
+                        message: msg,
+                        visitor_presence: payload && payload.visitor_presence,
+                        is_returning: payload && payload.is_returning,
+                        visitor_name: payload && (payload.visitor_name || payload.name)
+                    });
+                    patchInboxRowActivity(cid, msg);
+                }
+            }
+            if (cid && inboxHasConversation(cid)) {
                 if (msg && (isPresenceLogText(msg.message) || isInactivityNotice(msg))) {
                     return;
                 }
@@ -58,9 +89,7 @@ realtimeClient.on('message.new', function (payload) {
                         : ('msg:' + (msg && msg.id ? msg.id : cid));
                     playIncomingSound(otherEvent, otherKey);
                 }
-                return;
             }
-            // Incomplete frame: local handlers already cover list — no inbox HTTP.
         });
         // Proven staff-room path (same as notes) — supervisors get agent replies here
         realtimeClient.on('staff.message', function (payload) {
