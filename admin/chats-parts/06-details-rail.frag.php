@@ -1,4 +1,4 @@
-﻿        <div class="lc-details-backdrop" id="lc-details-backdrop" hidden></div>
+        <div class="lc-details-backdrop" id="lc-details-backdrop" hidden></div>
         <aside class="lc-chat-details lc-details-rail" id="lc-chat-details" aria-label="Customer details">
             <div class="lc-chat-details-empty" id="lc-chat-details-empty">
                 <i class="ti ti-user-circle"></i>
@@ -41,6 +41,7 @@
                         <i class="ti ti-mail"></i> Email chat to customer
                     </button>
                 </div>
+
                 <div class="lc-details-contact" id="lc-details-contact" data-rail-section="contact">
                     <h4 class="lc-details-contact-title">Contact</h4>
                     <label class="lc-details-contact-label" for="lc-details-name-input" data-rail-field="name">Name</label>

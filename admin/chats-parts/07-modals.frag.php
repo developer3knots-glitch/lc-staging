@@ -1,4 +1,4 @@
-﻿<div class="lc-ip-modal" id="lc-ip-modal" hidden aria-hidden="true">
+<div class="lc-ip-modal" id="lc-ip-modal" hidden aria-hidden="true">
     <div class="lc-ip-modal-backdrop" id="lc-ip-modal-backdrop"></div>
     <div class="lc-ip-modal-card" role="dialog" aria-modal="true" aria-labelledby="lc-ip-modal-title">
         <div class="lc-ip-modal-icon" id="lc-ip-modal-icon"><i class="ti ti-ban"></i></div>
@@ -10,6 +10,7 @@
         </div>
     </div>
 </div>
+
 <div class="lc-canned-modal" id="lc-canned-create" hidden>
     <div class="lc-canned-modal-backdrop" id="lc-canned-create-backdrop"></div>
     <div class="lc-canned-modal-card" role="dialog" aria-modal="true" aria-labelledby="lc-canned-create-title">
@@ -39,6 +40,3 @@
         </div>
     </div>
 </div>
-
-<?php require __DIR__ . '/includes/force-read-blue.php'; ?>
-<?php require __DIR__ . '/includes/footer.php'; ?>

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once __DIR__ . '/../includes/auth.php';
 $agent = lc_require_auth();
 $selectedId = (int) ($_GET['id'] ?? 0);

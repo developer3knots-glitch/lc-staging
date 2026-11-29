@@ -1,4 +1,4 @@
-﻿                <div class="lc-chat-compose lc-chat-compose-pro" id="lc-chat-compose">
+                <div class="lc-chat-compose lc-chat-compose-pro" id="lc-chat-compose">
                     <div class="lc-canned-hash-picker" id="lc-canned-hash-picker" hidden role="listbox" aria-label="Canned response shortcuts">
                         <div class="lc-canned-hash-list" id="lc-canned-hash-list"></div>
                         <div class="lc-canned-hash-foot">
@@ -37,13 +37,13 @@
                         <div class="lc-chat-compose-inner">
                             <button type="button" class="lc-chat-attach-btn" id="lc-compose-emoji" title="Emoji" aria-label="Insert emoji" aria-expanded="false" aria-controls="lc-compose-emoji-picker"><i class="ti ti-mood-smile"></i></button>
                             <div class="lc-react-picker is-emoji-panel" id="lc-compose-emoji-picker" hidden></div>
-                            <button type="button" class="lc-chat-attach-btn" id="lc-attach-file" title="Attach files (images, PDF, Word, Excelâ€¦)" aria-label="Attach file"><i class="ti ti-paperclip"></i></button>
-                            <textarea id="lc-reply-input" rows="4" placeholder="Type a messageâ€¦"></textarea>
+                            <button type="button" class="lc-chat-attach-btn" id="lc-attach-file" title="Attach files (images, PDF, Word, Excel…)" aria-label="Attach file"><i class="ti ti-paperclip"></i></button>
+                            <textarea id="lc-reply-input" rows="4" placeholder="Type a message…"></textarea>
                             <button type="button" class="lc-chat-send-btn" id="lc-send-reply" title="Send message"><i class="ti ti-send"></i></button>
                             <input type="file" id="lc-file-input" accept="<?= lc_sanitize(lc_attachment_file_accept()) ?>" hidden>
                         </div>
                         <div class="lc-compose-footer">
-                            <p class="lc-chat-compose-hint"><kbd>Enter</kbd> send Â· <kbd>Shift+Enter</kbd> new line Â· <kbd>#</kbd> canned</p>
+                            <p class="lc-chat-compose-hint"><kbd>Enter</kbd> send · <kbd>Shift+Enter</kbd> new line · <kbd>#</kbd> canned</p>
                         </div>
                     </div>
                 </div>
