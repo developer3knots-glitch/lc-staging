@@ -5,6 +5,7 @@
     function closeCannedHashPicker() {
         if (!cannedHashPicker) return;
         cannedHashPicker.hidden = true;
+        cannedHashPicker.removeAttribute('style');
         if (cannedHashSearch) cannedHashSearch.value = '';
         if (cannedHashList) cannedHashList.innerHTML = '';
         cannedHashActiveIdx = -1;

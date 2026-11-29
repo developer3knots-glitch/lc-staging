@@ -183,4 +183,19 @@ body.lc-page-chats .lc-canned-hash-picker {
     border-radius: 10px;
     box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
     overflow: hidden;
-@import url("./60-admin-premium-xtra.css");
+}
+
+/* display:flex above beats UA [hidden] — force hide until opened */
+body.lc-page-chats .lc-canned-hash-picker[hidden] {
+    display: none !important;
+}
+
+body.lc-page-chats .lc-canned-hash-picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    background: #fffbeb;
+}

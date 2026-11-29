@@ -2,6 +2,7 @@
  * admin-chat/49-wire-events.js — DOM event wiring + boot open
  */
     bindDetailsAccordions();
+    try { closeCannedHashPicker(); } catch (eHashClose) {}
     loadConversations(true);
     resetPollTimers();
     initAgentRealtime();
