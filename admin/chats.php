@@ -12,7 +12,7 @@ require __DIR__ . '/includes/header.php';
 
 <div class="lc-chats-pro">
     <div class="lc-chat-layout lc-chat-layout-pro lc-chat-desk" id="lc-chat-app" data-agent-id="<?= (int)$agent['id'] ?>" data-agent-role="<?= lc_sanitize($agent['role']) ?>" data-selected="<?= $selectedId ?>">
-﻿        <aside class="lc-chat-list lc-chat-inbox-pro">
+        <aside class="lc-chat-list lc-chat-inbox-pro">
             <div class="lc-chat-inbox-head">
                 <div class="lc-chat-inbox-title">
                     <strong>Chats</strong>

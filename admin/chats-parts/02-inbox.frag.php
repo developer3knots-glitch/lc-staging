@@ -1,4 +1,4 @@
-﻿        <aside class="lc-chat-list lc-chat-inbox-pro">
+        <aside class="lc-chat-list lc-chat-inbox-pro">
             <div class="lc-chat-inbox-head">
                 <div class="lc-chat-inbox-title">
                     <strong>Chats</strong>

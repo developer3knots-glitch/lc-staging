@@ -35,7 +35,8 @@ function buildOne(entry) {
   let body = '';
   let first = true;
   for (const f of use) {
-    const chunk = fs.readFileSync(path.join(dir, f), 'utf8');
+    // Strip UTF-8 BOM — mid-document BOM breaks HTML layout grids.
+    let chunk = fs.readFileSync(path.join(dir, f), 'utf8').replace(/^\uFEFF/, '').replace(/\uFEFF/g, '');
     if (first) {
       first = false;
       if (/^\s*<\?php/i.test(chunk)) {
@@ -49,7 +50,7 @@ function buildOne(entry) {
     }
     if (!body.endsWith('\n')) body += '\n';
   }
-  fs.writeFileSync(abs, body);
+  fs.writeFileSync(abs, body.replace(/^\uFEFF/, '').replace(/\uFEFF/g, ''));
   console.log('built', entry, 'lines', body.split(/\n/).length, 'from', use.length);
   return true;
 }
