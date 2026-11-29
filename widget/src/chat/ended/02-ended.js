@@ -77,6 +77,9 @@
         // Watermark + grace: late chat.closed retries must not re-soft-close.
         var reopenMid = parseInt(data && (data.message_id || (data.message && data.message.id)), 10) || 0;
         noteVisitorThreadReopened(reopenMid);
+        // Connecting again — drop stale "Visitor closed…" / agent close lines so
+        // they do not sit under the waiting bar as sliced duplicate system rows.
+        try { dropTranscriptCloseLines({ onlyStale: true }); } catch (eDropClose) {}
         showChatView();
         if (opts.fromAgentReopen) {
             try { ensureChatMaximized({ silenceFlow: true, focusComposeOnOpen: true }); } catch (eMaxRe) {}

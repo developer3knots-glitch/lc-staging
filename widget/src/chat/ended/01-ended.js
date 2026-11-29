@@ -59,7 +59,7 @@
             // A later real close (higher id) belongs under the rejoin.
             if (closeId > 0 && joinId > 0 && closeId > joinId) continue;
             var closeTxt = String(nodes[i].textContent || '').replace(/\s+/g, ' ').trim();
-            if (/closed the chat|chat closed by agent|closed the live chat/i.test(closeTxt) && nodes[i].parentNode) {
+            if (isTranscriptCloseSystemMessage(closeTxt) && nodes[i].parentNode) {
                 nodes[i].parentNode.removeChild(nodes[i]);
             }
         }

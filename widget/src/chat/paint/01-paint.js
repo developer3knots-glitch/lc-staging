@@ -44,6 +44,7 @@
         if (isAdminOnlySystemMessage(m)) {
             return;
         }
+        if (shouldSkipStaleCloseSystemMessage(m)) return;
         // Never show ticket / internal transfer notes to the visitor
         if (m.sender_type === 'system' && /transferred this chat/i.test(String(m.message || ''))) {
             var transferText = String(m.message || '').trim();

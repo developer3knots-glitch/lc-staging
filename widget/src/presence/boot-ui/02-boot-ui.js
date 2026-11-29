@@ -12,7 +12,7 @@
         var link = document.createElement('link');
         link.id = 'lc-widget-styles';
         link.rel = 'stylesheet';
-        link.href = siteUrl + '/assets/css/widget-premium.css?v=79';
+        link.href = siteUrl + '/assets/css/widget-premium.css?v=80';
         link.onload = markWidgetStylesReady;
         link.onerror = markWidgetStylesReady;
         document.head.appendChild(link);

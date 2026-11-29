@@ -122,14 +122,21 @@
 }
 #lc-panel.lcw-theme-light.lcw-chat-active .lcw-system {
     align-self: center;
-    max-width: 92%;
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: min(92%, 100%);
     background: transparent;
     border: none;
     border-radius: 0;
     font-size: 0.74rem;
     line-height: 1.45;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
     text-align: center;
     padding: 0.35rem 0.5rem;
+    animation: none;
+    transform: none;
 }
 #lc-panel.lcw-theme-light.lcw-chat-active .lcw-msg-row {
     max-width: 90%;

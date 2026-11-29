@@ -1,6 +1,12 @@
 /**
  * chat/agent-state.js — Agent join/leave/waiting header state
  */
+    function isVisitorCloseSystemMessage(text) {
+        var t = String(text || '').replace(/\s+/g, ' ').trim();
+        // "{Name} closed the live chat." OR "Visitor closed the live chat."
+        return /closed the live chat/i.test(t);
+    }
+
     function isAgentCloseSystemMessage(text) {
         var t = String(text || '').replace(/\s+/g, ' ').trim();
         if (!t) return false;
@@ -10,6 +16,47 @@
             || /left the page — chat closed/i.test(t)
             || /^IP blocked/i.test(t)
             || /chat moved to history/i.test(t);
+    }
+
+    function isTranscriptCloseSystemMessage(text) {
+        return isVisitorCloseSystemMessage(text) || isAgentCloseSystemMessage(text);
+    }
+
+    function shouldSkipStaleCloseSystemMessage(m) {
+        if (!m || m.sender_type !== 'system' || !isTranscriptCloseSystemMessage(m.message || '')) {
+            return false;
+        }
+        var closePaintId = parseInt(m.id, 10) || 0;
+        // Open/connecting after continue — skip closes at/below reopen watermark.
+        // Resume-draft and soft-closed transcripts still keep their close line.
+        if (!chatClosed && !resumeDraft
+            && closePaintId > 0 && closePaintId <= (ignoreClosedBelowMsgId || 0)) {
+            return true;
+        }
+        var closeNorm = String(m.message || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        var existingSys = document.querySelectorAll('#lc-panel-messages .lcw-msg.lcw-system');
+        for (var esi = 0; esi < existingSys.length; esi++) {
+            var exTxt = String(existingSys[esi].textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+            if (exTxt === closeNorm) return true;
+        }
+        return false;
+    }
+
+    function dropTranscriptCloseLines(opts) {
+        opts = opts || {};
+        var box = document.getElementById('lc-panel-messages');
+        if (!box) return;
+        var nodes = box.querySelectorAll('.lcw-msg.lcw-system');
+        for (var i = nodes.length - 1; i >= 0; i--) {
+            var closeTxt = String(nodes[i].textContent || '').replace(/\s+/g, ' ').trim();
+            if (!isTranscriptCloseSystemMessage(closeTxt)) continue;
+            var closeId = parseInt(nodes[i].getAttribute('data-msg-id'), 10) || 0;
+            // Keep a brand-new close that arrived after the continue watermark.
+            if (opts.onlyStale !== false && closeId > 0 && closeId > (ignoreClosedBelowMsgId || 0)) {
+                continue;
+            }
+            if (nodes[i].parentNode) nodes[i].parentNode.removeChild(nodes[i]);
+        }
     }
 
     function isAgentJoinMessage(m) {
