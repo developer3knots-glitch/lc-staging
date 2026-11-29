@@ -25,7 +25,7 @@ function lc_realtime_publish_chat_transfer(int $conversationId, int $targetAgent
     lc_realtime_defer(static function () use ($conversationId, $targetAgentId, $name, $extra): void {
         try {
             if (!function_exists('lc_web_push_on_transfer')) {
-                $file = __DIR__ . '/web-push.php';
+                $file = __DIR__ . '/../web-push.php';
                 if (is_file($file)) {
                     require_once $file;
                 }

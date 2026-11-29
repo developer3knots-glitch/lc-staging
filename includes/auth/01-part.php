@@ -115,7 +115,7 @@ function lc_login_agent(string $email, string $password): bool
     $_SESSION['agent_role'] = $agent['role'];
     $_SESSION['lc_login_banner'] = bin2hex(random_bytes(8));
     if (!function_exists('lc_web_push_clear_old_subscriptions')) {
-        $pushFile = __DIR__ . '/web-push.php';
+        $pushFile = __DIR__ . '/../web-push.php';
         if (is_file($pushFile)) {
             require_once $pushFile;
         }
@@ -178,7 +178,7 @@ function lc_admin_auto_merge_same_ip_once(): void
         return;
     }
     $done = true;
-    $path = __DIR__ . '/ip-resume.php';
+    $path = __DIR__ . '/../ip-resume.php';
     if (!is_file($path)) {
         return;
     }

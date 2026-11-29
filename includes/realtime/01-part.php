@@ -8,7 +8,7 @@ function lc_realtime_local_config(): ?array
         return $cache;
     }
     $loaded = true;
-    $path = __DIR__ . '/config.realtime.local.php';
+    $path = __DIR__ . '/../config.realtime.local.php';
     if (!is_file($path)) {
         $cache = null;
 

@@ -65,7 +65,7 @@ function lc_web_push_ensure_schema(): void
     }
     $done = true;
     if (!function_exists('lc_db')) {
-        require_once __DIR__ . '/db.php';
+        require_once __DIR__ . '/../db.php';
     }
     try {
         lc_db()->exec('

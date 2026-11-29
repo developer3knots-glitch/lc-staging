@@ -117,7 +117,7 @@ function lc_realtime_publish_traffic(int $brandId, string $presence, array $extr
     lc_realtime_defer(static function () use ($brandId, $presence, $extra): void {
         try {
             if (!function_exists('lc_web_push_on_traffic')) {
-                $file = __DIR__ . '/web-push.php';
+                $file = __DIR__ . '/../web-push.php';
                 if (is_file($file)) {
                     require_once $file;
                 }

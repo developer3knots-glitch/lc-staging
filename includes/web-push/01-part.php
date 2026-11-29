@@ -71,7 +71,7 @@ function lc_web_push_uncompressed_public($key): string
 
 function lc_web_push_keys_path(): string
 {
-    return __DIR__ . '/vapid-keys.local.php';
+    return __DIR__ . '/../vapid-keys.local.php';
 }
 
 function lc_web_push_keys(): ?array

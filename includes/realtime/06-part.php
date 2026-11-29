@@ -143,7 +143,7 @@ function lc_realtime_publish_message(int $conversationId, int $messageId, array 
         }
         try {
             if (!function_exists('lc_web_push_on_visitor_message')) {
-                $file = __DIR__ . '/web-push.php';
+                $file = __DIR__ . '/../web-push.php';
                 if (is_file($file)) {
                     require_once $file;
                 }
