@@ -128,6 +128,7 @@
         // Cancelled automatically if the user re-opens (bumpPresenceEpoch).
         function reassertMin() {
             if (epoch !== presenceEpoch) return;
+            if (siteLeaveSent) return;
             if (isChatPanelOpen()) return;
             // No force_status here — avoids duplicate "Visitor minimized…" transcript lines.
             reportEngagementPresence(false, true, {

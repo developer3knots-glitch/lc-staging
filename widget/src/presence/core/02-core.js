@@ -126,7 +126,8 @@
                 window_focused: fields.window_focused ? 1 : 0,
                 status: local.status,
                 from_status: fromStatus || '',
-                left_site: fields.left_site ? 1 : 0,
+                left_site: (local.status === 'left' || fields.left_site) ? 1 : 0,
+                left_reason: local.left_reason || fields.left_reason || '',
                 presence_ts: ts || nextPresenceTs(),
                 public_ipv4: publicIpv4,
                 event: 'presence'
@@ -134,8 +135,17 @@
             if (!payload.conversation_id) {
                 delete payload.conversation_id;
             }
+            if (!payload.left_reason) {
+                delete payload.left_reason;
+            }
             var body = JSON.stringify(payload);
             var endpoint = siteUrl + '/api/visitor-presence.php';
+            // Beacon first on unload/Left — more reliable than fetch during teardown.
+            if (useBeacon && navigator.sendBeacon) {
+                try {
+                    navigator.sendBeacon(endpoint, new Blob([body], { type: 'text/plain' }));
+                } catch (err2) {}
+            }
             try {
                 fetch(endpoint, {
                     method: 'POST',
@@ -144,11 +154,6 @@
                     keepalive: true
                 }).catch(function () {});
             } catch (err) {}
-            if (useBeacon && navigator.sendBeacon) {
-                try {
-                    navigator.sendBeacon(endpoint, new Blob([body], { type: 'text/plain' }));
-                } catch (err2) {}
-            }
         }
 
         function presenceKey(fields) {
@@ -168,8 +173,12 @@
                     }
                 }
             }
-            if (!fields.left_site && typeof document !== 'undefined' && document.visibilityState !== 'hidden') {
-                siteLeaveSent = false;
+            var nextStatusPreview = localPresencePayload(fields, 1).status;
+            var shippingLeft = nextStatusPreview === 'left' || !!fields.left_site;
+            // Zero-tolerance: after Left stamp, never overwrite with Active/Minimized/Away.
+            // Only emitPresenceBackOnTab / Active clear siteLeaveSent deliberately.
+            if (siteLeaveSent && !shippingLeft) {
+                return;
             }
             var ts = nextPresenceTs();
             var fromStatus = lastReportedStatus || '';
@@ -191,7 +200,8 @@
                 kickVisitorRealtimeForPresence();
                 schedulePresenceWsRetry();
             }
-            if (useBeacon) {
+            // Always HTTP+beacon for Left — WS often dies before the frame lands.
+            if (useBeacon || shippingLeft) {
                 persistPresenceHttp(fields, true, ts, fromStatus);
             }
             lastReportedStatus = nextStatus;

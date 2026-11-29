@@ -5,6 +5,7 @@
  * Launcher-only (minimized) never reports Tab — stays Minimized.
  */
         function emitPresenceTabChange(forceSend) {
+            // Never paint Tab after Left website — unload/close owns the stamp.
             if (siteLeaveSent) return;
             if (!isChatPanelOpen()) {
                 emitPresenceMinimized(forceSend);

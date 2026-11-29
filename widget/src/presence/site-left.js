@@ -24,6 +24,10 @@
         /** pagehide / beforeunload router — same-site | site-left | tab-closed */
         function onPageUnload(e) {
             if (e && e.persisted) return;
+            // Reload must NOT stamp Left website (visitor is coming right back).
+            if (typeof isReloadNavigation === 'function' && isReloadNavigation()) {
+                return;
+            }
             if (isSiteNavigation()) {
                 handleSameSitePageLeave();
                 return;
@@ -32,6 +36,7 @@
                 emitPresenceSiteLeft();
                 return;
             }
+            // Window/tab close → Left website (tab_closed reason). Zero tolerance.
             emitPresenceTabClosed();
         }
 
@@ -41,3 +46,9 @@
 
         window.addEventListener('pagehide', onPageUnload);
         window.addEventListener('beforeunload', onPageUnload);
+        // Chromium lifecycle: freeze can beat pagehide on some discards.
+        if (typeof document !== 'undefined' && document.addEventListener) {
+            document.addEventListener('freeze', function () {
+                onPageUnload({ persisted: false });
+            });
+        }

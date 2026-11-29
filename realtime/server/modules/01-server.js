@@ -54,19 +54,29 @@ const visitorSse = new Map();
 const visitorMsgAcks = new Map();
 /** Last message.new publish — exposed on /health for live debugging */
 let lastMessageNew = null;
-const REALTIME_BUILD = 35;
+const REALTIME_BUILD = 36;
 /** Optional PHP visitor-ack bridge (e.g. http://127.0.0.1/api/visitor-ack.php or full https URL). */
 const VISITOR_ACK_URL = String(process.env.LC_VISITOR_ACK_URL || '').trim();
 /** Browser never POSTs visitor-send. Node saves the row, then replies on the same socket. */
 const VISITOR_SEND_URL = String(process.env.LC_VISITOR_SEND_URL || '').trim()
   || (VISITOR_ACK_URL ? VISITOR_ACK_URL.replace(/visitor-ack\.php/i, 'visitor-send.php') : '');
 const VISITOR_ACK_HOST = String(process.env.LC_VISITOR_ACK_HOST || '').trim();
+/** PHP presence bridge — used for socket-gone deferred Left when browser beacon never arrives. */
+const VISITOR_PRESENCE_URL = String(process.env.LC_VISITOR_PRESENCE_URL || '').trim()
+  || (VISITOR_ACK_URL ? VISITOR_ACK_URL.replace(/visitor-ack\.php/i, 'visitor-presence.php') : '')
+  || (VISITOR_SEND_URL ? VISITOR_SEND_URL.replace(/visitor-send\.php/i, 'visitor-presence.php') : '');
 /** Optional PHP agent last_seen touch — replaces browser agent-status.php ping polling. */
 const AGENT_TOUCH_URL = String(process.env.LC_AGENT_TOUCH_URL || '').trim();
 const AGENT_TOUCH_HOST = String(process.env.LC_AGENT_TOUCH_HOST || '').trim();
 /** @type {Map<number, number>} agent_id → last touch ms */
 const agentTouchAt = new Map();
 const AGENT_TOUCH_MIN_MS = 15000;
+/** @type {Map<string, NodeJS.Timeout>} visitor_uid → deferred Left after last socket gone */
+const visitorSocketGoneLeftTimers = new Map();
+/** Short delay when last presence was active (force-kill mid-chat). */
+const VISITOR_SOCKET_GONE_LEFT_MS = 2500;
+/** Longer delay when last presence was away/minimized (mobile background WS drop). */
+const VISITOR_SOCKET_GONE_LEFT_SOFT_MS = 45000;
 
 /** Keep compact avatar meta; drop only huge base64 data-URI blobs. */
 function slimAvatarField(value) {
@@ -172,6 +182,7 @@ function registerVisitorSocket(ws) {
   const uid = String((ws._lcClaims && ws._lcClaims.visitor_uid) || '');
   if (role !== 'visitor' || !uid) return;
   touchVisitorSocket(ws);
+  cancelVisitorSocketGoneLeft(uid);
   // Prefer chat sockets (conversation_id > 0) as map tip. NEVER terminate the
   // previous socket — killing the live chat tab while presence/reconnect races
   // was the main reason visitorDelivered>0 but the browser never painted.

@@ -135,6 +135,12 @@
           }
         }
         const presence = data.visitor_presence || data || {};
+        const statusNow = String((presence && presence.status) || '').toLowerCase();
+        if (statusNow) {
+          ws._lcLastPresenceStatus = statusNow;
+        }
+        // Live presence from browser — cancel any pending socket-gone Left.
+        cancelVisitorSocketGoneLeft(String(claims.visitor_uid || ''));
         // Fan to every staff surface that can paint the badge without waiting on poll
         const channels = [convCh, staffCh];
         if (brandId > 0) channels.push('brand:' + brandId + ':inbox');
@@ -152,6 +158,8 @@
     });
 
     ws.on('close', function () {
+      // Snapshot before unsubscribe clears claims from tip maps.
+      try { scheduleVisitorSocketGoneLeft(ws); } catch (eLeft) { /* ignore */ }
       allSockets.delete(ws);
       unsubscribeAll(ws);
     });

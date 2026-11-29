@@ -192,3 +192,137 @@ function flushVisitorPending(uid) {
   else visitorPending.delete(uid);
   return n;
 }
+
+function cancelVisitorSocketGoneLeft(uid) {
+  uid = String(uid || '');
+  if (!uid) return;
+  const t = visitorSocketGoneLeftTimers.get(uid);
+  if (t) {
+    clearTimeout(t);
+    visitorSocketGoneLeftTimers.delete(uid);
+  }
+}
+
+function countLiveVisitorSockets(uid, exceptWs) {
+  uid = String(uid || '');
+  if (!uid) return 0;
+  let n = 0;
+  allSockets.forEach(function (client) {
+    if (!client || client === exceptWs) return;
+    if (client.readyState !== 0 && client.readyState !== 1) return;
+    const claims = client._lcClaims || {};
+    if (String(claims.role || '') !== 'visitor') return;
+    if (String(claims.visitor_uid || '') !== uid) return;
+    n += 1;
+  });
+  return n;
+}
+
+/** Persist Left via PHP so DB + staff poll match WS fanout. */
+function persistVisitorLeftHttp(claims, presence) {
+  if (!VISITOR_PRESENCE_URL) return;
+  const uid = String((claims && claims.visitor_uid) || '');
+  const cid = parseInt((claims && claims.conversation_id) || 0, 10) || 0;
+  if (!uid) return;
+  const bodyObj = {
+    visitor_uid: uid,
+    conversation_id: cid > 0 ? cid : undefined,
+    chat_open: 0,
+    page_visible: 0,
+    window_focused: 0,
+    status: 'left',
+    left_site: 1,
+    left_reason: (presence && presence.left_reason) || 'socket_gone',
+    presence_ts: (presence && presence.presence_ts) || Date.now(),
+    event: 'presence',
+  };
+  if (!bodyObj.conversation_id) delete bodyObj.conversation_id;
+  const body = JSON.stringify(bodyObj);
+  let u;
+  try { u = new URL(VISITOR_PRESENCE_URL); } catch (eUrl) { return; }
+  const lib = u.protocol === 'https:' ? https : http;
+  try {
+    const req = lib.request({
+      protocol: u.protocol,
+      hostname: u.hostname,
+      port: u.port || (u.protocol === 'https:' ? 443 : 80),
+      path: u.pathname + (u.search || ''),
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(body),
+        'User-Agent': 'LiveChat-Realtime-SocketGone',
+        ...(VISITOR_ACK_HOST ? { Host: VISITOR_ACK_HOST } : {}),
+      },
+      timeout: 5000,
+    }, function (res) {
+      res.on('data', function () {});
+      res.on('end', function () {});
+    });
+    req.on('error', function () {});
+    req.on('timeout', function () {
+      try { req.destroy(); } catch (eT) { /* ignore */ }
+    });
+    req.write(body);
+    req.end();
+  } catch (eReq) { /* ignore */ }
+}
+
+/**
+ * Last visitor socket gone — if browser never beacons Left (force-kill),
+ * stamp Left after a short grace. Soft delay when Away/Minimized already set
+ * so mobile background WS drops do not instantly flip to Left.
+ */
+function scheduleVisitorSocketGoneLeft(ws) {
+  const claims = (ws && ws._lcClaims) || {};
+  const role = String(claims.role || '');
+  const uid = String(claims.visitor_uid || '');
+  if (role !== 'visitor' || !uid) return;
+  if (countLiveVisitorSockets(uid, ws) > 0) return;
+
+  const lastStatus = String((ws._lcLastPresenceStatus || claims._lcLastPresenceStatus || '')).toLowerCase();
+  if (lastStatus === 'left') return;
+
+  cancelVisitorSocketGoneLeft(uid);
+  const soft = (lastStatus === 'away' || lastStatus === 'minimized' || lastStatus === 'tab' || lastStatus === 'window');
+  const wait = soft ? VISITOR_SOCKET_GONE_LEFT_SOFT_MS : VISITOR_SOCKET_GONE_LEFT_MS;
+  const snapClaims = {
+    visitor_uid: uid,
+    conversation_id: parseInt(claims.conversation_id, 10) || 0,
+    brand_id: parseInt(claims.brand_id, 10) || 0,
+    agent_id: parseInt(claims.agent_id, 10) || 0,
+  };
+
+  const timer = setTimeout(function () {
+    visitorSocketGoneLeftTimers.delete(uid);
+    if (countLiveVisitorSockets(uid, null) > 0) return;
+    if (visitorSockets.get(uid)) return;
+
+    const cid = parseInt(snapClaims.conversation_id, 10) || 0;
+    if (cid < 1) return;
+
+    const presence = {
+      status: 'left',
+      label: 'Left website',
+      widget_open: false,
+      page_visible: false,
+      window_focused: false,
+      left_site: true,
+      left_reason: 'socket_gone',
+      presence_ts: Date.now(),
+      from_status: lastStatus || '',
+    };
+    const channels = ['conv:' + cid, 'staff:conv:' + cid];
+    if (snapClaims.brand_id > 0) channels.push('brand:' + snapClaims.brand_id + ':inbox');
+    if (snapClaims.agent_id > 0) channels.push('agent:' + snapClaims.agent_id);
+    try {
+      publishMany(channels, 'visitor.presence', {
+        conversation_id: cid,
+        visitor_presence: presence,
+      });
+    } catch (ePub) { /* ignore */ }
+    persistVisitorLeftHttp(snapClaims, presence);
+  }, wait);
+
+  visitorSocketGoneLeftTimers.set(uid, timer);
+}
