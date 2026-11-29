@@ -25,6 +25,7 @@
             var team = (settings && settings.site_name) ? settings.site_name : 'LiveChat';
             nameEl.textContent = team;
             var queueOpen = !resumeDraft && !chatClosed && !!conversationId;
+            if (isWaitingForAgent) queueOpen = true;
             var idleNow = typeof isIdleLandingVisible === 'function' && isIdleLandingVisible();
             var msgsEl = document.getElementById('lc-panel-messages');
             if (msgsEl && msgsEl.style.display === 'none') queueOpen = false;

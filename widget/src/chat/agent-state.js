@@ -42,6 +42,16 @@
         return false;
     }
 
+    function hasLiveJoinEventAfterFloor() {
+        var floor = ignoreClosedBelowMsgId || 0;
+        var joinNodes = document.querySelectorAll('#lc-panel-messages .lcw-join-event[data-msg-id]');
+        for (var ji = 0; ji < joinNodes.length; ji++) {
+            var jid = parseInt(joinNodes[ji].getAttribute('data-msg-id'), 10) || 0;
+            if (jid > floor) return true;
+        }
+        return false;
+    }
+
     function dropTranscriptCloseLines(opts) {
         opts = opts || {};
         var box = document.getElementById('lc-panel-messages');
@@ -162,6 +172,7 @@
         if (waiting) {
             // Unassigned queue — never keep the previous agent name in the header.
             // Role is the line the visitor actually sees. Status is screen-reader only.
+            isWaitingForAgent = true;
             updateHeaderAgent(null);
             currentAgent = { name: '', avatar: null };
             var waitLabel = soft ? 'Waiting for an agent...' : 'Connecting to live agent...';

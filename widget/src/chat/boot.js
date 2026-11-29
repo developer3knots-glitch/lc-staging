@@ -6,6 +6,7 @@
         buildWidget();
         bindWidgetReactions();
         resumeChatOnLoad();
+        try { ensureWidgetTabSync(); } catch (eSyncBoot) {}
         // Presence WS early — agent "Start chat" invite must not wait for settings
         initVisitorPresenceRealtime();
         ensureAttachmentLib(function () {

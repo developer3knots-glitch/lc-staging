@@ -71,6 +71,7 @@
   { "file": "chat/panel/03-panel.js", "desc": "Panel (3)" },
   { "file": "chat/panel/04-panel.js", "desc": "Panel (4)" },
   { "file": "chat/settings.js", "desc": "Settings" },
+  { "file": "chat/tab-sync.js", "desc": "Multi-tab / same-origin sync" },
   { "file": "chat/routing/01-routing.js", "desc": "Routing (1)" },
   { "file": "chat/routing/02-routing.js", "desc": "Routing (2)" },
   { "file": "chat/routing/03-routing.js", "desc": "Routing (3)" },

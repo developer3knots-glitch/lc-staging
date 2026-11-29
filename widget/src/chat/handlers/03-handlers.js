@@ -99,21 +99,26 @@
 
         var inviteAgent = (payload && payload.agent && payload.agent.name) ? payload.agent : null;
         var seedMsgs = (payload && Array.isArray(payload.messages)) ? payload.messages : [];
+        var silent = !!(payload && payload.silent);
 
         var current = parseInt(conversationId, 10) || 0;
         if (current === cid) {
             chatClosed = false;
             lastClosedBy = '';
             visitorCloseGraceUntil = 0;
-            if (!isOpen) openPanel({ silenceFlow: true, focusComposeOnOpen: true });
+            if (!silent && !isOpen) openPanel({ silenceFlow: true, focusComposeOnOpen: true });
             showChatView();
             if (inviteAgent) {
                 updateHeaderAgent(inviteAgent);
                 updateStatus('Chatting with ' + inviteAgent.name, true);
                 setWaitingState(false);
+            } else if (!isWaitingForAgent) {
+                updateHeaderAgent(null);
+                setWaitingState(true, { soft: false });
+                updateStatus('Connecting to live agent...', agentsOnline > 0);
             }
             paintInviteTranscript(seedMsgs, payload && payload.greeting);
-            playJoinChime();
+            if (!silent) playJoinChime();
             // Re-bind / catch join+welcome that may have published before presence heard invite
             if (typeof initVisitorRealtime === 'function') {
                 loadRealtimeScript(function () { initVisitorRealtime(); });
@@ -121,7 +126,8 @@
             if (typeof pollMessages === 'function') {
                 try { pollMessages(true); } catch (eP) {}
             }
-            focusVisitorCompose({ delay: 120 });
+            if (!silent) focusVisitorCompose({ delay: 120 });
+            try { broadcastWidgetTabState('invite-same'); } catch (eInv1) {}
             return;
         }
 
@@ -135,7 +141,7 @@
         visitorCloseGraceUntil = 0;
         entryRouted = true;
 
-        if (!isOpen) {
+        if (!silent && !isOpen) {
             openPanel({ silenceFlow: true, focusComposeOnOpen: true });
         }
         showChatView();
@@ -145,11 +151,13 @@
             updateStatus('Chatting with ' + inviteAgent.name, true);
             setWaitingState(false);
         } else {
-            updateStatus('Connecting...', true);
+            updateHeaderAgent(null);
+            setWaitingState(true, { soft: false });
+            updateStatus('Connecting to live agent...', agentsOnline > 0);
         }
-        showChatLoading('Connecting...', 'Agent is joining');
+        if (!silent) showChatLoading('Connecting...', 'Agent is joining');
         paintInviteTranscript(seedMsgs, payload && payload.greeting);
         if (seedMsgs.length || (payload && payload.greeting)) {
             hideChatLoading();
         }
-        playJoinChime();
+        if (!silent) playJoinChime();

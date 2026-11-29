@@ -81,6 +81,7 @@
         // they do not sit under the waiting bar as sliced duplicate system rows.
         try { dropTranscriptCloseLines({ onlyStale: true }); } catch (eDropClose) {}
         showChatView();
+        try { broadcastWidgetTabState('continued'); } catch (eContSync) {}
         if (opts.fromAgentReopen) {
             try { ensureChatMaximized({ silenceFlow: true, focusComposeOnOpen: true }); } catch (eMaxRe) {}
         }

@@ -42,12 +42,13 @@
                     setWaitingState(false);
                 }
                 hideChatLoading();
-                focusVisitorCompose({ delay: 160 });
+                if (!silent) focusVisitorCompose({ delay: 160 });
                 // Force one history catch-up over WS gaps
                 try {
                     lastMsgId = 0;
                     pollMessages(true);
                 } catch (ePoll) {}
+                try { broadcastWidgetTabState('invite-join'); } catch (eInv2) {}
             })
             .catch(function () {
                 proactiveInviteInFlight = false;

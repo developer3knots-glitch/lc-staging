@@ -131,18 +131,25 @@
                 routeVisitorEntry(data);
                 return;
             }
-            // Backup if WS invite was missed / settings slow: resume live waiting|active thread
+            // Same-IP / other-tab live thread: always join waiting|active (even minimized).
             var liveId = (data && data.has_active_chat) ? (parseInt(data.conversation_id, 10) || 0) : 0;
             var status = String((data && data.conversation_status) || '').toLowerCase();
             var currentId = parseInt(conversationId, 10) || 0;
             if (!forceNewChat && liveId > 0 && (status === 'active' || status === 'waiting')
                 && currentId !== liveId
-                && !chatInitInFlight && !proactiveInviteInFlight
-                && (isOpen || isIdleLandingVisible() || !entryRouted)) {
+                && !chatInitInFlight && !proactiveInviteInFlight) {
+                var silentJoin = !(isOpen || isIdleLandingVisible());
                 entryRouted = true;
                 forceNewChat = false;
-                acceptProactiveInvite({ conversation_id: liveId });
+                acceptProactiveInvite({ conversation_id: liveId, silent: silentJoin });
+            } else if (!forceNewChat && liveId > 0 && liveId === currentId
+                && status === 'waiting' && !chatClosed && !resumeDraft && !isWaitingForAgent) {
+                updateHeaderAgent(null);
+                currentAgent = { name: '', avatar: null };
+                setWaitingState(true, { soft: false });
+                updateStatus('Connecting to live agent...', agentsOnline > 0);
             }
+            try { ensureWidgetTabSync(); } catch (eTab) {}
         });
     }
 

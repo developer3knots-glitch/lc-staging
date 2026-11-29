@@ -12,8 +12,8 @@
                     message_id: data && data.message_id
                 }, { fromVisitorAction: true });
             } else if ((data.status || '') === 'waiting') {
-                var joinedAlready = !!document.querySelector('#lc-panel-messages .lcw-join-event');
-                if (!joinedAlready) {
+                // Historical join rows from an earlier round must not block Connecting.
+                if (!hasLiveJoinEventAfterFloor()) {
                     updateHeaderAgent(null);
                     currentAgent = { name: '', avatar: null };
                     setWaitingState(true, { soft: false });
@@ -21,6 +21,7 @@
                 }
                 var inputFix = document.getElementById('lc-input');
                 if (inputFix) inputFix.placeholder = 'Write a message...';
+                try { broadcastWidgetTabState('waiting'); } catch (eSyncW) {}
             }
             var ownIdEarly = parseInt(data.message_id, 10) || 0;
             var alreadyPainted = ownIdEarly > 0

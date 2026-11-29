@@ -100,13 +100,17 @@
         }
 
         // Paint transcript before the boot shield can lift. An empty dark panel is the black flash.
+        // Match pollMessages: waiting/history must not let old agent rows clear Connecting.
+        var bootSuppressAgent = data.status !== 'active' && (
+            data.status === 'waiting'
+            || ticketResumeAwaitingAgent
+            || true
+        );
         var bootMsgs = Array.isArray(data.messages) ? data.messages : [];
         if (bootMsgs.length) {
             bootMsgs.forEach(function (m) {
                 try {
-                    appendMessage(m, {
-                        suppressAgentState: !!(data.agent && data.agent.name) || data.status === 'active'
-                    });
+                    appendMessage(m, { suppressAgentState: bootSuppressAgent });
                     var mid = parseInt(m && m.id, 10) || 0;
                     if (mid > 0) advanceLastMsgId(mid);
                 } catch (eBoot) {}
@@ -120,7 +124,16 @@
 
         var isResume = !!(options.resumeConversationId);
         if (isResume && transcriptHasBubbles()) {
+            // Same-IP / refresh resume often seeds bubbles — still apply waiting chrome.
             hideChatLoading();
+            if (ticketResumeAwaitingAgent || data.status === 'waiting') {
+                updateHeaderAgent(null);
+                setWaitingState(true, { soft: false });
+                updateStatus('Connecting to live agent...', (data.agents_online || 0) > 0);
+            } else {
+                applyAgentConnectionState(data);
+            }
+            try { broadcastWidgetTabState('resume'); } catch (eSync) {}
         } else if (isResume && options.fromProactiveInvite && !messagesNeedHistoryReload()) {
             // Seeded invite transcript already painted — don't flash blank loading
             pendingResumeStatus = null;
