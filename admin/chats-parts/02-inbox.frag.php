@@ -1,4 +1,4 @@
-        <aside class="lc-chat-list lc-chat-inbox-pro">
+﻿        <aside class="lc-chat-list lc-chat-inbox-pro">
             <div class="lc-chat-inbox-head">
                 <div class="lc-chat-inbox-title">
                     <strong>Chats</strong>
@@ -6,8 +6,8 @@
                 </div>
                 <span id="lc-waiting-badge" class="lc-chat-inbox-waiting" style="display:none">0</span>
             </div>
-            <div class="lc-inbox-return-bar">
-                <button type="button" class="lc-inbox-return" id="lc-inbox-return" aria-label="Close chat list"><i class="ti ti-x"></i></button>
+            <div class="lc-inbox-return-bar" id="lc-inbox-return-bar" hidden>
+                <button type="button" class="lc-inbox-return" id="lc-inbox-return" aria-label="Close chat list" hidden><i class="ti ti-x"></i></button>
             </div>
             <div class="lc-chat-inbox-search-wrap">
                 <i class="ti ti-search"></i>

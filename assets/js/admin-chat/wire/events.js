@@ -3,6 +3,7 @@
  */
     bindDetailsAccordions();
     try { closeCannedHashPicker(); } catch (eHashClose) {}
+    try { setInboxReturnVisible(false); } catch (eRet) {}
     loadConversations(true);
     resetPollTimers();
     initAgentRealtime();
@@ -49,7 +50,7 @@
             var phone = window.matchMedia('(max-width: 900px)').matches;
             if (phone && selectedId > 0) {
                 setChatThreadOpen(false);
-                document.body.classList.add('lc-inbox-can-return');
+                setInboxReturnVisible(true);
                 return;
             }
             selectedId = 0;

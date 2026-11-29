@@ -17,11 +17,22 @@
     var emptyEl = document.getElementById('lc-chat-empty');
     var activeEl = document.getElementById('lc-chat-active');
 
+    function setInboxReturnVisible(show) {
+        var phone = false;
+        try { phone = window.matchMedia('(max-width: 900px)').matches; } catch (eMq) {}
+        var on = !!(show && phone);
+        document.body.classList.toggle('lc-inbox-can-return', on);
+        var bar = document.getElementById('lc-inbox-return-bar');
+        var btn = document.getElementById('lc-inbox-return');
+        if (bar) bar.hidden = !on;
+        if (btn) btn.hidden = !on;
+    }
+
     function setChatThreadOpen(open) {
         if (activeEl) activeEl.style.display = open ? 'flex' : 'none';
         if (emptyEl) emptyEl.style.display = open ? 'none' : 'flex';
         document.body.classList.toggle('lc-mobile-thread', !!open);
-        if (open || !selectedId) document.body.classList.remove('lc-inbox-can-return');
+        if (open || !selectedId) setInboxReturnVisible(false);
     }
 
     var replyInput = document.getElementById('lc-reply-input');

@@ -52,8 +52,10 @@
 .lc-sidebar-drawer-close,
 .lc-topbar-close,
 .lc-inbox-return,
-.lc-inbox-return-bar {
-    display: none;
+.lc-inbox-return-bar,
+#lc-inbox-return-bar,
+#lc-inbox-return {
+    display: none !important;
 }
 
 @media (max-width: 900px) {
@@ -124,15 +126,17 @@
         display: inline-flex;
     }
 
-    body.lc-page-chats.lc-inbox-can-return .lc-inbox-return-bar {
-        display: flex;
+    body.lc-page-chats.lc-inbox-can-return .lc-inbox-return-bar,
+    body.lc-page-chats.lc-inbox-can-return #lc-inbox-return-bar {
+        display: flex !important;
         align-items: center;
         justify-content: flex-end;
         padding: 0.55rem 0.7rem 0;
     }
 
-    body.lc-page-chats.lc-inbox-can-return .lc-inbox-return {
-        display: inline-flex;
+    body.lc-page-chats.lc-inbox-can-return .lc-inbox-return,
+    body.lc-page-chats.lc-inbox-can-return #lc-inbox-return {
+        display: inline-flex !important;
         width: 32px;
         height: 32px;
         border: 1px solid #e5e7eb;
