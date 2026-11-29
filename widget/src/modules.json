@@ -16,14 +16,6 @@
     "desc": "presence/active.js"
   },
   {
-    "file": "presence/boot-ui/01-boot-ui.js",
-    "desc": "presence/boot-ui/01-boot-ui.js"
-  },
-  {
-    "file": "presence/boot-ui/02-boot-ui.js",
-    "desc": "presence/boot-ui/02-boot-ui.js"
-  },
-  {
     "file": "presence/core/01-core.js",
     "desc": "presence/core/01-core.js"
   },
@@ -56,8 +48,20 @@
     "desc": "presence/wire.js"
   },
   {
+    "file": "presence/boot-ui/01-boot-ui.js",
+    "desc": "presence/boot-ui/01-boot-ui.js"
+  },
+  {
+    "file": "presence/boot-ui/02-boot-ui.js",
+    "desc": "presence/boot-ui/02-boot-ui.js"
+  },
+  {
     "file": "dom/01-dom.js",
     "desc": "dom/01-dom.js"
+  },
+  {
+    "file": "dom/01-dom-cont.js",
+    "desc": "dom/01-dom-cont.js"
   },
   {
     "file": "dom/02-dom.js",
@@ -136,6 +140,10 @@
     "desc": "chat/ui/02-ui.js"
   },
   {
+    "file": "chat/ui/02-ui-cont.js",
+    "desc": "chat/ui/02-ui-cont.js"
+  },
+  {
     "file": "chat/ui/03-ui.js",
     "desc": "chat/ui/03-ui.js"
   },
@@ -198,6 +206,10 @@
   {
     "file": "chat/handlers/02-handlers.js",
     "desc": "chat/handlers/02-handlers.js"
+  },
+  {
+    "file": "chat/handlers/02-handlers-cont.js",
+    "desc": "chat/handlers/02-handlers-cont.js"
   },
   {
     "file": "chat/handlers/03-handlers.js",

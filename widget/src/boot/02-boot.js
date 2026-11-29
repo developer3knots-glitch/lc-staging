@@ -145,7 +145,6 @@
         localStorage.removeItem(LAST_MSG_KEY);
         localStorage.removeItem(TOKEN_STORAGE_KEY);
     } catch (ignore) {}
-
     setupReloadDetection();
     setupSiteNavigationDetection();
     // initPageTracker() MUST run after `var reportEngagementPresence = stub` below.
