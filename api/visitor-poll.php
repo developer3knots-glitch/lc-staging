@@ -61,7 +61,7 @@ try {
         lc_json(['success' => false, 'error' => 'Not found'], 404);
     }
 
-    if (function_exists('lc_apply_inactivity_to_conversation') && (($conv['status'] ?? '') === 'waiting' || ($conv['status'] ?? '') === 'active')) {
+    if (function_exists('lc_apply_inactivity_to_conversation') && ($conv['status'] ?? '') === 'active') {
         try {
             lc_apply_inactivity_to_conversation($conversationId);
             $stmt->execute([$conversationId]);

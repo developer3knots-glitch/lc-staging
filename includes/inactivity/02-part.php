@@ -13,7 +13,13 @@ function lc_apply_inactivity_to_conversation(int $conversationId, ?array $conv =
             return null;
         }
         $status = (string) ($conv['status'] ?? '');
-        if ($status !== 'waiting' && $status !== 'active') {
+        // Waiting = still "Connecting to live agent…" — visitor is queued, not idle.
+        // Only auto-warn/close after an agent has joined (active).
+        if ($status !== 'active') {
+            return null;
+        }
+        $agentId = (int) ($conv['agent_id'] ?? 0);
+        if ($agentId < 1) {
             return null;
         }
 
@@ -44,7 +50,7 @@ function lc_apply_inactivity_to_conversation(int $conversationId, ?array $conv =
         }
 
         if ($idle >= $closeSec) {
-            $db->prepare("UPDATE conversations SET status = 'closed', agent_id = NULL, closed_at = COALESCE(closed_at, NOW()) WHERE id = ? AND status IN ('waiting','active')")
+            $db->prepare("UPDATE conversations SET status = 'closed', agent_id = NULL, closed_at = COALESCE(closed_at, NOW()) WHERE id = ? AND status = 'active'")
                 ->execute([$conversationId]);
             $dup = $db->prepare("
                 SELECT id FROM messages
@@ -134,7 +140,8 @@ function lc_sweep_inactive_conversations(?int $accountId = null, int $limit = 40
             $params[] = $accountId;
         }
         $sql .= "
-            WHERE c.status IN ('waiting', 'active')
+            WHERE c.status = 'active'
+              AND c.agent_id IS NOT NULL AND c.agent_id > 0
               AND GREATEST(
                     COALESCE(
                         (SELECT MAX(m.created_at) FROM messages m
