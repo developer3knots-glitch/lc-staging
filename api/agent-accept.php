@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from agent-accept-parts — edit parts then: node tools/build-php-from-parts.mjs api/agent-accept.php */
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/realtime.php';
 $agent = lc_auth_agent();
@@ -144,7 +145,6 @@ try {
             'name' => (string) ($agent['name'] ?? 'Agent'),
             'avatar' => $agent['avatar'] ?? null,
         ];
-
     // Join + visitor publish BEFORE the JSON response. Doing this in shutdown
     // meant the frame was often sent after the visitor socket had already been
     // torn down, so the widget only showed the join after a full page reload.

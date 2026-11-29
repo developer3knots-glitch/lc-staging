@@ -1,0 +1,186 @@
+/* 02-widget-premium.css part 2 */
+/* ????????? Panel shell (LiveChat-sized floating window) ????????? */
+.lcw-panel,
+#lc-panel {
+    position: absolute;
+    bottom: calc(var(--lcw-bubble-size) + 8px);
+    right: 0;
+    width: var(--lcw-panel-w);
+    max-width: min(var(--lcw-panel-w), calc(100vw - 32px));
+    height: var(--lcw-panel-h);
+    max-height: min(var(--lcw-panel-h), calc(100vh - var(--lcw-offset) - var(--lcw-bubble-size) - 12px));
+    background: var(--lcw-bg);
+    border-radius: var(--lcw-radius);
+    box-shadow: var(--lcw-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    animation: lcw-slide-up 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#lc-panel.lcw-mode-prechat {
+    height: min(var(--lcw-panel-h-prechat), calc(100vh - var(--lcw-bubble-size) - 40px));
+    max-height: min(var(--lcw-panel-h-prechat), calc(100vh - var(--lcw-bubble-size) - 40px));
+}
+@keyframes lcw-slide-up {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ????????? Toolbar (pre-chat mode) ????????? */
+.lcw-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0.9rem;
+    background: var(--lcw-surface);
+    border-bottom: 1px solid var(--lcw-border);
+    flex-shrink: 0;
+}
+.lcw-toolbar-brand {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--lcw-ink);
+    letter-spacing: -0.02em;
+}
+.lcw-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.lcw-toolbar-menu-wrap {
+    position: relative;
+    display: inline-flex;
+}
+#lc-panel.lcw-theme-light.lcw-mode-prechat .lcw-toolbar-menu-pop {
+    background: #fff;
+    border-color: #e2e8f0;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+}
+#lc-panel.lcw-theme-light.lcw-mode-prechat .lcw-toolbar-menu-pop .lcw-head-menu-item {
+    color: #0f172a;
+}
+#lc-panel.lcw-theme-light.lcw-mode-prechat .lcw-toolbar-menu-pop button.lcw-head-menu-item:hover,
+#lc-panel.lcw-theme-light.lcw-mode-prechat .lcw-toolbar-menu-pop button.lcw-head-menu-item:focus-visible {
+    background: #f1f5f9;
+}
+/* Never show the old direct-entry gate button */
+#lc-direct-chat-start,
+.lcw-direct-start-btn {
+    display: none !important;
+}
+.lcw-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--lcw-bg);
+    color: var(--lcw-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+.lcw-icon-btn:hover {
+    background: #e2e8f0;
+    color: var(--lcw-ink);
+}
+.lcw-end-btn {
+    width: auto;
+    border-radius: 999px;
+    padding: 0 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: inherit;
+}
+
+/* ????????? Chat header ????????? */
+.lcw-chat-head,
+#lc-panel-head {
+    padding: 0.75rem 0.85rem;
+    background: linear-gradient(135deg, var(--lcw-primary), var(--lcw-primary-dark));
+    color: #fff;
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
+    box-shadow: 0 3px 14px color-mix(in srgb, var(--lcw-primary) 24%, transparent);
+}
+.lcw-head-main {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+    flex: 1;
+}
+.lcw-head-avatar-wrap { display: flex; flex-shrink: 0; }
+.lcw-head-avatar,
+.lcw-msg-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+}
+.lcw-head-avatar.lcw-avatar-initials,
+.lcw-msg-avatar.lcw-avatar-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.lcw-msg-avatar {
+    width: 28px;
+    height: 28px;
+    border: none;
+    align-self: flex-end;
+    margin-bottom: 2px;
+}
+.lcw-msg-avatar.lcw-avatar-initials { font-size: 0.62rem; }
+.lcw-chat-head strong,
+#lc-panel-head strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.lcw-chat-head small,
+#lc-panel-head small {
+    opacity: 0.92;
+    font-size: 0.68rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+.lcw-ref-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.28rem;
+    padding: 0.16rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.95);
+}
+.lcw-ref-badge code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #fff;
+}
+.lcw-ended-ref {
+    margin: 0.15rem 0 0;
+    font-size: 0.76rem;
+    color: #475569;
+}
+@import url("./02-widget-premium-xtra.css");

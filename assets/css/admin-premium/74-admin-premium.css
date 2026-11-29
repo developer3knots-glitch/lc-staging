@@ -1,0 +1,138 @@
+/* 74-admin-premium.css part 74 */
+.lc-hx-archive-back:hover {
+    background: #f1f5f9;
+}
+
+.lc-hx-archive-head-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.lc-hx-archive-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 750;
+    color: #0f172a;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lc-hx-archive-sub {
+    margin: 0.15rem 0 0;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.lc-hx-archive-badge {
+    display: inline-flex;
+    align-items: center;
+    max-width: 42%;
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lc-hx-archive-badge:empty {
+    display: none;
+}
+
+.lc-hx-archive-body {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+}
+
+.lc-hx-archive-feed {
+    min-height: 0;
+    overflow: auto;
+    padding: 1rem 1.1rem 1.4rem;
+    background: #eef2f7;
+}
+
+.lc-hx-archive-messages.lc-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.lc-hx-archive-loading,
+.lc-hx-archive-empty,
+.lc-hx-archive-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 180px;
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.lc-hx-archive-loading[hidden],
+.lc-hx-archive-empty[hidden],
+.lc-hx-archive-error[hidden],
+.lc-hx-archive-messages[hidden] {
+    display: none !important;
+}
+
+.lc-hx-archive-loading .ti {
+    animation: lc-spin 0.8s linear infinite;
+}
+
+.lc-hx-archive-error {
+    color: #b91c1c;
+}
+
+.lc-hx-archive-details {
+    border-left: 1px solid #e2e8f0;
+    background: #fff;
+    padding: 1rem 1rem 1.25rem;
+    overflow: auto;
+}
+
+.lc-hx-archive-details-title {
+    margin: 0 0 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.lc-hx-archive-dl {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.lc-hx-archive-dl>div {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.lc-hx-archive-dl dt {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.lc-hx-archive-dl dd {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0f172a;
+    word-break: break-word;
+}

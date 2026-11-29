@@ -1,0 +1,17 @@
+.lc-prechat-copy input,
+.lc-prechat-field input[type="text"],
+.lc-prechat-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.58rem 0.75rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #0f172a;
+    background: #f8fafc;
+}
+

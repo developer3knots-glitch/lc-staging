@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from agent-visitor-meta-parts — edit parts then: node tools/build-php-from-parts.mjs api/agent-visitor-meta.php */
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/pageviews.php';
 require_once __DIR__ . '/../includes/ip-resume.php';
@@ -173,7 +174,6 @@ try {
     $stats = function_exists('lc_visitor_detail_stats')
         ? lc_visitor_detail_stats($visitorId, $brandId)
         : ['chat_count' => 0, 'page_count' => count($pages), 'referrer' => ''];
-
     $geo = function_exists('lc_visitor_geo_payload')
         ? lc_visitor_geo_payload([
             'visitor_country' => $visitor['country'] ?? '',

@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from index-parts — edit parts then: node tools/build-php-from-parts.mjs admin/index.php */
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/pageviews.php';
 $agent = lc_require_auth();
@@ -176,7 +177,6 @@ $weekDelta = $weekTotal - (int) $weekPreviousTotal;
 $agentFirst = trim(explode(' ', (string) ($agent['name'] ?? 'there'))[0]);
 require __DIR__ . '/includes/header.php';
 ?>
-
 <div class="lc-home">
     <div class="lc-home-hello">
         <div class="lc-home-hello-profile">
@@ -355,7 +355,6 @@ require __DIR__ . '/includes/header.php';
             </div>
         </div>
     </section>
-
     <div class="lc-home-grid">
         <div class="lc-home-col">
             <div class="lc-home-panel" id="lc-waiting-card"<?= empty($waitingChats) ? ' style="display:none"' : '' ?>>
@@ -503,7 +502,6 @@ require __DIR__ . '/includes/header.php';
             <?php endif; ?>
         </aside>
     </div>
-
     <div class="lc-home-avatar-gallery" id="lc-home-avatar-gallery" hidden data-current-preset="<?= lc_sanitize($agentAvatarPreset) ?>" data-current-upload="<?= lc_sanitize($agentAvatarUpload) ?>">
         <div class="lc-home-avatar-gallery-backdrop" id="lc-home-avatar-gallery-backdrop"></div>
         <div class="lc-home-avatar-gallery-card" role="dialog" aria-modal="true" aria-labelledby="lc-home-avatar-gallery-title">

@@ -1,0 +1,198 @@
+/* 16-admin-premium.css part 16 */
+.lc-quick-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--lc-border);
+    background: #fff;
+    text-decoration: none;
+    color: var(--lc-ink);
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.lc-quick-tile i {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lc-primary-soft);
+    color: var(--lc-primary);
+    font-size: 1rem;
+}
+
+.lc-quick-tile span {
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.lc-quick-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--lc-shadow-sm);
+    border-color: color-mix(in srgb, var(--lc-primary) 25%, var(--lc-border));
+}
+
+.lc-brand-stack {
+    padding: 0.35rem 0.65rem 0.75rem;
+}
+
+.lc-brand-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 0.55rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--lc-ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 0.15s;
+}
+
+.lc-brand-pill:hover {
+    background: #f8fafc;
+}
+
+.lc-brand-pill i {
+    margin-left: auto;
+    color: var(--lc-muted);
+    font-size: 0.85rem;
+}
+
+.lc-brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.lc-brand-more {
+    padding: 0.35rem 0.55rem 0;
+    font-size: 0.74rem;
+    color: var(--lc-muted);
+}
+
+@media (max-width: 1200px) {
+    .lc-home-rt-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lc-kpi-grid-pro {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lc-dash-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lc-hero-metrics {
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+    }
+}
+
+@media (max-width: 720px) {
+    .lc-kpi-grid-pro {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lc-hero-pro {
+        padding: 1.25rem;
+    }
+
+    .lc-hero-pro .lc-hero-title {
+        font-size: 1.35rem;
+    }
+
+    .lc-hero-metrics {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.45rem;
+    }
+
+    .lc-conv-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .lc-conv-reply {
+        width: 100%;
+        margin-top: 0.35rem;
+    }
+
+    a.lc-history-item {
+        flex-wrap: wrap;
+    }
+
+    .lc-history-item-side {
+        width: 100%;
+        align-items: flex-start;
+        min-width: 0;
+        text-align: left;
+        padding-top: 0.45rem;
+        border-top: 1px solid #e5e7eb;
+        margin-top: 0.15rem;
+    }
+
+    .lc-history-chips {
+        justify-content: flex-start;
+    }
+
+    .lc-history-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª Chat History ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª */
+.lc-hero-history {
+    background:
+        radial-gradient(circle at 12% 85%, rgba(139, 92, 246, 0.22), transparent 40%),
+        radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--lc-primary) 30%, transparent), transparent 42%),
+        linear-gradient(135deg, #0b1220 0%, #111827 38%, #1e293b 72%, #312e81 100%);
+}
+
+.lc-hero-metrics-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lc-history-kpi {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 1rem;
+}
+
+.lc-history-filters .lc-card-body {
+    padding: 1rem 1.15rem 1.1rem;
+}
+
+.lc-history-form-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, minmax(130px, 1fr)) auto;
+    gap: 0.75rem;
+    align-items: end;
+}
+
+.lc-history-field label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--lc-muted);
+    margin-bottom: 0.35rem;
+}
+
+.lc-history-field input,
+.lc-history-field select {
+    width: 100%;
+    padding: 0.58rem 0.75rem;
+    border: 1px solid var(--lc-border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    background: #fff;
+    color: var(--lc-ink);
+}

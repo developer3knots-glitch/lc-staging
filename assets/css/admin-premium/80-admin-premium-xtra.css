@@ -1,0 +1,16 @@
+        min-width: 0;
+    }
+
+    body.lc-page-chats .lc-chat-more-wrap .lc-transfer-panel,
+    body.lc-page-chats .lc-email-panel {
+        position: fixed;
+        left: 0.6rem;
+        right: 0.6rem;
+        top: auto;
+        bottom: calc(0.6rem + env(safe-area-inset-bottom));
+        width: auto;
+        max-height: min(78dvh, 560px);
+        overflow: auto;
+        z-index: 120;
+    }
+

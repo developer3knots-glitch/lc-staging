@@ -1,0 +1,194 @@
+/* 32-admin-premium.css part 32 */
+.lc-blocked-ip-head {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--lc-muted);
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.lc-blocked-ip-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 0.75rem;
+    border: 1px solid var(--lc-border);
+    border-radius: 12px;
+    margin-bottom: 0.4rem;
+    background: #fafbfc;
+}
+
+.lc-blocked-ip-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-blocked-ip-main code {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #be123c;
+    margin-bottom: 0.15rem;
+}
+
+.lc-blocked-ip-main span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--lc-ink);
+}
+
+.lc-blocked-ip-main small {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--lc-muted);
+    margin-top: 0.15rem;
+}
+
+.lc-blocked-ip-empty {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: var(--lc-muted);
+}
+
+.lc-blocked-ip-empty i {
+    font-size: 1.75rem;
+    opacity: 0.4;
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #22c55e;
+}
+
+.lc-blocked-ip-empty p {
+    margin: 0;
+    font-weight: 700;
+    color: var(--lc-ink);
+    font-size: 0.88rem;
+}
+
+.lc-blocked-ip-empty span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.76rem;
+    line-height: 1.45;
+}
+
+.lc-settings-tip {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+
+.lc-settings-tip>i {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.lc-settings-tip strong {
+    display: block;
+    font-size: 0.84rem;
+    margin-bottom: 0.2rem;
+}
+
+.lc-settings-tip p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--lc-muted);
+    line-height: 1.55;
+}
+
+.lc-settings-tip a {
+    font-weight: 700;
+}
+
+.lc-settings-aside .lc-settings-section {
+    position: sticky;
+    top: 5.5rem;
+}
+
+@media (max-width: 1100px) {
+    .lc-hero-metrics-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .lc-settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lc-settings-aside .lc-settings-section {
+        position: static;
+    }
+}
+
+/* ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª Live Chats Pro (inbox ~ LiveChat console width) ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª */
+/* Full-bleed: use entire right column (no side padding / gap) */
+body.lc-page-chats {
+    overflow: hidden;
+}
+
+body.lc-page-chats .lc-app {
+    height: 100vh;
+    min-height: 100vh;
+    max-width: none;
+    width: 100%;
+}
+
+body.lc-page-chats .lc-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    overflow: hidden;
+}
+
+body.lc-page-chats .lc-content {
+    padding: 0 !important;
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+.lc-chats-pro {
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.lc-chat-layout-pro {
+    --lc-inbox-w: 280px;
+    display: grid;
+    grid-template-columns: var(--lc-inbox-w) minmax(0, 1fr);
+    gap: 0;
+    width: 100%;
+    max-width: none;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    border-radius: 0;
+}

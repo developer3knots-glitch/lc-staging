@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from visitor-send-parts — edit parts then: node tools/build-php-from-parts.mjs api/visitor-send.php */
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/realtime.php';
 lc_cors_headers();
@@ -138,7 +139,6 @@ try {
     $publishStatus = $status !== '' ? $status : 'waiting';
     $publishReopened = $reopened;
     $publishIncoming = ($publishStatus === 'waiting');
-
     // Assign / inbox AFTER the bubble (and after reopen event already sent)
     if (function_exists('lc_realtime_defer')) {
         lc_realtime_defer(static function () use ($conversationId, $publishStatus, $publishReopened, $publishIncoming, $msgPayload, $messageId): void {

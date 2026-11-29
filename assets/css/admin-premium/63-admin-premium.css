@@ -1,0 +1,196 @@
+/* 63-admin-premium.css part 63 */
+body.lc-page-chats .lc-chat-item-pro .lc-chat-item-av {
+    width: 40px;
+    height: 40px;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+body.lc-page-chats .lc-chat-item-pro .lc-chat-item-name {
+    font-size: 0.9rem;
+}
+
+body.lc-page-chats .lc-chat-item-pro .lc-chat-item-preview {
+    font-size: 0.8rem;
+}
+
+body.lc-page-chats .lc-chat-details {
+    font-size: 0.9rem;
+}
+
+body.lc-page-chats .lc-details-section {
+    padding: 0.78rem 1.05rem 0.95rem;
+}
+
+body.lc-page-chats .lc-details-customer strong {
+    font-size: 0.94rem;
+}
+
+body.lc-page-chats .lc-details-av {
+    width: 44px;
+    height: 44px;
+    font-size: 0.82rem;
+}
+
+body.lc-page-chats .lc-details-kv {
+    font-size: 0.82rem;
+}
+
+body.lc-page-chats .lc-chat-empty-state h3 {
+    font-size: 1.05rem;
+}
+
+body.lc-page-chats .lc-chat-empty-state p {
+    font-size: 0.86rem;
+}
+
+/* LiveChat-style customer details rail v123 */
+.lc-details-rail {
+    background: #fff;
+    border-left: 1px solid #e5e7eb;
+}
+
+.lc-details-rail-body {
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.lc-details-rail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 0.85rem 0.35rem;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.lc-details-rail-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.lc-details-rail-tab {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+}
+
+.lc-details-rail-tab.is-active {
+    color: #111827;
+    box-shadow: inset 0 -2px 0 #2563eb;
+}
+
+.lc-details-rail-tab:disabled {
+    opacity: 0.45;
+}
+
+.lc-details-hero {
+    text-align: center;
+    padding: 1.15rem 1rem 0.95rem;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.lc-details-hero-av {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 0.75rem;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff;
+    background: #64748b;
+}
+
+.lc-details-hero-name {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.01em;
+}
+
+.lc-details-hero-location,
+.lc-details-hero-sub {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #6b7280;
+    line-height: 1.45;
+}
+
+.lc-details-hero-sub {
+    margin-top: 0.15rem;
+    font-size: 0.72rem;
+}
+
+.lc-details-hero .lc-details-email-btn {
+    margin-top: 0.85rem;
+    width: 100%;
+    max-width: 100%;
+}
+
+.lc-details-map-wrap {
+    margin: 0;
+    height: 180px;
+    min-height: 180px;
+    overflow: hidden;
+    border-bottom: 1px solid #eef2f7;
+    background: #e8eef5;
+    flex-shrink: 0;
+}
+
+.lc-details-map-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 180px;
+    border: 0;
+    background: #e8eef5;
+}
+
+.lc-details-acc {
+    border-bottom: 1px solid #eef2f7;
+}
+
+.lc-details-acc-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem;
+    border: 0;
+    background: #fff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #111827;
+    cursor: pointer;
+    text-align: left;
+}
+
+.lc-details-acc-head:hover {
+    background: #fafbfc;
+}
+
+.lc-details-acc-chevron {
+    color: #94a3b8;
+    font-size: 1rem;
+    transition: transform 0.15s ease;
+}
+
+.lc-details-acc:not(.is-open) .lc-details-acc-chevron {
+    transform: rotate(180deg);
+}

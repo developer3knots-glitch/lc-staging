@@ -1,0 +1,175 @@
+<?php
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/pageviews.php';
+require_once __DIR__ . '/../includes/ip-resume.php';
+if (is_file(__DIR__ . '/../includes/attachments.php')) {
+    require_once __DIR__ . '/../includes/attachments.php';
+}
+
+$agent = lc_auth_agent();
+if (!$agent) {
+    lc_json(['success' => false, 'error' => 'Unauthorized'], 401);
+}
+
+lc_ensure_accounts_schema();
+$agent = lc_ensure_agent_workspace($agent);
+lc_ensure_brands_schema();
+lc_ensure_page_views_schema();
+if (function_exists('lc_ensure_visitor_phone_schema')) {
+    lc_ensure_visitor_phone_schema();
+}
+if (function_exists('lc_ensure_visitor_geo_schema')) {
+    lc_ensure_visitor_geo_schema();
+}
+if (function_exists('lc_ensure_visitor_ipv4_schema')) {
+    lc_ensure_visitor_ipv4_schema();
+}
+if (function_exists('lc_ensure_ticket_schema')) {
+    lc_ensure_ticket_schema();
+}
+
+$visitorId = (int) ($_GET['visitor_id'] ?? 0);
+$ipQuery = trim((string) ($_GET['ip'] ?? ''));
+if ($visitorId < 1 && !preg_match('/^[0-9a-fA-F:.]{3,45}$/', $ipQuery)) {
+    lc_json(['success' => false, 'error' => 'Invalid visitor'], 400);
+}
+
+try {
+    $db = lc_db();
+    $agentBrandId = lc_agent_brand_id($agent);
+    $accountId = lc_agent_account_id($agent);
+
+    if ($agentBrandId !== null) {
+        $scopeSql = 'brand_id = ?';
+        $scopeParams = [$agentBrandId];
+    } elseif ($accountId > 0) {
+        $scopeSql = 'brand_id IN (SELECT id FROM brands WHERE account_id = ?)';
+        $scopeParams = [$accountId];
+    } else {
+        lc_json(['success' => false, 'error' => 'Forbidden'], 403);
+    }
+
+    if ($visitorId < 1) {
+        $find = $db->prepare("
+            SELECT v.id
+            FROM visitors v
+            WHERE v.ip_address = ?
+              AND (
+                EXISTS (
+                    SELECT 1 FROM visitor_page_views pv
+                    WHERE pv.visitor_id = v.id AND pv.{$scopeSql}
+                )
+                OR EXISTS (
+                    SELECT 1 FROM conversations c
+                    WHERE c.visitor_id = v.id AND c.{$scopeSql}
+                )
+              )
+            ORDER BY v.last_seen DESC, v.id DESC
+            LIMIT 1
+        ");
+        $find->execute(array_merge([$ipQuery], $scopeParams, $scopeParams));
+        $visitorId = (int) $find->fetchColumn();
+        if ($visitorId < 1) {
+            lc_json(['success' => false, 'error' => 'Not found'], 404);
+        }
+    }
+
+    $access = $db->prepare("
+        SELECT v.id
+        FROM visitors v
+        WHERE v.id = ?
+          AND (
+            EXISTS (
+                SELECT 1 FROM visitor_page_views pv
+                WHERE pv.visitor_id = v.id AND pv.{$scopeSql}
+            )
+            OR EXISTS (
+                SELECT 1 FROM conversations c
+                WHERE c.visitor_id = v.id AND c.{$scopeSql}
+            )
+          )
+        LIMIT 1
+    ");
+    $access->execute(array_merge([$visitorId], $scopeParams, $scopeParams));
+    if (!$access->fetch()) {
+        lc_json(['success' => false, 'error' => 'Not found'], 404);
+    }
+
+    $visitorStmt = $db->prepare('
+        SELECT id, name, email, phone, ip_address, ipv4_address, country, user_agent, page_url, last_seen, created_at,
+               geo_city, geo_region, geo_lat, geo_lon, geo_source, geo_rev
+        FROM visitors
+        WHERE id = ?
+        LIMIT 1
+    ');
+    $visitorStmt->execute([$visitorId]);
+    $visitor = $visitorStmt->fetch(PDO::FETCH_ASSOC);
+    if (!$visitor) {
+        lc_json(['success' => false, 'error' => 'Not found'], 404);
+    }
+
+    $convStmt = $db->prepare("
+        SELECT c.id, c.status, c.started_at, c.ticket_reference, c.page_url, c.brand_id,
+               a.name AS agent_name, b.name AS brand_name
+        FROM conversations c
+        LEFT JOIN agents a ON a.id = c.agent_id
+        LEFT JOIN brands b ON b.id = c.brand_id
+        WHERE c.visitor_id = ? AND c.{$scopeSql}
+        ORDER BY CASE WHEN c.status IN ('waiting', 'active') THEN 0 ELSE 1 END, c.id DESC
+        LIMIT 1
+    ");
+    $convStmt->execute(array_merge([$visitorId], $scopeParams));
+    $conv = $convStmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    if (!$conv) {
+        $ipForChat = trim((string) ($visitor['ip_address'] ?? $ipQuery));
+        if ($ipForChat !== '') {
+            $ipConv = $db->prepare("
+                SELECT c.id, c.status, c.started_at, c.ticket_reference, c.page_url, c.brand_id,
+                       a.name AS agent_name, b.name AS brand_name
+                FROM conversations c
+                INNER JOIN visitors v ON v.id = c.visitor_id
+                LEFT JOIN agents a ON a.id = c.agent_id
+                LEFT JOIN brands b ON b.id = c.brand_id
+                WHERE v.ip_address = ? AND c.{$scopeSql}
+                ORDER BY CASE WHEN c.status IN ('waiting', 'active') THEN 0 ELSE 1 END, c.id DESC
+                LIMIT 1
+            ");
+            $ipConv->execute(array_merge([$ipForChat], $scopeParams));
+            $conv = $ipConv->fetch(PDO::FETCH_ASSOC) ?: null;
+        }
+    }
+
+    $pageStmt = $db->prepare("
+        SELECT id, page_url, page_title, referrer, duration_seconds, visited_at
+        FROM visitor_page_views
+        WHERE visitor_id = ? AND {$scopeSql}
+        ORDER BY id DESC
+        LIMIT 40
+    ");
+    $pageStmt->execute(array_merge([$visitorId], $scopeParams));
+    $pageRows = array_reverse($pageStmt->fetchAll(PDO::FETCH_ASSOC) ?: []);
+
+    $pages = [];
+    foreach ($pageRows as $row) {
+        $url = (string) ($row['page_url'] ?? '');
+        $path = $url;
+        $parsed = $url !== '' ? parse_url($url) : false;
+        if (is_array($parsed) && !empty($parsed['path'])) {
+            $path = $parsed['path'];
+            if (!empty($parsed['query'])) {
+                $path .= '?' . $parsed['query'];
+            }
+        }
+        $pages[] = [
+            'page_url' => $url,
+            'page_path' => $path,
+            'page_title' => (string) ($row['page_title'] ?: $path),
+            'referrer' => (string) ($row['referrer'] ?? ''),
+            'visited_at' => !empty($row['visited_at']) && function_exists('lc_to_iso8601') ? lc_to_iso8601($row['visited_at']) : null,
+        ];
+    }
+
+    $brandId = $conv ? (int) ($conv['brand_id'] ?? 0) : 0;
+    $stats = function_exists('lc_visitor_detail_stats')
+        ? lc_visitor_detail_stats($visitorId, $brandId)
+        : ['chat_count' => 0, 'page_count' => count($pages), 'referrer' => ''];

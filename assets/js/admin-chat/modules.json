@@ -1,0 +1,314 @@
+[
+  {
+    "file": "actions/archive-p2.js",
+    "desc": "actions/archive-p2.js"
+  },
+  {
+    "file": "actions/archive.js",
+    "desc": "actions/archive.js"
+  },
+  {
+    "file": "actions/assign-p2.js",
+    "desc": "actions/assign-p2.js"
+  },
+  {
+    "file": "actions/assign-p3.js",
+    "desc": "actions/assign-p3.js"
+  },
+  {
+    "file": "actions/assign.js",
+    "desc": "actions/assign.js"
+  },
+  {
+    "file": "actions/close.js",
+    "desc": "actions/close.js"
+  },
+  {
+    "file": "actions/open.js",
+    "desc": "actions/open.js"
+  },
+  {
+    "file": "actions/transfer.js",
+    "desc": "actions/transfer.js"
+  },
+  {
+    "file": "boot/browser-sync.js",
+    "desc": "boot/browser-sync.js"
+  },
+  {
+    "file": "boot/state.js",
+    "desc": "boot/state.js"
+  },
+  {
+    "file": "boot/thread-shell.js",
+    "desc": "boot/thread-shell.js"
+  },
+  {
+    "file": "canned/create-p2.js",
+    "desc": "canned/create-p2.js"
+  },
+  {
+    "file": "canned/create.js",
+    "desc": "canned/create.js"
+  },
+  {
+    "file": "canned/hash-p2.js",
+    "desc": "canned/hash-p2.js"
+  },
+  {
+    "file": "canned/hash-parts/01-hash.js",
+    "desc": "canned/hash-parts/01-hash.js"
+  },
+  {
+    "file": "canned/hash-parts/02-hash.js",
+    "desc": "canned/hash-parts/02-hash.js"
+  },
+  {
+    "file": "canned/panel.js",
+    "desc": "canned/panel.js"
+  },
+  {
+    "file": "compose/attachments-p2.js",
+    "desc": "compose/attachments-p2.js"
+  },
+  {
+    "file": "compose/attachments.js",
+    "desc": "compose/attachments.js"
+  },
+  {
+    "file": "compose/drafts.js",
+    "desc": "compose/drafts.js"
+  },
+  {
+    "file": "compose/emoji-p2.js",
+    "desc": "compose/emoji-p2.js"
+  },
+  {
+    "file": "compose/emoji-parts/01-emoji.js",
+    "desc": "compose/emoji-parts/01-emoji.js"
+  },
+  {
+    "file": "compose/emoji-parts/02-emoji.js",
+    "desc": "compose/emoji-parts/02-emoji.js"
+  },
+  {
+    "file": "compose/send-reply.js",
+    "desc": "compose/send-reply.js"
+  },
+  {
+    "file": "contact/fields-p2.js",
+    "desc": "contact/fields-p2.js"
+  },
+  {
+    "file": "contact/fields.js",
+    "desc": "contact/fields.js"
+  },
+  {
+    "file": "details/format-parts/01-format.js",
+    "desc": "details/format-parts/01-format.js"
+  },
+  {
+    "file": "details/format-parts/02-format.js",
+    "desc": "details/format-parts/02-format.js"
+  },
+  {
+    "file": "details/journey.js",
+    "desc": "details/journey.js"
+  },
+  {
+    "file": "details/panel-p2.js",
+    "desc": "details/panel-p2.js"
+  },
+  {
+    "file": "details/panel-p3.js",
+    "desc": "details/panel-p3.js"
+  },
+  {
+    "file": "details/panel.js",
+    "desc": "details/panel.js"
+  },
+  {
+    "file": "details/visitor-paint.js",
+    "desc": "details/visitor-paint.js"
+  },
+  {
+    "file": "email/transcript.js",
+    "desc": "email/transcript.js"
+  },
+  {
+    "file": "header/meta.js",
+    "desc": "header/meta.js"
+  },
+  {
+    "file": "header/more-menu.js",
+    "desc": "header/more-menu.js"
+  },
+  {
+    "file": "header/sounds.js",
+    "desc": "header/sounds.js"
+  },
+  {
+    "file": "inbox/filter.js",
+    "desc": "inbox/filter.js"
+  },
+  {
+    "file": "inbox/load.js",
+    "desc": "inbox/load.js"
+  },
+  {
+    "file": "inbox/order.js",
+    "desc": "inbox/order.js"
+  },
+  {
+    "file": "inbox/paint-p2.js",
+    "desc": "inbox/paint-p2.js"
+  },
+  {
+    "file": "inbox/paint.js",
+    "desc": "inbox/paint.js"
+  },
+  {
+    "file": "inbox/render-item.js",
+    "desc": "inbox/render-item.js"
+  },
+  {
+    "file": "inbox/typing-sticky.js",
+    "desc": "inbox/typing-sticky.js"
+  },
+  {
+    "file": "inbox/unread.js",
+    "desc": "inbox/unread.js"
+  },
+  {
+    "file": "messages/helpers.js",
+    "desc": "messages/helpers.js"
+  },
+  {
+    "file": "messages/poll-p2.js",
+    "desc": "messages/poll-p2.js"
+  },
+  {
+    "file": "messages/poll-parts/01-poll.js",
+    "desc": "messages/poll-parts/01-poll.js"
+  },
+  {
+    "file": "messages/poll-parts/02-poll.js",
+    "desc": "messages/poll-parts/02-poll.js"
+  },
+  {
+    "file": "messages/prior-threads.js",
+    "desc": "messages/prior-threads.js"
+  },
+  {
+    "file": "messages/reactions.js",
+    "desc": "messages/reactions.js"
+  },
+  {
+    "file": "messages/receipts.js",
+    "desc": "messages/receipts.js"
+  },
+  {
+    "file": "messages/render.js",
+    "desc": "messages/render.js"
+  },
+  {
+    "file": "messages/scroll.js",
+    "desc": "messages/scroll.js"
+  },
+  {
+    "file": "messages/system-close-join-p2.js",
+    "desc": "messages/system-close-join-p2.js"
+  },
+  {
+    "file": "messages/system-close-join-parts/01-system-close-join.js",
+    "desc": "messages/system-close-join-parts/01-system-close-join.js"
+  },
+  {
+    "file": "messages/system-close-join-parts/02-system-close-join.js",
+    "desc": "messages/system-close-join-parts/02-system-close-join.js"
+  },
+  {
+    "file": "notes/notes.js",
+    "desc": "notes/notes.js"
+  },
+  {
+    "file": "presence/badge.js",
+    "desc": "presence/badge.js"
+  },
+  {
+    "file": "presence/inbox.js",
+    "desc": "presence/inbox.js"
+  },
+  {
+    "file": "presence/normalize-parts/01-normalize.js",
+    "desc": "presence/normalize-parts/01-normalize.js"
+  },
+  {
+    "file": "presence/normalize-parts/02-normalize.js",
+    "desc": "presence/normalize-parts/02-normalize.js"
+  },
+  {
+    "file": "realtime/bind-all.js",
+    "desc": "realtime/bind-all.js"
+  },
+  {
+    "file": "realtime/bind-conversation.js",
+    "desc": "realtime/bind-conversation.js"
+  },
+  {
+    "file": "realtime/bind-inbox.js",
+    "desc": "realtime/bind-inbox.js"
+  },
+  {
+    "file": "realtime/bind-lifecycle.js",
+    "desc": "realtime/bind-lifecycle.js"
+  },
+  {
+    "file": "realtime/bind-messages.js",
+    "desc": "realtime/bind-messages.js"
+  },
+  {
+    "file": "realtime/bind-presence.js",
+    "desc": "realtime/bind-presence.js"
+  },
+  {
+    "file": "realtime/bind-typing.js",
+    "desc": "realtime/bind-typing.js"
+  },
+  {
+    "file": "realtime/helpers-p2.js",
+    "desc": "realtime/helpers-p2.js"
+  },
+  {
+    "file": "realtime/helpers.js",
+    "desc": "realtime/helpers.js"
+  },
+  {
+    "file": "realtime/init.js",
+    "desc": "realtime/init.js"
+  },
+  {
+    "file": "realtime/msg-helpers.js",
+    "desc": "realtime/msg-helpers.js"
+  },
+  {
+    "file": "security/block-ip-p2.js",
+    "desc": "security/block-ip-p2.js"
+  },
+  {
+    "file": "security/block-ip.js",
+    "desc": "security/block-ip.js"
+  },
+  {
+    "file": "tags/tags.js",
+    "desc": "tags/tags.js"
+  },
+  {
+    "file": "typing/agent-typing.js",
+    "desc": "typing/agent-typing.js"
+  },
+  {
+    "file": "wire/events.js",
+    "desc": "wire/events.js"
+  }
+]

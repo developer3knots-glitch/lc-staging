@@ -1,0 +1,193 @@
+/* 28-admin-premium.css part 28 */
+.lc-traffic-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.85rem 1.05rem;
+    border-top: 1px solid #eef2f6;
+    background: #fafbfc;
+}
+
+.lc-traffic-pager-meta {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.lc-traffic-pager-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.lc-traffic-page-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.lc-traffic-page-size select {
+    min-height: 34px;
+    border: 1px solid var(--lc-border);
+    border-radius: 8px;
+    padding: 0.25rem 0.5rem;
+    font: inherit;
+    font-size: 0.82rem;
+    background: #fff;
+}
+
+.lc-traffic-pager-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.lc-traffic-pager-btns .lc-btn {
+    width: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.lc-traffic-pager-btns .lc-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.lc-traffic-pager-pages {
+    min-width: 3.5rem;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+
+    .lc-traffic-table th:nth-child(7),
+    .lc-traffic-table td:nth-child(7),
+    .lc-traffic-table th:nth-child(8),
+    .lc-traffic-table td:nth-child(8) {
+        display: none;
+    }
+}
+
+@media (max-width: 720px) {
+    .lc-traffic-toolbar {
+        flex-wrap: nowrap;
+    }
+
+    .lc-traffic-brand {
+        width: 120px;
+    }
+
+    .lc-traffic-tab-label {
+        display: none;
+    }
+
+    .lc-traffic-tab {
+        padding: 0.55rem 0.65rem;
+    }
+
+    .lc-traffic-pager {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lc-traffic-pager-controls {
+        justify-content: space-between;
+    }
+}
+
+.lc-agent-brand-hint {
+    margin: 0.35rem 0 0.75rem;
+    font-size: 0.74rem;
+    color: var(--lc-muted);
+    line-height: 1.45;
+}
+
+.lc-agents-tip {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+
+.lc-agents-tip>i {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #ede9fe;
+    color: #6d28d9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.lc-agents-tip strong {
+    display: block;
+    font-size: 0.84rem;
+    margin-bottom: 0.2rem;
+}
+
+.lc-agents-tip p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--lc-muted);
+    line-height: 1.55;
+}
+
+@media (max-width: 1100px) {
+    .lc-agents-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lc-hero-metrics-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .lc-agents-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lc-agents-compose {
+        position: static;
+    }
+
+    .lc-agent-card-meta {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+}
+
+/* ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª Settings ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬╝╬ô├▓┬ÑΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£ΓûÆ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£Γòæ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╢├⌐╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├▓├│╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝╬ô├▓├ª */
+.lc-settings-page {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.lc-hero-settings {
+    background:
+        radial-gradient(circle at 15% 78%, rgba(244, 63, 94, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--lc-primary) 28%, transparent), transparent 40%),
+        linear-gradient(135deg, #0b1220 0%, #1a1020 38%, #1e293b 65%, #4c0519 100%);
+}
+
+.lc-settings-alert {
+    margin-bottom: 1rem;
+}

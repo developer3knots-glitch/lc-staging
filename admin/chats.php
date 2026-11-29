@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from chats-parts — edit parts then: node tools/build-php-from-parts.mjs admin/chats.php */
 require_once __DIR__ . '/../includes/auth.php';
 $agent = lc_require_auth();
 $selectedId = (int) ($_GET['id'] ?? 0);
@@ -177,7 +178,6 @@ require __DIR__ . '/includes/header.php';
                     <span class="lc-visitor-presence-dot" aria-hidden="true"></span>
                     <span id="lc-visitor-presence-text">Visitor status unknown</span>
                 </div>
-
                 <div class="lc-chat-messages lc-chat-messages-pro" id="lc-messages"></div>
 
                 <div class="lc-typing-indicator" id="lc-typing-indicator" hidden aria-live="polite" aria-atomic="true">
@@ -340,7 +340,6 @@ require __DIR__ . '/includes/header.php';
                         <i class="ti ti-mail"></i> Email chat to customer
                     </button>
                 </div>
-
                 <div class="lc-details-contact" id="lc-details-contact" data-rail-section="contact">
                     <h4 class="lc-details-contact-title">Contact</h4>
                     <label class="lc-details-contact-label" for="lc-details-name-input" data-rail-field="name">Name</label>
@@ -494,7 +493,6 @@ require __DIR__ . '/includes/header.php';
         </div>
     </div>
 </div>
-
 <div class="lc-canned-modal" id="lc-canned-create" hidden>
     <div class="lc-canned-modal-backdrop" id="lc-canned-create-backdrop"></div>
     <div class="lc-canned-modal-card" role="dialog" aria-modal="true" aria-labelledby="lc-canned-create-title">

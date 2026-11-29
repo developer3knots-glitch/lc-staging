@@ -1,0 +1,16 @@
+
+.lc-hx-archive-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 0.8rem;
+    font-weight: 650;
+    padding: 0.45rem 0.7rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+

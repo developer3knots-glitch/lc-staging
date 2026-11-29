@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from login-parts — edit parts then: node tools/build-php-from-parts.mjs admin/login.php */
 require_once __DIR__ . '/../includes/auth.php';
 
 if (!lc_installed()) {
@@ -353,7 +354,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                value="<?= htmlspecialchars($rememberEmail) ?>"
                                autocomplete="username">
                     </div>
-
                     <div class="ll-field">
                         <div class="ll-label-row">
                             <label class="ll-label" for="lc-login-password">Password</label>

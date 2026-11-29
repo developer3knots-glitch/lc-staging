@@ -1,0 +1,153 @@
+/* 11-widget-premium.css part 11 */
+.lcw-email-export-compose {
+    margin: 0 0 0.45rem;
+    align-items: center;
+}
+.lcw-email-export-link {
+    border: none;
+    background: transparent;
+    color: var(--lcw-primary-dark);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    padding: 0.15rem 0.25rem;
+}
+.lcw-email-export-link:hover { color: var(--lcw-primary); }
+.lcw-email-export-compose .lcw-email-export-panel {
+    width: 100%;
+    margin-top: 0.35rem;
+}
+.lcw-msg.has-attachment { max-width: min(92%, 280px); padding: 0.45rem 0.6rem; }
+.lcw-chat-text { margin-bottom: 0.4rem; white-space: pre-wrap; word-break: break-word; }
+.lcw-attach-gated { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.lcw-attach-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.2rem 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: none;
+}
+.lcw-attach-link:hover .lcw-attach-link-text strong {
+    text-decoration-thickness: 2px;
+}
+.lcw-attach-link-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* High contrast on both light + dark bubbles */
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+.lcw-attach-link-icon svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+}
+.lcw-agent .lcw-attach-link-icon {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.2);
+}
+.lcw-visitor .lcw-attach-link-icon {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(255, 255, 255, 0.55);
+}
+.lcw-attach-link-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    min-width: 0;
+}
+.lcw-attach-link-text strong {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 200px;
+    color: inherit;
+    opacity: 1;
+}
+.lcw-attach-link-text span {
+    font-size: 0.64rem;
+    opacity: 0.85;
+    color: inherit;
+}
+/* Dark panel: keep chip readable on dark agent bubbles too */
+#lc-panel.lcw-theme-dark .lcw-attach-link-icon {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: rgba(248, 250, 252, 0.9);
+}
+#lc-panel.lcw-theme-light .lcw-attach-link-icon {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+}
+.lcw-attach-gated-preview[hidden] { display: none !important; }
+.lcw-attach-gated.is-open .lcw-attach-link-text span::after { content: none; }
+.lcw-attach-image {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.lcw-attach-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+}
+.lcw-attach-file {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.55rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    text-decoration: none;
+    color: inherit;
+}
+.lcw-agent .lcw-attach-file { background: rgba(255, 255, 255, 0.72); color: #0f172a; }
+.lcw-attach-file-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 0.62rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.lcw-attach-file-body { display: flex; flex-direction: column; gap: 0.08rem; min-width: 0; }
+.lcw-attach-file-body strong {
+    font-size: 0.74rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+}
+.lcw-attach-file-body span { font-size: 0.66rem; opacity: 0.78; }

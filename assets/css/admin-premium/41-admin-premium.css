@@ -1,0 +1,194 @@
+/* 41-admin-premium.css part 41 */
+body.lc-page-chats .lc-chat-compose-pro {
+    padding: 0.7rem 1rem 0.8rem;
+    border-top: 1px solid #e8edf3;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+body.lc-page-chats .lc-chat-compose-tools {
+    margin-bottom: 0;
+}
+
+body.lc-page-chats .lc-chat-compose-inner {
+    border-radius: 12px;
+    background: #f8fafc;
+    padding: 0.35rem 0.4rem;
+}
+
+body.lc-page-chats .lc-chat-compose-hint {
+    margin: 0;
+}
+
+@media (max-width: 820px), (max-height: 760px) {
+    .lc-chat-compose-pro textarea {
+        min-height: clamp(64px, 12vh, 96px);
+        max-height: clamp(104px, 22vh, 168px);
+    }
+}
+
+@media (max-width: 640px) {
+    .lc-compose-mode-tab span,
+    .lc-chat-canned-toggle span {
+        display: none;
+    }
+
+    .lc-compose-mode-tab,
+    .lc-chat-canned-toggle {
+        padding: 0.4rem 0.55rem;
+    }
+
+    .lc-chat-compose-pro {
+        padding: 0.55rem 0.65rem 0.6rem;
+    }
+
+    .lc-chat-compose-pro textarea {
+        min-height: 84px;
+        max-height: min(160px, 28vh);
+        font-size: 16px;
+    }
+}
+
+.lc-chat-attach-btn.is-busy {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* Draft attachment in compose (send on button) */
+.lc-attach-preview {
+    margin: 0 0 0.55rem;
+}
+
+.lc-attach-preview[hidden] {
+    display: none !important;
+}
+
+.lc-attach-preview-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+    padding: 0.4rem;
+    border-radius: 10px;
+    border: 1px solid var(--lc-border);
+    background: #f8fafc;
+    min-width: 0;
+}
+
+.lc-attach-preview-thumb {
+    width: 100%;
+    height: 72px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #e2e8f0;
+    display: block;
+}
+
+.lc-attach-preview-pdf {
+    width: 100%;
+    height: 72px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.lc-attach-preview-meta {
+    flex: unset;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.06rem;
+}
+
+.lc-attach-preview-meta strong {
+    font-size: 0.68rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lc-attach-preview-meta span {
+    font-size: 0.6rem;
+    color: var(--lc-muted);
+}
+
+.lc-attach-preview-hint {
+    color: #0369a1 !important;
+    font-weight: 600;
+}
+
+.lc-attach-preview-clear {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #64748b;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    font-size: 0.75rem;
+    padding: 0;
+}
+
+.lc-attach-preview-clear:hover {
+    background: #fff;
+    color: #dc2626;
+}
+
+.lc-email-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    z-index: 40;
+    width: min(340px, 92vw);
+    background: #fff;
+    border: 1px solid var(--lc-border);
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.14);
+    padding: 0.85rem 0.9rem 1rem;
+}
+
+.lc-email-panel[hidden] {
+    display: none !important;
+}
+
+.lc-email-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.lc-email-panel-head strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+}
+
+.lc-email-transcript-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--lc-border);
+    border-radius: 10px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 0.84rem;
+    margin: 0.25rem 0 0.55rem;
+    background: #f8fafc;
+}

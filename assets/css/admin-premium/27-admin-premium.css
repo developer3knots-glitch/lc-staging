@@ -1,0 +1,197 @@
+/* 27-admin-premium.css part 27 */
+.lc-traffic-page {
+    display: inline-block;
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 0.22rem 0.55rem;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.78rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    border: 1px solid #e2e8f0;
+}
+
+.lc-traffic-action-btn {
+    white-space: nowrap;
+}
+
+.lc-traffic-supervise.is-on {
+    background: #ecfdf3;
+    color: #166534;
+    border-color: #86efac;
+    cursor: default;
+}
+
+.lc-traffic-supervise.is-on:hover {
+    background: #ecfdf3;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.lc-traffic-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.lc-traffic-start-quiet {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+}
+
+.lc-traffic-start-quiet:hover {
+    border-color: #2f6fed;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.lc-traffic-start-quiet:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.lc-traffic-start-quiet .ti {
+    font-size: 0.95rem;
+}
+
+.lc-traffic-device {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 220px;
+}
+
+.lc-traffic-device-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    color: #4338ca;
+    flex-shrink: 0;
+}
+
+.lc-traffic-device-icon .ti {
+    font-size: 0.95rem;
+}
+
+.lc-traffic-device.is-mobile .lc-traffic-device-icon {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.lc-traffic-device.is-tablet .lc-traffic-device-icon {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.lc-traffic-device.is-desktop .lc-traffic-device-icon {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.lc-traffic-device-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    min-width: 0;
+}
+
+.lc-traffic-device-text strong {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.2;
+}
+
+.lc-traffic-device-text span {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 170px;
+}
+
+.lc-traffic-empty {
+    text-align: center;
+    padding: 3.5rem 1.5rem;
+    color: var(--lc-muted);
+}
+
+.lc-traffic-empty-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 0.85rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #94a3b8;
+    border: 1px solid #e2e8f0;
+}
+
+.lc-traffic-empty-icon i {
+    font-size: 1.45rem;
+    margin: 0;
+}
+
+.lc-traffic-empty i {
+    font-size: 2rem;
+    margin-bottom: 0.65rem;
+    display: block;
+}
+
+.lc-traffic-empty p {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--lc-ink);
+}
+
+.lc-traffic-empty span {
+    font-size: 0.875rem;
+    max-width: 360px;
+    display: inline-block;
+    line-height: 1.45;
+}
+
+.lc-traffic-loading-row td {
+    text-align: center;
+    color: var(--lc-muted);
+    padding: 2.5rem 1rem;
+}
+
+.lc-traffic-loading-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 600;
+}
+
+.lc-traffic-spinner {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #e2e8f0;
+    border-top-color: var(--lc-primary);
+    animation: lc-spin 0.7s linear infinite;
+}

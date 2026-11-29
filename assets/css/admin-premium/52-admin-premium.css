@@ -1,0 +1,194 @@
+/* 52-admin-premium.css part 52 */
+.lc-home-banner-art {
+    width: 180px;
+    min-width: 160px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.lc-home-banner-mail {
+    width: 156px;
+    height: auto;
+    display: block;
+    filter: none;
+}
+
+.lc-home-section {
+    margin: 0 0 2rem;
+}
+
+.lc-home-section-title {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #374151;
+    letter-spacing: -0.01em;
+}
+
+.lc-home-rt {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.lc-home-rt-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lc-home-rt-card {
+    background: #f5f6f8;
+    border: 1px solid #eceef2;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem 1.35rem;
+    text-decoration: none;
+    color: inherit;
+    min-height: 132px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    box-shadow: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+a.lc-home-rt-card:hover {
+    background: #eef0f3;
+    border-color: #e2e5ea;
+    box-shadow: none;
+}
+
+.lc-home-rt-label {
+    font-size: 0.9375rem;
+    color: #6b7280;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.35;
+}
+
+.lc-home-rt-value {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #111827;
+    line-height: 1;
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.lc-home-rt-value-sm {
+    font-size: 1.55rem;
+    letter-spacing: -0.03em;
+    padding-top: 1.35rem;
+}
+
+.lc-home-rt-suffix {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0;
+    margin-left: 0.35rem;
+}
+
+.lc-home-rt-agents {
+    justify-content: flex-start;
+    gap: 0.9rem;
+}
+
+.lc-home-invite {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 38px;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #111827 !important;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    box-shadow: none;
+    margin-top: 0.35rem;
+}
+
+.lc-home-invite:hover {
+    background: #fff;
+    border-color: #9ca3af;
+}
+
+.lc-home-week {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem 1.25rem;
+}
+
+.lc-home-week-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+}
+
+.lc-home-week-kicker {
+    margin: 0 0 0.35rem;
+    font-size: 0.9375rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.lc-home-week-total {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem 0.85rem;
+    margin-top: 0.15rem;
+}
+
+.lc-home-week-total strong {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #111827;
+    line-height: 1;
+}
+
+.lc-home-week-delta {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b7280;
+    line-height: 1.2;
+}
+
+.lc-home-week-delta.is-down {
+    color: #dc2626;
+}
+
+.lc-home-week-delta.is-up {
+    color: #059669;
+}
+
+.lc-home-week-chip {
+    display: none;
+}
+
+.lc-home-week-link {
+    display: inline-block;
+    margin-top: 0.55rem;
+    color: #2563eb;
+    font-weight: 500;
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.lc-home-week-link:hover {
+    text-decoration: underline;
+}

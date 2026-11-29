@@ -1,0 +1,193 @@
+/* 51-admin-premium.css part 51 */
+.lc-home-avatar-gallery-item:hover {
+    box-shadow: 0 0 0 2px #cbd5e1;
+}
+
+.lc-home-avatar-gallery-item.is-selected {
+    box-shadow: 0 0 0 3px #2563eb;
+}
+
+.lc-home-avatar-gallery-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    padding: 0.85rem 1.25rem 1.15rem;
+    border-top: 1px solid #eef2f6;
+}
+
+.lc-home-avatar-gallery-cancel,
+.lc-home-avatar-gallery-save {
+    min-height: 38px;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.lc-home-avatar-gallery-cancel {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #111827;
+}
+
+.lc-home-avatar-gallery-cancel:hover {
+    background: #f9fafb;
+}
+
+.lc-home-avatar-gallery-save {
+    border: 1px solid #93c5fd;
+    background: #bfdbfe;
+    color: #fff;
+}
+
+.lc-home-avatar-gallery-save:not(:disabled) {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.lc-home-avatar-gallery-save:not(:disabled):hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.lc-home-avatar-gallery-save:disabled {
+    opacity: 0.95;
+    cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+    .lc-home-avatar-gallery-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.lc-home-unread {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: #eef4ff;
+    color: #1e3a8a;
+    font-size: 0.9rem;
+}
+
+.lc-home-unread a {
+    color: #1d4ed8;
+}
+
+.lc-home-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    margin: 0 0 2.25rem;
+    padding: 1.75rem 2rem 1.8rem 2.25rem;
+    min-height: 0;
+    border-radius: 8px;
+    background: #e6f4ff;
+    border: none;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.lc-home-banner[hidden] {
+    display: none !important;
+}
+
+.lc-home-banner-close {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+.lc-home-banner-close:hover {
+    background: rgba(15, 23, 42, 0.05);
+    color: #475569;
+}
+
+.lc-home-banner-copy {
+    flex: 1 1 auto;
+    max-width: none;
+    position: relative;
+    z-index: 1;
+    padding-right: 1rem;
+}
+
+.lc-home-banner h2 {
+    margin: 0 0 0.55rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #111827;
+    line-height: 1.3;
+}
+
+.lc-home-banner p {
+    margin: 0 0 1.35rem;
+    color: #111827;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    font-weight: 400;
+    max-width: 42rem;
+}
+
+.lc-home-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.lc-home-banner-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0.5rem 1.125rem;
+    border-radius: 6px;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border: 1px solid #000;
+    box-shadow: none;
+    line-height: 1.2;
+}
+
+.lc-home-banner-btn:hover {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+}
+
+.lc-home-banner-link {
+    color: #2563eb;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    line-height: 1.2;
+}
+
+.lc-home-banner-link:hover {
+    color: #1d4ed8;
+}

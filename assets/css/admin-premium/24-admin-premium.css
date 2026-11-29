@@ -1,0 +1,195 @@
+/* 24-admin-premium.css part 24 */
+.lc-avatar-picker-pro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+}
+
+.lc-avatar-picker-pro .lc-avatar-picker-body {
+    width: 100%;
+}
+
+.lc-avatar-picker-pro .lc-avatar-presets {
+    justify-content: flex-start;
+}
+
+.lc-avatar-picker-pro .lc-avatar-upload {
+    justify-content: flex-start;
+}
+
+.lc-avatar-picker-compact {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0.9rem;
+    background: #fff;
+}
+
+.lc-avatar-picker-compact .lc-avatar-picker-preview {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.35rem;
+}
+
+.lc-avatar-picker-compact .lc-avatar-picker-preview img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px #eff6ff;
+}
+
+.lc-avatar-picker-compact .lc-avatar-upload {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lc-avatar-picker-modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.lc-avatar-picker [data-avatar-modal] .lc-home-avatar-gallery-foot {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+/* Portaled to body — always above admin chrome */
+body>.lc-home-avatar-gallery[data-avatar-modal] {
+    z-index: 4000;
+}
+
+body.lc-avatar-modal-open {
+    overflow: hidden;
+}
+
+/* ── Traffic (LiveChat-style visitor monitor) ── */
+.lc-traffic {
+    max-width: 100%;
+}
+
+.lc-traffic-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin: 0 0 0.85rem;
+}
+
+.lc-traffic-head-copy {
+    min-width: 0;
+}
+
+.lc-traffic-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lc-muted);
+}
+
+.lc-traffic-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+    animation: lc-traffic-pulse 1.8s ease-out infinite;
+}
+
+@keyframes lc-traffic-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+.lc-traffic-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--lc-ink);
+    line-height: 1.15;
+}
+
+.lc-traffic-sub {
+    margin: 0.3rem 0 0;
+    font-size: 0.875rem;
+    color: var(--lc-muted);
+    line-height: 1.4;
+}
+
+.lc-traffic-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: nowrap;
+    margin: 0 0 1rem;
+    width: 100%;
+}
+
+.lc-traffic-search-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 360px;
+}
+
+.lc-traffic-search-wrap i {
+    position: absolute;
+    left: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+    font-size: 1rem;
+}
+
+.lc-traffic-search-wrap input {
+    width: 100%;
+    min-height: 40px;
+    padding: 0.5rem 0.85rem 0.5rem 2.25rem;
+    border: 1px solid var(--lc-border);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.875rem;
+    background: #fff;
+    color: var(--lc-ink);
+    box-shadow: var(--lc-shadow-sm);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lc-traffic-search-wrap input:focus {
+    outline: none;
+    border-color: color-mix(in srgb, var(--lc-primary) 55%, var(--lc-border));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lc-primary) 18%, transparent);
+}
+
+.lc-traffic-brand {
+    flex: 0 0 auto;
+    width: 150px;
+    min-height: 40px;
+    border: 1px solid var(--lc-border);
+    border-radius: 10px;
+    padding: 0.4rem 0.75rem;
+    font: inherit;
+    font-size: 0.875rem;
+    background: #fff;
+    box-shadow: var(--lc-shadow-sm);
+}

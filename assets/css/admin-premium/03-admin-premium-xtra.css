@@ -1,0 +1,16 @@
+}
+
+.lc-top-search-kbd {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.45);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    line-height: 1.2;
+}
+

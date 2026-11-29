@@ -1,0 +1,160 @@
+/* 03-widget-premium.css part 3 */
+}
+.lcw-head-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.15s, opacity 0.15s;
+}
+.lcw-head-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(1.04);
+}
+.lcw-head-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+.lcw-head-btn-close:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+#lc-panel-head {
+    justify-content: space-between;
+}
+
+/* ????????? Waiting bar ????????? */
+.lcw-waiting-bar {
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 1rem;
+    background: color-mix(in srgb, var(--lcw-primary) 8%, #fff);
+    border-bottom: 1px solid color-mix(in srgb, var(--lcw-primary) 18%, transparent);
+    font-size: 0.76rem;
+    color: var(--lcw-muted);
+    flex-shrink: 0;
+}
+.lcw-waiting-bar.is-visible { display: flex; }
+.lcw-typing-dots {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+}
+.lcw-typing-dots span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--lcw-primary);
+    animation: lcw-typing 1.2s ease-in-out infinite;
+}
+.lcw-typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.lcw-typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes lcw-typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+    30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Peer typing (agent is typing) ??? WhatsApp-style bubble */
+.lcw-typing-indicator {
+    flex-shrink: 0;
+    padding: 0.15rem 0.9rem 0.45rem;
+    background: transparent;
+}
+.lcw-typing-indicator[hidden] { display: none !important; }
+.lcw-typing-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.lcw-typing-bubble {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0.55rem 0.85rem;
+    border-radius: 16px 16px 16px 4px;
+    background: #fff;
+    border: 1px solid var(--lcw-border, #e2e8f0);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+.lcw-typing-bubble span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #94a3b8;
+    animation: lcw-typing 1.2s ease-in-out infinite;
+}
+.lcw-typing-bubble span:nth-child(2) { animation-delay: 0.15s; }
+.lcw-typing-bubble span:nth-child(3) { animation-delay: 0.3s; }
+.lcw-typing-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--lcw-muted, #64748b);
+    font-style: italic;
+}
+
+/* ????????? Pre-chat ????????? */
+.lcw-prechat {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.85rem 1rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    -webkit-overflow-scrolling: touch;
+}
+
+.lcw-status-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.8rem 0.95rem;
+    background: var(--lcw-surface);
+    border-radius: 14px;
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    flex-shrink: 0;
+}
+.lcw-status-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lcw-ink);
+    background: color-mix(in srgb, var(--lcw-primary) 22%, #fff);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lcw-primary) 30%, transparent);
+}
+.lcw-status-icon.is-away {
+    background: #fef3c7;
+    color: #b45309;
+    box-shadow: inset 0 0 0 1px #fde68a;
+}
+.lcw-status-icon.is-online {
+    background: color-mix(in srgb, var(--lcw-primary) 18%, #fff);
+    color: color-mix(in srgb, var(--lcw-primary) 70%, #0f172a);
+}
+#lc-prechat-status-text {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--lcw-ink);
+    font-weight: 500;
+}
+.lcw-response-hint {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    color: var(--lcw-muted);
+    font-weight: 500;
+}

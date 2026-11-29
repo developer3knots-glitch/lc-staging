@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from traffic-parts — edit parts then: node tools/build-php-from-parts.mjs admin/traffic.php */
 require_once __DIR__ . '/../includes/auth.php';
 $agent = lc_require_auth();
 lc_ensure_brands_schema();
@@ -135,7 +136,6 @@ require __DIR__ . '/includes/header.php';
             </div>
         </div>
     </div>
-
     <aside class="lc-traffic-meta lc-details-rail" id="lc-traffic-meta" aria-hidden="true" aria-label="Visitor details">
         <div class="lc-details-rail-top">
             <div class="lc-details-rail-tabs">
@@ -211,4 +211,3 @@ require __DIR__ . '/includes/header.php';
 <div class="lc-traffic-meta-backdrop" id="lc-traffic-meta-backdrop" aria-hidden="true"></div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
-

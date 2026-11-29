@@ -1,0 +1,16 @@
+    }
+    #lc-widget-root.lcw-panel-open .lcw-teaser {
+        max-width: calc(100vw - 88px);
+        right: 0;
+    }
+    #lc-widget-root.lcw-panel-open .lcw-attach-link-text strong,
+    #lc-widget-root.lcw-panel-open .lcw-attach-file-body strong {
+        max-width: 46vw;
+    }
+}
+
+#lc-widget-root .lcw-msg-wrap,
+#lc-widget-root .lcw-msg-row {
+    position: relative;
+}
+

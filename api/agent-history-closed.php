@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from agent-history-closed-parts — edit parts then: node tools/build-php-from-parts.mjs api/agent-history-closed.php */
 /**
  * Closed chat history for reports — search (name / email / phone) + pagination.
  */
@@ -164,7 +165,6 @@ try {
         }
         return floor($secs / 3600) . 'h ' . floor(($secs % 3600) / 60) . 'm';
     };
-
     $blockedIpCache = [];
     $rows = [];
     foreach ($raw as $r) {

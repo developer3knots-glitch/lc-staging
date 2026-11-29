@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from agent-visitors-parts — edit parts then: node tools/build-php-from-parts.mjs api/agent-visitors.php */
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/pageviews.php';
 
@@ -162,7 +163,6 @@ try {
     ");
     $statsStmt->execute($scopeParams);
     $statsRow = $statsStmt->fetch() ?: ['ips' => 0, 'clicks' => 0];
-
     $listStmt = $db->prepare("
         SELECT
             pv.id,
@@ -326,7 +326,6 @@ try {
             'clicks' => (int) $pageRow['clicks'],
         ];
     }
-
     $countryStmt = $db->prepare("
         SELECT COALESCE(NULLIF(TRIM(v.country), ''), 'Unknown') AS country, COUNT(*) AS clicks
         FROM visitor_page_views pv

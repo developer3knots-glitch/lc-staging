@@ -1,0 +1,16 @@
+    border-top: 1px solid var(--lc-border);
+}
+
+.lc-canned-templates-head {
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.25rem;
+}
+
+.lc-canned-templates-head i {
+    color: #d97706;
+}
+

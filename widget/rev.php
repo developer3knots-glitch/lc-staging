@@ -21,7 +21,7 @@ if (is_dir($srcDir)) {
     foreach (glob($srcDir . '/[0-9][0-9]-*.js') ?: [] as $f) {
         $files[] = $f;
     }
-    foreach (['presence', 'realtime'] as $sub) {
+    foreach (['presence', 'realtime', 'chat'] as $sub) {
         $subDir = $srcDir . '/' . $sub;
         if (is_dir($subDir)) {
             foreach (glob($subDir . '/*.js') ?: [] as $f) {

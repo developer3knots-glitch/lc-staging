@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from agent-conversations-parts — edit parts then: node tools/build-php-from-parts.mjs api/agent-conversations.php */
 require_once __DIR__ . '/../includes/auth.php';
 $agent = lc_auth_agent();
 if (!$agent) {
@@ -143,7 +144,6 @@ try {
         $supStmt->execute([$agentId]);
         $supervisedConvIds = array_flip($supStmt->fetchAll(PDO::FETCH_COLUMN));
     } catch (Throwable $e) {}
-
     // If the open chat is still missing from the tab query, append it so the
     // left list never goes empty while Supervise Mode is open in the center.
     if ($selectedId > 0) {

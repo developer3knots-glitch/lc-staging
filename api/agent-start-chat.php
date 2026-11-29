@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from agent-start-chat-parts — edit parts then: node tools/build-php-from-parts.mjs api/agent-start-chat.php */
 /**
  * Agent starts a chat with a browsing visitor (Traffic → Start chat).
  */
@@ -177,7 +178,6 @@ try {
         if (lc_ticket_display_enabled($brandAccountId > 0 ? $brandAccountId : null)) {
             $msg->execute([$convId, 'system', lc_conversation_reference_message($convId)]);
         }
-
         $conv = lc_get_conversation($convId);
         $created = true;
     } else {
@@ -342,7 +342,6 @@ try {
     } catch (Throwable $e) {
         $seedMessages = [];
     }
-
     // Invite and inbox fanout run after the JSON response so a slow realtime
     // server cannot turn this request into an HTML fatal (invalid JSON in the browser).
     $inviteUids = [];

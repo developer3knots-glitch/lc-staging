@@ -1,0 +1,183 @@
+/* 03-superadmin.css part 3 */
+.sa-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 1.75rem 1.7rem;
+  background:
+    linear-gradient(135deg, rgba(18, 28, 48, 0.95), rgba(10, 16, 28, 0.9)),
+    radial-gradient(500px 220px at 90% 0%, rgba(45, 212, 168, 0.18), transparent 60%);
+  border: 1px solid var(--sa-line);
+  box-shadow: var(--sa-shadow);
+  margin-bottom: 1.25rem;
+}
+
+.sa-hero::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -60px;
+  top: -90px;
+  border-radius: 50%;
+  background: rgba(45, 212, 168, 0.12);
+  filter: blur(20px);
+  animation: sa-float 9s ease-in-out infinite;
+}
+
+.sa-hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+.sa-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sa-accent);
+  background: var(--sa-accent-soft);
+  border: 1px solid rgba(45, 212, 168, 0.25);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.sa-hero h2 {
+  margin: 0;
+  font-family: var(--sa-display);
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.sa-hero-lead {
+  margin: 0.65rem 0 0;
+  max-width: 38ch;
+  color: var(--sa-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.sa-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.sa-stat {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--sa-line);
+  border-radius: 14px;
+  padding: 0.85rem 0.95rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.sa-stat:hover {
+  border-color: rgba(45, 212, 168, 0.35);
+  transform: translateY(-2px);
+}
+.sa-stat.is-accent {
+  background: linear-gradient(145deg, rgba(45, 212, 168, 0.16), rgba(18, 184, 134, 0.06));
+  border-color: rgba(45, 212, 168, 0.3);
+}
+.sa-stat-val {
+  display: block;
+  font-family: var(--sa-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.sa-stat-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sa-muted);
+  font-weight: 600;
+}
+
+.sa-pulse-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.sa-pulse {
+  border-radius: 16px;
+  padding: 1rem 1.05rem;
+  background: var(--sa-panel-soft);
+  border: 1px solid var(--sa-line);
+  backdrop-filter: blur(10px);
+}
+.sa-pulse-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+}
+.sa-pulse-top i {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--sa-accent-soft);
+  color: var(--sa-accent);
+  font-size: 1rem;
+}
+.sa-pulse-top i.is-blue { background: rgba(96,165,250,0.14); color: var(--sa-blue); }
+.sa-pulse-top i.is-warn { background: rgba(251,191,36,0.14); color: var(--sa-warn); }
+.sa-pulse-top i.is-rose { background: var(--sa-danger-soft); color: var(--sa-danger); }
+.sa-pulse strong {
+  display: block;
+  font-family: var(--sa-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.sa-pulse span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--sa-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sa-panel {
+  background: var(--sa-panel-bg);
+  border: 1px solid var(--sa-line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+}
+
+.sa-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.05rem 1.2rem;
+  border-bottom: 1px solid var(--sa-line);
+  background: rgba(255,255,255,0.02);
+}
+
+.sa-panel-head h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.sa-panel-head h3 i { color: var(--sa-accent); }

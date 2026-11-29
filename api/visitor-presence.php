@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from visitor-presence-parts — edit parts then: node tools/build-php-from-parts.mjs api/visitor-presence.php */
 /**
  * Fast visitor presence pulse — same realtime path as typing (confirmed publish).
  * POST: visitor_uid, chat_open, page_visible, conversation_id?, presence_ts?
@@ -168,7 +169,6 @@ try {
         'last_seen' => $lastSeen,
         'presence_ts' => $prevTs,
     ])['status'] ?? '');
-
     if ($leftSite) {
         $chatOpen = false;
         $pageVis = false;
@@ -323,7 +323,6 @@ try {
         && $fromStatus !== ''
         && $fromStatus !== 'minimized'
         && $fromStatus !== 'left';
-
     // Publish before the minimize transcript write. Use nowait so the agent badge
     // is not blocked on a confirmed 180ms curl (+ optional 40ms retry sleep).
     if (($statusChanged || $leftSite) && $conversationId > 0) {

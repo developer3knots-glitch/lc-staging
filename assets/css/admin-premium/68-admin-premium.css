@@ -1,0 +1,199 @@
+/* 68-admin-premium.css part 68 */
+.lc-hx-visitor-copy strong {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lc-hx-visitor-copy span {
+    font-size: 0.75rem;
+    color: #6b7280;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lc-hx-email {
+    color: #4b5563;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lc-hx-ticket {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.74rem;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 999px;
+    padding: 0.22rem 0.55rem;
+    color: #1d4ed8;
+}
+
+.lc-hx-num {
+    font-weight: 600;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.lc-hx-date {
+    white-space: nowrap;
+}
+
+.lc-hx-date-pill {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #0f172a;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 0.22rem 0.6rem;
+    font-size: 0.78rem;
+}
+
+.lc-hx-country-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+.lc-hx-activity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #4b5563;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.lc-hx-activity-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9ca3af;
+    flex-shrink: 0;
+}
+
+.lc-hx-activity-dot.is-closed {
+    background: #9ca3af;
+}
+
+.lc-hx-agent-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #111827;
+    font-weight: 500;
+}
+
+.lc-hx-agent-av {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #1d4ed8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+
+.lc-hx-action {
+    white-space: nowrap;
+}
+
+.lc-hx-go-chat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #111827;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.lc-hx-go-chat:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.lc-hx-view {
+    display: none;
+}
+
+.lc-hx-closed {
+    display: none;
+}
+
+.lc-history-pro .lc-history-empty {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: #6b7280;
+}
+
+.lc-history-pro .lc-history-empty i {
+    font-size: 2rem;
+    opacity: 0.35;
+    display: block;
+    margin-bottom: 0.65rem;
+}
+
+.lc-history-pro .lc-history-empty p {
+    margin: 0 0 0.35rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+@media (max-width: 900px) {
+    .lc-hx-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .lc-hx-stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .lc-hx-stat:nth-child(1),
+    .lc-hx-stat:nth-child(2) {
+        border-bottom: 1px solid #eef2f6;
+    }
+
+    .lc-hx-top {
+        flex-direction: column;
+    }
+}
+
+body.lc-page-history .lc-content {
+    background: #f6f7f9;
+    max-width: none;
+    padding: 0;
+}
+
+body.lc-page-history .lc-rpt {
+    background: #f6f7f9;
+}
+
+/* —— History / Total chats report (LiveChat-style) —— */
+.lc-rpt {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 1rem 1.75rem 2.75rem;
+    color: #1f2937;
+    background: #f6f7f9;
+}

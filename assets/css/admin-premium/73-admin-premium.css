@@ -1,0 +1,186 @@
+/* 73-admin-premium.css part 73 */
+.lc-heat-legend-seg[data-level="1"] {
+    background: var(--pill-1, #d7e6fb);
+}
+
+.lc-heat-legend-seg[data-level="2"] {
+    background: var(--pill-2, #b5d0f7);
+}
+
+.lc-heat-legend-seg[data-level="3"] {
+    background: var(--pill-3, #7eacf0);
+}
+
+.lc-heat-legend-seg[data-level="4"] {
+    background: var(--pill-4, #4b89e8);
+}
+
+.lc-heat-legend-seg[data-level="5"] {
+    background: var(--pill-5, #2f6fe0);
+}
+
+.lc-heat-legend-ticks {
+    display: flex;
+    justify-content: space-between;
+    width: 148px;
+    font-size: 0.6875rem;
+    line-height: 1;
+    color: #6b7280;
+    font-variant-numeric: tabular-nums;
+}
+
+.lc-heat-legend-ticks span {
+    flex: 0 0 auto;
+}
+
+.lc-rpt-empty {
+    padding: 1.5rem;
+    text-align: center;
+    color: #6b7280;
+}
+
+.lc-rpt-foot {
+    margin: 0.5rem 0 0;
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.lc-hx-go-chat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0.25rem 0.75rem;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.lc-hx-go-chat:hover {
+    background: #1d4ed8;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+    transform: translateY(-1px);
+}
+
+.lc-hx-go-chat:active {
+    transform: translateY(1px);
+}
+
+.lc-hx-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.lc-hx-unblock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff;
+    color: #b91c1c;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.lc-hx-unblock:hover {
+    background: #fef2f2;
+    border-color: #f87171;
+}
+
+.lc-hx-unblock:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.lc-rpt-table-closed .lc-badge-blocked {
+    display: inline-block;
+    margin-left: 0.35rem;
+    vertical-align: middle;
+    font-size: 0.65rem;
+    padding: 0.12rem 0.4rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.lc-rpt-ip-blocked {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.lc-rpt-closed-row.is-ip-blocked td:first-child strong {
+    margin-right: 0.15rem;
+}
+
+.lc-rpt-tip {
+    position: fixed;
+    z-index: 12000;
+    pointer-events: none;
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+    background: #111827;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.35;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.32);
+    max-width: 260px;
+    transform: translate(-50%, calc(-100% - 12px));
+    white-space: nowrap;
+}
+
+.lc-rpt-tip[hidden] {
+    display: none !important;
+}
+
+/* History archive reader (LiveChat-style, stays on History) */
+.lc-hx-archive {
+    position: fixed;
+    inset: 0;
+    z-index: 11050;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.lc-hx-archive[hidden] {
+    display: none !important;
+}
+
+.lc-hx-archive-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.42);
+}
+
+.lc-hx-archive-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: min(960px, 100%);
+    height: 100%;
+    background: #f8fafc;
+    box-shadow: -16px 0 40px rgba(15, 23, 42, 0.18);
+}
+
+.lc-hx-archive-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #fff;
+}
+@import url("./73-admin-premium-xtra.css");

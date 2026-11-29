@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from canned-parts — edit parts then: node tools/build-php-from-parts.mjs admin/canned.php */
 require_once __DIR__ . '/../includes/auth.php';
 $agent = lc_require_auth();
 lc_ensure_brands_schema();
@@ -176,7 +177,6 @@ require __DIR__ . '/includes/header.php';
                 </div>
             </div>
         </div>
-
         <aside class="lc-canned-aside" id="lc-canned-compose">
             <div class="lc-card lc-card-pro lc-canned-compose-card">
                 <div class="lc-card-head">

@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from agent-close-parts — edit parts then: node tools/build-php-from-parts.mjs api/agent-close.php */
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/realtime.php';
 $agent = lc_auth_agent();
@@ -164,7 +165,6 @@ try {
                 300
             );
         }
-
         // 2) conversation.updated (staff + visitor) for inbox / soft-close state.
         lc_realtime_publish_conversation_event($conversationId, 'conversation.updated', $closePayload);
         if ($visitorUid !== '' && function_exists('lc_realtime_publish_channels')) {

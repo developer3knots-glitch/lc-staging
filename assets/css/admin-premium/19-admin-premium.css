@@ -1,0 +1,186 @@
+/* 19-admin-premium.css part 19 */
+.lc-canned-search-wrap {
+    position: relative;
+    max-width: 420px;
+}
+
+.lc-canned-search-wrap i {
+    position: absolute;
+    left: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--lc-muted);
+    pointer-events: none;
+}
+
+.lc-canned-search-wrap input {
+    width: 100%;
+    padding: 0.58rem 0.85rem 0.58rem 2.35rem;
+    border: 1px solid var(--lc-border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    background: #fff;
+}
+
+.lc-canned-search-wrap input:focus {
+    outline: none;
+    border-color: color-mix(in srgb, var(--lc-primary) 45%, var(--lc-border));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lc-primary) 12%, transparent);
+}
+
+.lc-canned-list {
+    padding: 0.5rem;
+}
+
+.lc-canned-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem;
+    margin-bottom: 0.4rem;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: #fff;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.lc-canned-item:hover {
+    background: linear-gradient(90deg, #fffbeb 0%, #fff 35%);
+    border-color: #fde68a;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    transform: translateX(2px);
+}
+
+.lc-canned-item-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #fbbf24, #d97706);
+    color: #fff;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.25);
+}
+
+.lc-canned-item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-canned-item-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.3rem;
+}
+
+.lc-canned-item-top strong {
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.lc-canned-char {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #b45309;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+}
+
+.lc-canned-item-msg {
+    margin: 0 0 0.45rem;
+    font-size: 0.84rem;
+    color: var(--lc-muted);
+    line-height: 1.55;
+}
+
+.lc-canned-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    font-size: 0.72rem;
+    color: var(--lc-muted);
+}
+
+.lc-canned-item-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.lc-canned-item-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.lc-canned-delete-form {
+    margin: 0;
+}
+
+.lc-canned-copy.is-copied {
+    background: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+    color: #047857 !important;
+}
+
+.lc-canned-empty {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--lc-muted);
+}
+
+.lc-canned-empty i {
+    font-size: 2.2rem;
+    opacity: 0.35;
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.lc-canned-empty p {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--lc-ink);
+}
+
+.lc-canned-empty span {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.lc-canned-compose-card {
+    position: sticky;
+    top: 5.5rem;
+}
+
+.lc-canned-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.lc-canned-counter {
+    text-align: right;
+    font-size: 0.72rem;
+    color: var(--lc-muted);
+    margin: -0.35rem 0 0.75rem;
+    font-weight: 600;
+}
+
+.lc-canned-templates {
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+@import url("./19-admin-premium-xtra.css");

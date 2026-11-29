@@ -1,0 +1,16 @@
+    border-radius: 12px;
+    background: #f8fafc;
+    padding: 0.35rem 0.4rem;
+}
+
+body.lc-page-chats .lc-chat-compose-inner:focus-within {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+body.lc-page-chats .lc-chat-compose-hint {
+    margin: 0;
+    font-size: 0.68rem;
+    color: #94a3b8;
+}
+

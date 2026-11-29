@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from widget-init-parts — edit parts then: node tools/build-php-from-parts.mjs api/widget-init.php */
 require_once __DIR__ . '/../includes/cors.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/realtime.php';
@@ -122,7 +123,6 @@ try {
             'realtime' => lc_realtime_client_config($brandId),
         ]);
     }
-
     if (!$visitor) {
         $storedIp = function_exists('lc_visitor_ip_for_storage') ? lc_visitor_ip_for_storage($ip) : $ip;
         $country = $storedIp ? lc_resolve_country($storedIp) : '';
@@ -297,7 +297,6 @@ try {
             'realtime' => lc_realtime_client_config($brandId),
         ]);
     }
-
     $forceNew = ($input['force_new'] ?? false) === true
         || in_array((string) ($input['force_new'] ?? ''), ['1', 'true', 'yes'], true);
     if ($forceNew) {
@@ -477,7 +476,6 @@ try {
         if (lc_ticket_display_enabled($brandAccountId > 0 ? $brandAccountId : null)) {
             $msg->execute([$convId, 'system', lc_conversation_reference_message($convId)]);
         }
-
         if ($initialMessage !== '') {
             $vMsg = $db->prepare('INSERT INTO messages (conversation_id, sender_type, sender_id, message) VALUES (?, ?, ?, ?)');
             $vMsg->execute([$convId, 'visitor', $visitorId, $initialMessage]);
@@ -628,7 +626,6 @@ try {
     $closedBy = ($status === 'closed' && function_exists('lc_conversation_closed_by'))
         ? lc_conversation_closed_by($convId)
         : '';
-
     // Recent transcript for current visitor session only (floor hides closed rounds
     // until the visitor continues — then only the resumed session is returned).
     $initMessages = [];

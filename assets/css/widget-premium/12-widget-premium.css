@@ -1,0 +1,170 @@
+/* 12-widget-premium.css part 12 */
+.lcw-ticket-resume-wrap {
+    margin-top: 0.15rem;
+    text-align: center;
+}
+.lcw-ticket-resume-toggle {
+    border: none;
+    background: transparent;
+    color: var(--lcw-primary);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.35rem 0.5rem;
+    font-family: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.lcw-ticket-resume-toggle:hover { color: var(--lcw-primary-dark); }
+.lcw-ticket-resume-panel { margin-top: 0.35rem; }
+.lcw-ticket-resume-card { margin-top: 0; }
+.lcw-ticket-resume-back {
+    display: block;
+    width: 100%;
+    margin-top: 0.55rem;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.35rem;
+    font-family: inherit;
+}
+.lcw-ticket-resume-back:hover { color: #334155; }
+.lcw-ended-secondary {
+    border: 1.5px solid var(--lcw-primary);
+    background: #fff;
+    color: var(--lcw-primary);
+    padding: 0.62rem 1.1rem;
+    border-radius: 11px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    font-family: inherit;
+    cursor: pointer;
+    margin-bottom: 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 42px;
+}
+.lcw-ended-secondary:hover {
+    background: color-mix(in srgb, var(--lcw-primary) 8%, #fff);
+}
+
+/* Mobile / small tablet: chat fills the screen, clear of notches and the home bar */
+@media (max-width: 760px) {
+    #lc-widget-root {
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    #lc-widget-root.lcw-panel-open #lc-panel,
+    #lc-panel,
+    .lcw-panel,
+    #lc-panel.lcw-mode-prechat {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        animation: lcw-slide-up-mobile 0.3s ease;
+    }
+    #lc-panel-head,
+    .lcw-toolbar {
+        padding-top: calc(0.7rem + env(safe-area-inset-top));
+    }
+    .lcw-compose,
+    #lc-panel-compose {
+        padding-left: max(0.7rem, env(safe-area-inset-left));
+        padding-right: max(0.7rem, env(safe-area-inset-right));
+        padding-bottom: calc(0.65rem + env(safe-area-inset-bottom));
+    }
+    #lc-input,
+    .lcw-compose textarea,
+    .lcw-prechat-form input,
+    .lcw-prechat-form textarea,
+    .lcw-prechat-form select {
+        font-size: 16px;
+    }
+    .lcw-msg-row {
+        max-width: 92%;
+    }
+    .lcw-prechat,
+    #lc-panel-messages {
+        padding-left: max(0.75rem, env(safe-area-inset-left));
+        padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+    .lcw-teaser {
+        max-width: calc(100vw - 48px);
+        bottom: calc(var(--lcw-bubble-size) + 12px);
+    }
+    @keyframes lcw-slide-up-mobile {
+        from { opacity: 0; transform: translateY(100%); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+
+/* Connecting to live agent */
+.lcw-connecting-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0.85rem 1rem 0.35rem;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+}
+.lcw-connecting-card[hidden] { display: none !important; }
+.lcw-chat-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    flex: 1;
+    min-height: 12rem;
+    margin: 1rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+}
+.lcw-chat-loading[hidden] { display: none !important; }
+.lcw-chat-loading .lcw-connecting-copy {
+    align-items: center;
+}
+.lcw-chat-loading .lcw-connecting-copy strong {
+    font-size: 0.95rem;
+}
+.lcw-connecting-spinner {
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--lcw-primary) 25%, #e2e8f0);
+    border-top-color: var(--lcw-primary);
+    animation: lcw-spin 0.75s linear infinite;
+    flex-shrink: 0;
+}
+.lcw-connecting-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+}
+.lcw-connecting-copy strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+.lcw-connecting-copy span {
+    font-size: 0.75rem;
+    color: var(--lcw-muted, #64748b);
+}
+@keyframes lcw-spin {
+    to { transform: rotate(360deg); }
+}

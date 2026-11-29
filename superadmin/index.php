@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from index-parts — edit parts then: node tools/build-php-from-parts.mjs superadmin/index.php */
 require_once __DIR__ . '/../includes/auth.php';
 $superAdmin = lc_require_superadmin();
 
@@ -101,7 +102,6 @@ require __DIR__ . '/includes/header.php';
         <span>Brands</span>
     </div>
 </div>
-
 <section class="sa-panel">
     <div class="sa-panel-head">
         <h3><i class="ti ti-users"></i> Users directory</h3>

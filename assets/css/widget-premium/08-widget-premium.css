@@ -1,0 +1,186 @@
+/* 08-widget-premium.css part 8 */
+.lcw-visitor .lcw-msg-ticks.is-pending { color: rgba(255, 255, 255, 0.7); }
+.lcw-msg-pending { opacity: 0.72; }
+.lcw-msg-retry {
+    border: 0;
+    background: transparent;
+    color: #f87171;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+.lcw-msg-retry:hover { text-decoration: underline; }
+/* Outer meta (off bubble) ??? keep classic blue read */
+.lcw-msg-meta .lcw-msg-ticks.is-sent,
+.lcw-msg-meta .lcw-msg-ticks.is-delivered { color: #94a3b8; }
+.lcw-msg-meta .lcw-msg-ticks.is-read { color: #0ea5e9; }
+
+.lcw-join-event {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--lcw-surface);
+    border: 1px solid var(--lcw-border);
+    border-radius: 16px;
+    max-width: 92%;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    animation: lcw-msg-in 0.3s ease;
+}
+.lcw-join-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
+}
+.lcw-join-avatar.lcw-avatar-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.lcw-join-text {
+    font-size: 0.82rem;
+    color: var(--lcw-muted);
+    text-align: center;
+}
+.lcw-join-text strong { color: var(--lcw-ink); font-weight: 700; }
+
+.lcw-leave-event {
+    align-self: center;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--lcw-muted);
+    font-size: 0.74rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--lcw-border);
+    margin: 0.35rem 0;
+    text-align: center;
+}
+.lcw-leave-event strong {
+    color: var(--lcw-ink);
+    font-weight: 600;
+}
+
+/* ????????? Compose ????????? */
+.lcw-compose,
+#lc-panel-compose {
+    padding: 0.5rem 0.7rem 0.6rem;
+    border-top: 1px solid var(--lcw-border);
+    background: var(--lcw-surface);
+    flex-shrink: 0;
+}
+.lcw-trust-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    font-size: 0.6rem;
+    color: #94a3b8;
+    padding-bottom: 0.35rem;
+    font-weight: 500;
+}
+.lcw-trust-bar svg { opacity: 0.75; flex-shrink: 0; }
+.lcw-compose-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+.lcw-compose-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    flex: 1;
+    min-width: 0;
+    background: var(--lcw-bg);
+    border: 1.5px solid var(--lcw-border);
+    border-radius: 999px;
+    padding: 0.28rem 0.4rem 0.28rem 0.35rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.lcw-compose-inner:focus-within {
+    border-color: var(--lcw-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lcw-primary) 14%, transparent);
+    background: #fff;
+}
+.lcw-compose-plus,
+.lcw-compose-emoji,
+.lcw-attach-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    line-height: 0;
+}
+.lcw-compose-plus svg,
+.lcw-compose-emoji svg {
+    display: block;
+}
+.lcw-emoji-picker {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 2px;
+    max-height: 148px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0.4rem;
+    margin: 0 0 0.45rem;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--lcw-border);
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+.lcw-emoji-picker[hidden] { display: none !important; }
+.lcw-emoji-item {
+    border: none;
+    background: transparent;
+    font-size: 1.12rem;
+    line-height: 1;
+    padding: 0.32rem 0.1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    font-family: inherit;
+}
+.lcw-emoji-item:hover {
+    background: rgba(15, 23, 42, 0.06);
+}
+#lc-panel.lcw-theme-dark .lcw-emoji-picker {
+    background: #1f1f23;
+    border-color: #3f3f46;
+    scrollbar-color: #3f3f46 transparent;
+}
+#lc-panel.lcw-theme-dark .lcw-emoji-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+.lcw-compose textarea,
+#lc-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.55rem 0.2rem;
+    margin: 0;
+    font-family: inherit;
+    font-size: 0.86rem;
+    resize: none;
+    min-height: 34px;
+    max-height: 88px;
+    height: 34px;
+    color: var(--lcw-ink);
+    caret-color: currentColor;
+@import url("./08-widget-premium-xtra.css");

@@ -1,0 +1,199 @@
+/* 21-admin-premium.css part 21 */
+.lc-brand-card-banner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.1rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-color) 22%, #0f172a), #0f172a 55%);
+    color: #fff;
+    border-bottom: 3px solid var(--brand-color);
+}
+
+.lc-brand-card-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+.lc-brand-card-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--brand-color);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-color) 35%, transparent);
+    flex-shrink: 0;
+}
+
+.lc-brand-card-identity h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lc-brand-card-identity code {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.lc-brand-card-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+    flex-shrink: 0;
+}
+
+.lc-brand-default-tag {
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+}
+
+.lc-brand-card-body {
+    padding: 1rem 1.1rem 1.1rem;
+}
+
+.lc-brand-preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+}
+
+.lc-brand-preview-item {
+    background: #f8fafc;
+    border: 1px solid var(--lc-border);
+    border-radius: 10px;
+    padding: 0.65rem 0.7rem;
+    min-height: 72px;
+}
+
+.lc-brand-preview-label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--lc-muted);
+    margin-bottom: 0.3rem;
+}
+
+.lc-brand-preview-item p {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--lc-ink);
+}
+
+.lc-brand-preview-item .lc-muted-text {
+    color: var(--lc-muted);
+    font-size: 0.78rem;
+}
+
+.lc-brand-embed-block {
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 0.85rem;
+}
+
+.lc-brand-embed-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.65rem;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.lc-brand-embed-head span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.lc-brand-embed {
+    margin: 0;
+    padding: 0.85rem 0.9rem;
+    background: #0f172a;
+    color: #cbd5e1;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.72rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 110px;
+    overflow: auto;
+}
+
+.lc-brand-copy.is-copied {
+    background: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+    color: #047857 !important;
+}
+
+.lc-brand-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.lc-brand-toggle-form {
+    margin: 0;
+}
+
+.lc-brand-edit-panel {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--lc-border);
+}
+
+.lc-brand-edit-panel[hidden] {
+    display: none !important;
+}
+
+.lc-brand-edit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+
+.lc-brand-color-field {
+    grid-column: 1 / -1;
+}
+
+.lc-brand-color-input {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.lc-brand-color-input input[type="color"] {
+    width: 48px;
+    height: 38px;
+    padding: 2px;
+    border: 1px solid var(--lc-border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fff;
+}

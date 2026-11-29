@@ -1,0 +1,195 @@
+/* 49-admin-premium.css part 49 */
+/* Desktop notification permission prompt */
+.lc-notify-perm-banner {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translateX(-50%);
+    z-index: 13000;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: min(36rem, calc(100vw - 2rem));
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: #111827;
+    color: #f9fafb;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.35);
+}
+
+.lc-notify-perm-banner>i {
+    flex-shrink: 0;
+    font-size: 1.35rem;
+    color: #fbbf24;
+}
+
+.lc-notify-perm-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-notify-perm-copy strong {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.1rem;
+}
+
+.lc-notify-perm-copy span {
+    display: block;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: #d1d5db;
+}
+
+.lc-notify-perm-btn {
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+    color: #f9fafb;
+    border-radius: 8px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.lc-notify-perm-btn.is-primary {
+    background: #6FD943;
+    border-color: #6FD943;
+    color: #0b0c0f;
+    font-weight: 600;
+}
+
+.lc-notify-perm-close {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: #9ca3af;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.15rem 0.25rem;
+}
+
+/* ===== LiveChat-style Home Dashboard ===== */
+body.lc-page-dashboard .lc-main {
+    background: #fff;
+}
+
+body.lc-page-dashboard .lc-topbar {
+    background: #0b0c0f;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: none;
+    padding: 0 1rem 0 0.75rem;
+}
+
+body.lc-page-dashboard .lc-topbar-title h2 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #f3f4f6;
+}
+
+body.lc-page-dashboard .lc-topbar-sub {
+    display: none;
+}
+
+body.lc-page-dashboard .lc-content {
+    background: #fff;
+    padding: 0;
+    max-width: none;
+}
+
+/* LiveChat home shell (.css-qkqhgx equivalent) */
+.lc-home {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1280px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 50px 32px;
+    font-size: 14px;
+    line-height: 1.46;
+    color: var(--lc-content-basic-primary);
+    font-family: inherit;
+}
+
+.lc-home-hello {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 1.75rem;
+    flex-wrap: wrap;
+}
+
+.lc-home-hello-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.lc-home-hello-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.lc-home-hello-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5e7eb;
+}
+
+.lc-home-hello-avatar-img,
+.lc-home-hello-avatar .lc-avatar,
+.lc-home-hello-avatar img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.lc-home-hello-avatar img.lc-avatar,
+.lc-home-hello-avatar img {
+    display: block;
+}
+
+.lc-home-hello-avatar .lc-avatar-initials,
+.lc-home-hello-avatar-img.lc-avatar-initials {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+}
+
+.lc-home-hello-avatar-add {
+    position: absolute;
+    right: -3px;
+    bottom: -1px;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.72rem;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+}
+
+.lc-home-hello-avatar-add:hover {
+    background: #1d4ed8;
+}

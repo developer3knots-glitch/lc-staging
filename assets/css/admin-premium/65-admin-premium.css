@@ -1,0 +1,199 @@
+/* 65-admin-premium.css part 65 */
+.lc-details-device-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    max-width: 100%;
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    color: #334155;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    box-shadow: 0 1px 1px rgba(15, 23, 42, 0.03);
+}
+
+.lc-details-device-chip .ti {
+    font-size: 0.85rem;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.lc-details-pages-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0.15rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-height: 220px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.lc-details-page-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+}
+
+.lc-details-page-dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 0.35rem;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+}
+
+.lc-details-page-item.is-current .lc-details-page-dot {
+    background: #2563eb;
+}
+
+.lc-details-page-body {
+    min-width: 0;
+    flex: 1;
+}
+
+.lc-details-page-title {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+a.lc-details-page-title {
+    text-decoration: none;
+    color: #111827;
+}
+
+a.lc-details-page-title:hover {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+.lc-details-page-link {
+    display: block;
+    margin-top: 0.14rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #2563eb;
+    line-height: 1.35;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.lc-details-page-link:hover {
+    text-decoration: underline;
+}
+
+.lc-details-page-link.is-text {
+    color: #6b7280;
+}
+
+.lc-details-page-time {
+    display: block;
+    margin-top: 0.12rem;
+    font-size: 0.72rem;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.lc-details-pages-empty {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #9ca3af;
+}
+
+.lc-details-pages-empty[hidden] {
+    display: none !important;
+}
+
+body.lc-page-chats .lc-details-hero-av {
+    width: 76px;
+    height: 76px;
+}
+
+
+/* Multi-file attachment queue */
+.lcw-attach-preview-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 0.45rem;
+}
+
+.lcw-attach-preview-count,
+.lcw-attach-preview-list>.lcw-attach-preview-hint {
+    grid-column: 1 / -1;
+}
+
+.lcw-attach-preview-count {
+    font-size: 0.68rem;
+    font-weight: 650;
+    color: #64748b;
+    margin: 0;
+}
+
+.lcw-attach-preview-list>.lcw-attach-preview-hint {
+    display: block;
+    margin-top: 0;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--lcw-primary-dark);
+}
+
+.lc-attach-preview-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 0.45rem;
+}
+
+.lc-attach-preview-count,
+.lc-attach-preview-list>.lc-attach-preview-hint {
+    grid-column: 1 / -1;
+}
+
+.lc-attach-preview-count {
+    font-size: 0.68rem;
+    font-weight: 650;
+    color: var(--lc-muted);
+    margin: 0;
+}
+
+.lc-attach-preview-list>.lc-attach-preview-hint {
+    display: block;
+    margin-top: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #0369a1;
+}
+
+/* Editable visitor contact (Zendesk-style) */
+.lc-details-contact {
+    margin: 0 0 0.85rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--lc-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.lc-details-contact-title {
+    margin: 0 0 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lc-muted);
+}
+
+.lc-details-contact-label {
+    display: block;
+    margin: 0.35rem 0 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--lc-muted);
+}

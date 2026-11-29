@@ -1,0 +1,197 @@
+/* 04-admin-premium.css part 4 */
+.lc-top-search-kbd span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.2rem;
+    padding: 0 0.28rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.lc-cmdk-backdrop[hidden] {
+    display: none !important;
+}
+
+.lc-cmdk-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(15, 23, 42, 0.22);
+}
+
+.lc-cmdk[hidden] {
+    display: none !important;
+}
+
+.lc-cmdk {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(580px, calc(100vw - 1.5rem));
+    z-index: 50;
+    padding: 0;
+    margin: 0;
+    display: block;
+}
+
+.lc-cmdk-card {
+    position: relative;
+    width: 100%;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.05),
+        0 22px 56px rgba(15, 23, 42, 0.22);
+    overflow: hidden;
+    color: #18181b;
+}
+
+.lc-cmdk-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1rem 1.1rem 0.95rem;
+    border-bottom: 1px solid #eceff3;
+}
+
+.lc-cmdk-input-row>i {
+    color: #a1a1aa;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.lc-cmdk-input-row input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    font: inherit;
+    font-size: 0.98rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #18181b;
+    background: transparent;
+}
+
+.lc-cmdk-input-row input::placeholder {
+    color: #a1a1aa;
+    opacity: 1;
+}
+
+.lc-cmdk-input-row input::-webkit-search-decoration,
+.lc-cmdk-input-row input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.lc-cmdk-close {
+    border: 0;
+    background: transparent;
+    color: #a1a1aa;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.lc-cmdk-close i {
+    font-size: 1.1rem;
+}
+
+.lc-cmdk-close:hover {
+    background: #f4f4f5;
+    color: #3f3f46;
+}
+
+.lc-cmdk-list {
+    max-height: min(48vh, 340px);
+    overflow: auto;
+    padding: 0.45rem 0.5rem 0.55rem;
+}
+
+.lc-cmdk-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    padding: 0.62rem 0.7rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    color: #27272a;
+}
+
+.lc-cmdk-item.is-active,
+.lc-cmdk-item:hover {
+    background: #f4f4f5;
+}
+
+.lc-cmdk-item-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #52525b;
+    flex-shrink: 0;
+    background: transparent;
+    border: 0;
+}
+
+.lc-cmdk-item-icon i {
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+.lc-cmdk-item-text {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.lc-cmdk-item-title {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #18181b;
+    line-height: 1.35;
+}
+
+.lc-cmdk-item-sub {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: #71717a;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lc-cmdk-item-sub::before {
+    content: none;
+}
+
+.lc-cmdk-item.is-remote .lc-cmdk-item-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.05rem;
+}
+
+.lc-cmdk-item.is-remote .lc-cmdk-item-sub {
+    font-size: 0.78rem;
+}

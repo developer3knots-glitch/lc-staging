@@ -1,0 +1,152 @@
+/* 05-widget-premium.css part 5 */
+#lc-prechat-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+.lcw-prechat-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.85rem 1.15rem 1.1rem;
+}
+.lcw-field label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--lcw-muted);
+    margin-bottom: 0.32rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.lcw-field label span { color: #ef4444; font-weight: 700; }
+.lcw-prechat-form input,
+.lcw-prechat-form textarea,
+.lcw-prechat-form select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 0.62rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    background: #fff;
+    color: var(--lcw-ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    line-height: 1.45;
+}
+.lcw-prechat-form textarea {
+    min-height: 72px;
+    max-height: 120px;
+    resize: none;
+}
+.lcw-prechat-form select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #94a3b8 50%), linear-gradient(135deg, #94a3b8 50%, transparent 50%);
+    background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2rem;
+}
+.lcw-field.is-check { margin-top: 0.15rem; }
+.lcw-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--lcw-ink);
+    line-height: 1.4;
+}
+.lcw-check input {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    padding: 0;
+    margin: 2px 0 0;
+    flex: 0 0 auto;
+    accent-color: var(--lcw-primary);
+}
+.lcw-prechat-form input::placeholder,
+.lcw-prechat-form textarea::placeholder { color: #a8b4c4; }
+.lcw-prechat-form input:focus,
+.lcw-prechat-form textarea:focus,
+.lcw-prechat-form select:focus {
+    outline: none;
+    border-color: var(--lcw-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lcw-primary) 14%, transparent);
+}
+#lc-prechat-honeypot, #lc-ticket-honeypot, #lc-honeypot,
+.lcw-hp-wrap {
+    position: absolute !important;
+    left: -10000px !important;
+    top: auto !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+}
+.lcw-prechat-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+.lcw-prechat-btn {
+    margin-top: 0.1rem;
+    width: 100%;
+    border: none;
+    background: linear-gradient(135deg, var(--lcw-primary), var(--lcw-primary-dark));
+    color: #fff;
+    padding: 0.8rem 1rem;
+    border-radius: 11px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--lcw-primary) 32%, transparent);
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+}
+.lcw-prechat-btn:hover {
+    filter: brightness(1.03);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px color-mix(in srgb, var(--lcw-primary) 40%, transparent);
+}
+.lcw-prechat-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+.lcw-btn-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: lcw-spin 0.7s linear infinite;
+    display: none;
+}
+.lcw-prechat-btn.is-loading .lcw-btn-spinner { display: inline-block; }
+@keyframes lcw-spin { to { transform: rotate(360deg); } }
+
+.lcw-powered {
+    text-align: center;
+    font-size: 0.66rem;
+    color: #94a3b8;
+    padding: 0.45rem 0 0.55rem;
+    flex-shrink: 0;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+.lcw-powered svg { flex-shrink: 0; opacity: 0.7; }

@@ -1,0 +1,198 @@
+/* 43-admin-premium.css part 43 */
+@media (max-width: 1200px) {
+    .lc-chat-layout-pro {
+        --lc-inbox-w: 260px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .lc-chat-layout-pro {
+        --lc-inbox-w: 240px;
+    }
+}
+
+@media (max-width: 900px) {
+    body.lc-page-chats {
+        overflow: hidden;
+    }
+
+    body.lc-page-chats .lc-app {
+        height: 100dvh;
+        min-height: 100dvh;
+        max-height: 100dvh;
+    }
+
+    body.lc-page-chats .lc-content {
+        overflow: hidden;
+    }
+
+    .lc-chat-layout-pro,
+    .lc-chat-layout-pro.lc-chat-desk {
+        --lc-inbox-w: 100%;
+        --lc-details-w: min(420px, 100vw);
+        grid-template-columns: 1fr;
+        height: 100%;
+        min-height: 0;
+        flex: 1 1 auto;
+    }
+
+    .lc-chat-inbox-pro,
+    .lc-chat-layout-pro.lc-chat-desk .lc-chat-inbox-pro {
+        display: flex;
+        width: 100%;
+        max-height: none;
+        height: 100%;
+        border-right: none;
+        border-bottom: none;
+    }
+
+    .lc-chat-panel-pro,
+    .lc-chat-layout-pro.lc-chat-desk .lc-chat-panel-pro {
+        display: none;
+        min-height: 0;
+        height: 100%;
+        width: 100%;
+        border-right: none;
+    }
+
+    body.lc-mobile-thread .lc-chat-inbox-pro,
+    body.lc-mobile-thread .lc-chat-layout-pro.lc-chat-desk .lc-chat-inbox-pro {
+        display: none;
+    }
+
+    body.lc-mobile-thread .lc-chat-panel-pro,
+    body.lc-mobile-thread .lc-chat-layout-pro.lc-chat-desk .lc-chat-panel-pro {
+        display: flex;
+    }
+
+    .lc-chat-back {
+        display: inline-flex;
+    }
+
+    .lc-chat-header-pro {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        padding: 0.55rem 0.6rem;
+        gap: 0.4rem;
+    }
+
+    .lc-chat-header-av {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 0.75rem;
+    }
+
+    .lc-chat-header-title-row > strong {
+        font-size: 0.95rem;
+        max-width: 42vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .lc-chat-header-actions {
+        justify-content: flex-end;
+        margin-left: auto;
+        flex-shrink: 0;
+        gap: 0.3rem;
+    }
+
+    .lc-chat-messages-pro {
+        padding: 0.75rem 0.7rem 0.45rem;
+    }
+
+    .lc-chats-pro .lc-msg,
+    body.lc-page-chats .lc-chats-pro .lc-msg {
+        max-width: min(88%, 420px);
+    }
+
+    .lc-chat-compose-pro,
+    body.lc-page-chats .lc-chat-compose-pro {
+        padding: 0.45rem 0.55rem calc(0.55rem + env(safe-area-inset-bottom));
+    }
+
+    .lc-chat-compose-pro textarea,
+    body.lc-page-chats .lc-chat-compose-pro textarea {
+        font-size: 16px;
+        min-height: 72px;
+        max-height: 140px;
+    }
+
+    .lc-unassigned-bar,
+    .lc-reopen-bar {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .lc-unassigned-actions .lc-btn,
+    .lc-reopen-actions .lc-btn-open {
+        min-width: min(100%, 220px);
+    }
+
+    .lc-chat-details {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    .lc-status-trigger-label {
+        display: none;
+    }
+
+    .lc-chat-context-link span,
+    .lc-chat-context-page span {
+        max-width: min(280px, 48vw);
+    }
+}
+
+/* IP block / unblock modal */
+.lc-ip-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.lc-ip-modal[hidden] {
+    display: none !important;
+}
+
+.lc-ip-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+.lc-ip-modal-card {
+    position: relative;
+    width: min(100%, 380px);
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.35rem 1.25rem 1.15rem;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+    border: 1px solid var(--lc-border);
+    text-align: center;
+}
+
+.lc-ip-modal-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 0.85rem;
+    border-radius: 14px;
+    background: #fef2f2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+}
+
+.lc-ip-modal-icon.is-unblock {
+    background: #ecfdf5;
+    color: #059669;
+}

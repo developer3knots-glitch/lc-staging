@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from history-parts — edit parts then: node tools/build-php-from-parts.mjs admin/history.php */
 require_once __DIR__ . '/../includes/auth.php';
 $agent = lc_require_auth();
 lc_ensure_brands_schema();
@@ -113,7 +114,6 @@ require __DIR__ . '/includes/header.php';
             <button type="button" class="lc-rpt-btn" id="lc-rpt-export-csv" title="Download breakdown as CSV"><i class="ti ti-download"></i> Export CSV</button>
         </div>
     </div>
-
     <form method="get" class="lc-rpt-filters" id="lc-history-form">
         <div class="lc-rpt-filter-row">
             <div class="lc-rpt-filter-pills">
@@ -251,7 +251,6 @@ require __DIR__ . '/includes/header.php';
             </div>
         </div>
     </section>
-
     <section class="lc-rpt-card" id="lc-rpt-heatmap-card">
         <div class="lc-rpt-card-head lc-rpt-card-head-row">
             <h2 class="lc-rpt-card-title">
@@ -409,7 +408,6 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <div class="lc-rpt-tip" id="lc-rpt-tip" hidden></div>
-
 <!-- LiveChat-style archive reader: stays on History (no jump to Inbox) -->
 <div class="lc-hx-archive" id="lc-hx-archive" hidden>
     <div class="lc-hx-archive-backdrop" id="lc-hx-archive-backdrop" tabindex="-1"></div>

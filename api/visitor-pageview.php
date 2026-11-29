@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from visitor-pageview-parts — edit parts then: node tools/build-php-from-parts.mjs api/visitor-pageview.php */
 require_once __DIR__ . '/../includes/functions.php';
 lc_cors_headers();
 
@@ -150,7 +151,6 @@ try {
             'visitor_uid_rotated' => $visitorUidRotated,
         ]);
     }
-
     // Tab/window closed — mark Left website and push Traffic over WebSocket.
     if ($event === 'unload' || $event === 'site_leave') {
         $leaveTs = function_exists('lc_client_presence_ms') ? lc_client_presence_ms($input) : 0;
@@ -317,7 +317,6 @@ try {
         // Force publish when returning from Left so agents see Active/Minimized again.
         $presence = lc_apply_visitor_presence_input($visitorId, $input, $brandId, $wasLeft || $isNewVisitor);
     }
-
     $wasAway = true;
     if (!$isNewVisitor && $prevLastSeen) {
         $prevTs = strtotime((string) $prevLastSeen . ' UTC');

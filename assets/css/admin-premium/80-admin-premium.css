@@ -1,0 +1,186 @@
+/* 80-admin-premium.css part 80 */
+body.lc-page-chats .lc-chats-pro .lc-msg.is-note .lc-msg-note-tag,
+.lc-msg-note-tag {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.28rem !important;
+    color: #92400e !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.03em !important;
+}
+
+body.lc-page-chats .lc-chats-pro .lc-msg.is-note .lc-msg-note-author,
+.lc-msg-note-author {
+    color: #92400e !important;
+    font-weight: 700 !important;
+}
+
+body.lc-page-chats .lc-chats-pro .lc-msg.is-note .lc-msg-body,
+.lc-msg.is-note .lc-msg-body {
+    padding: 0.65rem 0.9rem 0.45rem !important;
+    color: #78350f !important;
+    font-size: 0.9rem !important;
+    line-height: 1.55 !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    white-space: pre-wrap !important;
+    overflow: visible !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+}
+.lc-msg.is-note .lc-msg-body strong {
+    font-weight: 750;
+    color: #451a03;
+}
+.lc-msg.is-note .lc-msg-body em {
+    font-style: italic;
+}
+
+body.lc-page-chats .lc-chats-pro .lc-msg.is-note .lc-msg-foot,
+.lc-msg.is-note .lc-msg-foot {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    padding: 0.1rem 0.85rem 0.4rem !important;
+    font-size: 0.68rem !important;
+    color: #d97706 !important;
+    margin-top: 0 !important;
+}
+
+body.lc-page-chats .lc-chats-pro .lc-msg.is-note .lc-msg-time,
+.lc-msg.is-note .lc-msg-time {
+    color: #b45309 !important;
+    font-size: 0.68rem !important;
+}
+
+.lc-badge-supervising {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+    border: 1px solid #bfdbfe !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.25rem !important;
+}
+
+/* Phones: chat thread, composer, and the rest of the desk stay inside the screen */
+@media (max-width: 900px) {
+    body.lc-page-chats .lc-chat-layout-pro.lc-chat-desk,
+    body.lc-page-chats .lc-chat-panel-pro,
+    body.lc-page-chats .lc-chat-active-pro,
+    body.lc-page-chats .lc-chat-inbox-pro {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.lc-page-chats .lc-chat-header-pro {
+        min-height: 56px;
+        padding: 0.45rem 0.55rem !important;
+        gap: 0.35rem;
+    }
+
+    body.lc-page-chats .lc-chat-header-visitor {
+        gap: 0.55rem;
+        align-items: center;
+    }
+
+    body.lc-page-chats .lc-chat-header-title-row {
+        gap: 0.25rem 0.4rem;
+        margin-bottom: 0;
+    }
+
+    body.lc-page-chats .lc-chat-header-title-row > strong {
+        max-width: 46vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body.lc-page-chats #lc-chat-transfer-badge {
+        flex: 1 1 100%;
+        margin-left: 0;
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.25;
+    }
+
+    body.lc-page-chats .lc-chat-header-actions .lc-btn-sm,
+    body.lc-page-chats .lc-chat-details-toggle,
+    body.lc-page-chats .lc-chat-more-btn,
+    body.lc-page-chats .lc-chat-back {
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    body.lc-page-chats .lc-chat-tabs-pro {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body.lc-page-chats .lc-chat-tabs-pro .lc-chat-tab {
+        flex: 1 0 auto;
+        min-width: 4.6rem;
+        white-space: nowrap;
+    }
+
+    body.lc-page-chats .lc-chat-messages-pro,
+    body.lc-page-chats #lc-messages {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.75rem 0.7rem 0.4rem;
+    }
+
+    body.lc-page-chats .lc-msg,
+    body.lc-page-chats .lc-msg-body {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    body.lc-page-chats .lc-chat-compose-pro {
+        padding: 0.4rem 0.55rem calc(0.5rem + env(safe-area-inset-bottom)) !important;
+    }
+
+    body.lc-page-chats .lc-compose-toolbar {
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    body.lc-page-chats .lc-chat-compose-inner {
+        align-items: flex-end;
+        gap: 0.25rem;
+    }
+
+    body.lc-page-chats .lc-chat-compose-pro textarea,
+    body.lc-page-chats #lc-reply-input {
+        min-height: 44px !important;
+        max-height: min(120px, 24vh) !important;
+        font-size: 16px !important;
+        line-height: 1.4;
+    }
+
+    body.lc-page-chats .lc-chat-attach-btn,
+    body.lc-page-chats .lc-chat-send-btn {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        flex-shrink: 0;
+    }
+
+    body.lc-page-chats .lc-unassigned-actions,
+    body.lc-page-chats .lc-reopen-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.45rem;
+    }
+
+    body.lc-page-chats .lc-unassigned-actions .lc-btn,
+    body.lc-page-chats .lc-reopen-actions .lc-btn {
+        width: 100%;
+@import url("./80-admin-premium-xtra.css");

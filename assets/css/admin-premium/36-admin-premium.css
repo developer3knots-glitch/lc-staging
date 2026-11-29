@@ -1,0 +1,197 @@
+/* 36-admin-premium.css part 36 */
+.lc-chat-ref-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.lc-chat-ref-copy {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 6px;
+    background: rgba(29, 78, 216, 0.1);
+    color: #1d4ed8;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+}
+
+.lc-chat-ref-copy:hover {
+    background: rgba(29, 78, 216, 0.18);
+}
+
+.lc-chat-ref-copy.is-copied {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.lc-chat-item-ticket {
+    margin-left: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    padding: 0.12rem 0.4rem;
+    border-radius: 999px;
+}
+
+.lc-transfer-ref {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.35rem 0 0.65rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    font-size: 0.74rem;
+}
+
+.lc-transfer-ref-label {
+    display: inline-flex;
+    align-items: center;
+    color: #1d4ed8;
+    font-size: 0.95rem;
+}
+
+.lc-transfer-ref code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.lc-history-ticket {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+}
+
+.lc-chat-header-info>strong {
+    display: block;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--lc-ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.25rem;
+}
+
+.lc-chat-visitor-meta,
+.lc-chat-context-bar {
+    font-size: 0.74rem;
+    color: var(--lc-muted);
+    line-height: 1.4;
+}
+
+.lc-chat-context-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.55rem;
+    padding: 0.4rem 1.15rem;
+    border-bottom: 1px solid var(--lc-border);
+    background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.lc-chat-context-bar[hidden] {
+    display: none !important;
+}
+
+.lc-chat-context-link,
+.lc-chat-context-page,
+.lc-chat-context-agent,
+.lc-chat-context-extra {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    min-width: 0;
+    max-width: 100%;
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.lc-chat-context-link:hover {
+    color: #1d4ed8;
+}
+
+.lc-chat-context-link span,
+.lc-chat-context-page span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: min(420px, 55vw);
+}
+
+.lc-chat-context-link i,
+.lc-chat-context-page i,
+.lc-chat-context-agent i {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.lc-chat-context-sep {
+    color: #cbd5e1;
+    user-select: none;
+}
+
+.lc-visitor-details-pro {
+    margin: 0;
+}
+
+.lc-visitor-details-pro span.is-ip {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+}
+
+.lc-chat-header-actions {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+.lc-chat-more-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.lc-chat-more-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--lc-border);
+    border-radius: 10px;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+
+.lc-chat-more-btn i {
+    font-size: 1.2rem;
+}

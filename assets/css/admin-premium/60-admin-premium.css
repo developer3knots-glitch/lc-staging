@@ -1,0 +1,186 @@
+/* 60-admin-premium.css part 60 */
+body.lc-page-chats .lc-chat-compose-hint kbd {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 0.05rem 0.28rem;
+    font-size: 0.62rem;
+    color: #64748b;
+}
+
+/* Canned replies live in compose toolbar */
+body.lc-page-chats .lc-chat-compose-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 6;
+}
+
+body.lc-page-chats .lc-chat-canned-bar {
+    position: relative;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+body.lc-page-chats .lc-chat-canned-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #475569;
+    font-size: 0.76rem;
+    font-weight: 650;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+body.lc-page-chats .lc-chat-canned-toggle:hover,
+body.lc-page-chats .lc-chat-canned-toggle[aria-expanded="true"] {
+    background: #fff7ed;
+    border-color: #fdba74;
+    color: #9a3412;
+}
+
+body.lc-page-chats .lc-chat-canned-toggle .ti-bolt {
+    color: #ea580c;
+    font-size: 0.95rem;
+}
+
+body.lc-page-chats .lc-chat-canned-chevron {
+    display: none;
+}
+
+body.lc-page-chats .lc-chat-canned-toggle[aria-expanded="true"] .lc-chat-canned-chevron {
+    transform: none;
+}
+
+body.lc-page-chats .lc-chat-canned-manage {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    color: #6b7280;
+    background: #fff;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+body.lc-page-chats .lc-chat-canned-manage:hover {
+    color: #111827;
+    background: #f9fafb;
+}
+
+body.lc-page-chats .lc-chat-canned-panel {
+    position: absolute;
+    left: auto;
+    right: 0;
+    bottom: calc(100% + 0.4rem);
+    width: min(320px, 88vw);
+    max-height: 280px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    overflow: hidden;
+}
+
+body.lc-page-chats .lc-chat-canned-panel[hidden] {
+    display: none !important;
+}
+
+body.lc-page-chats .lc-chat-canned-search {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8rem;
+    font-family: inherit;
+    outline: none;
+    background: #fafafa;
+}
+
+body.lc-page-chats .lc-chat-canned-list {
+    overflow-y: auto;
+    max-height: 220px;
+    padding: 0.35rem;
+}
+
+body.lc-page-chats .lc-chat-canned-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    padding: 0.5rem 0.6rem;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+body.lc-page-chats .lc-chat-canned-item:hover {
+    background: #fff7ed;
+}
+
+body.lc-page-chats .lc-chat-canned-item strong,
+body.lc-page-chats .lc-chat-canned-title {
+    font-size: 0.84rem;
+    color: #111827;
+    font-weight: 700;
+}
+
+body.lc-page-chats .lc-chat-canned-item span,
+body.lc-page-chats .lc-chat-canned-preview {
+    font-size: 0.72rem;
+    color: #6b7280;
+    line-height: 1.35;
+}
+
+body.lc-page-chats .lc-chat-canned-empty {
+    padding: 0.85rem 0.75rem;
+    font-size: 0.78rem;
+    color: #9ca3af;
+    text-align: center;
+}
+
+.lc-canned-select-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+}
+
+/* # shortcut picker — fixed above compose so parent overflow:hidden can't clip it */
+body.lc-page-chats .lc-chat-compose-pro {
+    position: relative;
+    overflow: visible;
+}
+
+body.lc-page-chats .lc-canned-hash-picker {
+    position: fixed;
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    width: min(300px, calc(100vw - 24px));
+    max-height: min(380px, 52vh);
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+@import url("./60-admin-premium-xtra.css");

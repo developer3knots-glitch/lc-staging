@@ -1,0 +1,581 @@
+/**
+ * chat/panel.js — Panel open/close, initChat, handleChatStarted, end/new chat
+ */
+    function openPanel(options) {
+        options = options || {};
+        if (isOpen) {
+            var badgeOpen = document.getElementById('lc-bubble-badge');
+            if (badgeOpen) badgeOpen.style.display = 'none';
+            startAckHeartbeat();
+            bumpPresenceEpoch();
+            // Re-assert Active in case agent still shows Minimized after a missed frame
+            reportEngagementPresence(false, true, {
+                chat_open: 1,
+                force_status: 'active',
+                page_visible: document.visibilityState === 'hidden' ? 0 : 1
+            });
+            return;
+        }
+        bumpPresenceEpoch();
+        isOpen = true;
+        var panel = document.getElementById('lc-panel');
+        var bubble = document.getElementById('lc-bubble');
+        var root = document.getElementById('lc-widget-root');
+        // DOM before presence — otherwise late minimize reassert sees panel still closed and
+        // overwrites Active → admin stuck on Minimized while widget is open.
+        if (panel) panel.style.setProperty('display', 'flex', 'important');
+        if (bubble) bubble.classList.add('lcw-open');
+        if (root) root.classList.add('lcw-panel-open');
+        reportEngagementPresence(false, true, {
+            chat_open: 1,
+            force_status: 'active',
+            page_visible: document.visibilityState === 'hidden' ? 0 : 1
+        });
+        loadRealtimeScript(function () { initVisitorRealtime(); });
+        persistPanelOpen(true);
+        hideTeaser(false);
+        // Geo is requested once from handleChatStarted — not on every panel open
+        if (!options.silenceFlow) {
+            var isVisitorSelfClosed = chatClosed && (lastClosedBy === 'visitor' || (!lastClosedBy && detectClosedByFromMessages() === 'visitor'));
+            if (!chatClosed || !isVisitorSelfClosed) {
+                if (conversationId) {
+                    showChatView();
+                    if (chatClosed) {
+                        showEndedState(lastClosedBy || detectClosedByFromMessages() || 'agent');
+                    }
+                    resetVisitorPollTimers();
+                    // History only if empty — do not reload on every open (kills "instant" feel)
+                    if (messagesNeedHistoryReload()) {
+                        pollMessages(true);
+                    }
+                } else if (forceNewChat) {
+                    showFreshComposer();
+                } else {
+                    beginNewConversationFlow();
+                }
+            } else {
+                document.getElementById('lc-panel-ended').style.display = 'flex';
+                document.getElementById('lc-panel-toolbar').style.display = 'flex';
+                document.getElementById('lc-panel-head').style.display = 'none';
+                document.getElementById('lc-panel-messages').style.display = 'none';
+                document.getElementById('lc-panel-compose').style.display = 'none';
+                document.getElementById('lc-panel-prechat').style.display = 'none';
+            }
+        } else if (conversationId && !isVisitorEndedScreen()) {
+            // silenceFlow (e.g. auto-open on WS message): never full-reload transcript
+            showChatView();
+            if (chatClosed && lastClosedBy !== 'visitor') {
+                showEndedState(lastClosedBy || detectClosedByFromMessages() || 'agent');
+            }
+            resetVisitorPollTimers();
+        }
+        var badge = document.getElementById('lc-bubble-badge');
+        if (badge) badge.style.display = 'none';
+        if (options.focusComposeOnOpen) {
+            focusVisitorCompose({ delay: 180 });
+        }
+        startAckHeartbeat();
+    }
+
+    function togglePanel() {
+        if (isOpen) {
+            minimizePanel();
+            return;
+        }
+        requestVisitorPushPermission(true);
+        openPanel();
+    }
+
+    function forceOpenChatPopup() {
+        // Fresh visitor with no thread — paint idle shell first (never blank white).
+        var hasChat = (parseInt(conversationId, 10) || 0) > 0
+            || (parseInt(pendingResumeConvId, 10) || 0) > 0
+            || (parseInt(getStoredConversationId(), 10) || 0) > 0;
+        if (!hasChat && !isIdleLandingVisible()) {
+            var pre = document.getElementById('lc-panel-prechat');
+            var preVisible = !!(pre && pre.style.display !== 'none' && !pre.hidden);
+            if (!preVisible) {
+                try { showIdleIntro(); } catch (eIdle) {}
+            }
+        }
+        ensureChatMaximized({ silenceFlow: true });
+        var panel = document.getElementById('lc-panel');
+        if (panel) panel.style.setProperty('display', 'flex', 'important');
+        var rootEl = document.getElementById('lc-widget-root');
+        if (rootEl) rootEl.classList.add('lcw-panel-open');
+        var bubble = document.getElementById('lc-bubble');
+        if (bubble) bubble.classList.add('lcw-open');
+        isOpen = true;
+        persistPanelOpen(true);
+    }
+
+    function scheduleAutoOpenOnLoad() {
+        didAutoOpenOnLoad = true;
+        if (autoOpenTimer) {
+            clearTimeout(autoOpenTimer);
+            autoOpenTimer = null;
+        }
+        forceOpenChatPopup();
+        setTimeout(forceOpenChatPopup, 0);
+        setTimeout(forceOpenChatPopup, 250);
+        setTimeout(forceOpenChatPopup, 800);
+    }
+
+    function openPanelInstantIdle() {
+        if (didAutoOpenOnLoad || isOpen) return;
+        var storedChat = parseInt(getStoredConversationId(), 10) || 0;
+        if (storedChat > 0) {
+            // Reload with an active chat: load behind boot shield — never idle/connecting flash.
+            didAutoOpenOnLoad = true;
+            pendingResumeConvId = storedChat;
+            beginResumeTranscriptGate();
+            hideIdleIntro();
+            showChatView();
+            showChatLoading('Loading chat...', 'Waiting for chat to load');
+            openPanel({ silenceFlow: true });
+            persistPanelOpen(true);
+            initChat({ resumeConversationId: storedChat });
+            return;
+        }
+        // Fresh / returning visitor with no stored thread: still maximize immediately
+        // (idle or prechat paints underneath). Never boot as launcher-only bubble.
+        try { showIdleIntro(); } catch (eIdleBoot) {}
+        scheduleAutoOpenOnLoad();
+    }
+
+    function setCloseChatVisible(show) {
+        var closeBtn = document.getElementById('lc-close-chat');
+        if (!closeBtn) return;
+        closeBtn.style.display = show ? 'inline-flex' : 'none';
+        closeBtn.disabled = false;
+        closeBtn.hidden = !show;
+    }
+
+    function setComposeEnabled(enabled) {
+        var compose = document.getElementById('lc-panel-compose');
+        var input = document.getElementById('lc-input');
+        var send = document.getElementById('lc-send');
+        if (compose) compose.style.display = enabled ? 'block' : 'none';
+        if (input) input.disabled = !enabled;
+        if (send) send.disabled = !enabled;
+        // Close (X) is independent of compose — always available while chatting
+    }
+
+    function endChat() {
+        if (resumeDraft) resumeDraft = false;
+        if (chatClosed && lastClosedBy === 'visitor') {
+            // Already closed by visitor — keep ended actions visible
+            showEndedState('visitor');
+            return;
+        }
+        if (!conversationId) {
+            minimizePanel();
+            return;
+        }
+
+        var closeBtn = document.getElementById('lc-close-chat');
+        if (closeBtn) closeBtn.disabled = true;
+
+        var closingId = parseInt(conversationId, 10) || 0;
+        var closeEpoch = visitorCloseEpoch;
+
+        // Optimistic: show Resume / Email / New chat immediately so close never
+        // looks broken while the API runs (and never soft-close compose).
+        lastClosedBy = 'visitor';
+        showEndedState('visitor');
+
+        fetch(siteUrl + '/api/visitor-close.php', {
+            method: 'POST',
+            headers: apiHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+                conversation_id: closingId,
+                visitor_uid: visitorUid,
+                chat_token: chatToken || getStoredChatToken() || '',
+                closed_by: 'visitor'
+            })
+        })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (data) {
+            // Start new chat / resume already left this ended screen — do not flash it back
+            if (closeEpoch !== visitorCloseEpoch || forceNewChat) return;
+            if ((parseInt(conversationId, 10) || 0) !== closingId) return;
+            lastClosedBy = 'visitor';
+            showEndedState('visitor');
+            if (data && data.success === false && !(data.already_closed)) {
+                if (closeBtn) {
+                    closeBtn.disabled = false;
+                }
+            }
+        })
+        .catch(function () {
+            if (closeEpoch !== visitorCloseEpoch || forceNewChat) return;
+            if ((parseInt(conversationId, 10) || 0) !== closingId) return;
+            lastClosedBy = 'visitor';
+            showEndedState('visitor');
+        });
+    }
+
+    function showFreshComposer() {
+        forceNewChat = true;
+        entryRouted = true;
+        chatClosed = false;
+        lastClosedBy = '';
+        conversationId = null;
+        chatToken = '';
+        serverLiveConversationId = 0;
+        serverLiveConversationStatus = '';
+        pendingResumeConvId = null;
+        isWaitingForAgent = false;
+        hideEndedState();
+        hideIdleIntro();
+        var draftOpen = chatComposerActive()
+            && !document.querySelector('#lc-panel-messages .lcw-msg-row, #lc-panel-messages .lcw-msg-wrap, #lc-panel-messages .lcw-join-event');
+        showChatView();
+        if (!draftOpen) {
+            var box = document.getElementById('lc-panel-messages');
+            if (box) box.innerHTML = '';
+            lastDateLabel = '';
+            showIdleWelcomePreview();
+        }
+        setWaitingState(false);
+        setComposeEnabled(true);
+        setCloseChatVisible(false);
+        updateHeaderAgent(null);
+        var role = document.getElementById('lc-panel-agent-role');
+        if (role) {
+            role.hidden = false;
+            role.textContent = (parseInt(agentsOnline, 10) || 0) > 0 ? 'Online now' : 'Leave a message';
+        }
+        updateStatus((parseInt(agentsOnline, 10) || 0) > 0 ? 'Team online' : 'Send a message to start', agentsOnline > 0);
+        var input = document.getElementById('lc-input');
+        if (input) {
+            input.disabled = false;
+            input.placeholder = 'Write a message...';
+            if (!draftOpen) {
+                setTimeout(function () {
+                    try { input.focus(); } catch (eFocus) {}
+                }, 40);
+            }
+        }
+    }
+
+    function startNewChat() {
+        stopVisitorReopenWatch();
+        // Invalidate in-flight visitor-close callbacks so ended UI cannot flash over new chat
+        visitorCloseEpoch += 1;
+        // Intentional new session — do not reopen today's closed thread.
+        forceNewChat = true;
+        // Intentional new session from ended screen — never leave a half-reset panel.
+        hideEndedState();
+        hideEmojiPicker();
+        if (typeof hideCloseConfirm === 'function') hideCloseConfirm();
+        if (typeof hideMinimizeConfirm === 'function') hideMinimizeConfirm();
+        stopOwnTyping();
+        setPeerTypingVisible(false);
+        stopLiveMessageSync();
+        stopSafetySync();
+        stopWsSafetyCatchup();
+        stopVisitorLongPoll();
+        stopVisitorSse();
+        if (pollTimer) {
+            clearInterval(pollTimer);
+            pollTimer = null;
+        }
+        if (realtimeClient && typeof realtimeClient.disconnect === 'function') {
+            try { realtimeClient.disconnect(); } catch (eRt) {}
+        }
+        realtimeBoundConvId = 0;
+
+        conversationId = null;
+        chatToken = '';
+        pendingResumeConvId = null;
+        serverLiveConversationId = 0;
+        serverLiveConversationStatus = '';
+        chatClosed = false;
+        leaveCloseSent = false;
+        lastClosedBy = '';
+        chatInitInFlight = false;
+        fullHistoryMode = false;
+        ticketResumeAwaitingAgent = false;
+        pendingHistoryWipe = false;
+        lastMsgId = 0;
+        lastDateLabel = '';
+        currentAgent = { name: '', avatar: null };
+        currentReference = '';
+        updateHeaderAgent(null);
+        persistConversationId(null);
+        persistChatToken('');
+        try { chatStore().removeItem(LAST_MSG_KEY); } catch (eClear) {}
+
+        var refWrap = document.getElementById('lc-panel-ref');
+        var endedRef = document.getElementById('lc-ended-ref');
+        if (refWrap) refWrap.hidden = true;
+        if (endedRef) endedRef.hidden = true;
+        hideTicketResumePanel(true);
+        resetTranscriptSentState();
+        setWaitingState(false);
+
+        var msgBox = document.getElementById('lc-panel-messages');
+        if (msgBox) msgBox.innerHTML = '';
+        var msgEl = document.getElementById('lc-prechat-message');
+        if (msgEl) msgEl.value = '';
+        showPrechatError('');
+
+        // Keep name/email from this session — "Start new chat" is not a new visitor.
+        if (visitorHasKnownIdentity()) {
+            serverIdentityComplete = true;
+            entryRouted = true;
+            forceNewChat = true;
+            if ((parseInt(agentsOnline, 10) || 0) < 1) {
+                showAwayForm();
+                return;
+            }
+            showFreshComposer();
+            return;
+        }
+
+        // Identity unknown: wait for one settings response, then paint once (no speculative form).
+        entryRouted = false;
+        updateStatus('Starting...', agentsOnline > 0);
+        document.getElementById('lc-panel').classList.add('lcw-chat-active');
+        document.getElementById('lc-panel').classList.remove('lcw-mode-prechat', 'lcw-mode-idle');
+        document.getElementById('lc-panel-prechat').style.display = 'none';
+        document.getElementById('lc-panel-ended').style.display = 'none';
+        document.getElementById('lc-panel-messages').style.display = 'flex';
+        document.getElementById('lc-panel-compose').style.display = 'none';
+        document.getElementById('lc-panel-head').style.display = 'flex';
+        document.getElementById('lc-panel-toolbar').style.display = 'none';
+        setComposeEnabled(false);
+        beginNewConversationFlow({ forceNew: true });
+    }
+
+    function requestBrowserGeo() {
+        // Location comes from the visitor IP. Never prompt for browser GPS.
+    }
+
+    function handleChatStarted(data, options) {
+        options = options || {};
+        if (transcriptSentConvId && transcriptSentConvId !== data.conversation_id) {
+            resetTranscriptSentState();
+        }
+        conversationId = parseInt(data.conversation_id, 10) || 0;
+        chatToken = data.chat_token || getStoredChatToken() || '';
+        widgetLoadedAt = Date.now();
+        persistConversationId(conversationId);
+        persistChatToken(chatToken);
+        chatClosed = data.status === 'closed';
+        if (!chatClosed) {
+            resetTranscriptSentState();
+            // This thread is open on the server. Close lines already in history
+            // (or replayed over WS on reload) must not snap back to Thanks.
+            var openFloor = parseInt(lastMsgId, 10) || 0;
+            var floorMsgs = Array.isArray(data.messages) ? data.messages : [];
+            for (var fi = 0; fi < floorMsgs.length; fi++) {
+                var fid = parseInt(floorMsgs[fi] && floorMsgs[fi].id, 10) || 0;
+                if (fid > openFloor) openFloor = fid;
+            }
+            if (openFloor > 0) {
+                ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, openFloor);
+            }
+            lastClosedBy = '';
+            deferHistoryCloseLines = true;
+            ignoreClosedStatusUntil = Date.now() + 20000;
+            setTimeout(function () {
+                deferHistoryCloseLines = false;
+            }, 8000);
+        }
+        applyWidgetSettings(data);
+        if (data.attachments && window.LCChatFiles) {
+            window.LCChatFiles.setLimits(data.attachments);
+            window.LCChatFiles.applyFileInput(document.getElementById('lc-file-input'));
+        }
+        if (data.reference && ticketDisplayEnabled) {
+            updateWidgetReference(data.reference);
+        }
+        if (chatClosed) {
+            if (!options.keepMessages) {
+                lastMsgId = 0;
+                lastDateLabel = '';
+                try { persistLastMsgId(0); } catch (eSoftLm) {}
+                pendingHistoryWipe = true;
+            }
+            var softBoot = Array.isArray(data.messages) ? data.messages : [];
+            if (softBoot.length) {
+                softBoot.forEach(function (m) {
+                    try {
+                        appendMessage(m, { suppressAgentState: true });
+                        var smid = parseInt(m && m.id, 10) || 0;
+                        if (smid > 0) advanceLastMsgId(smid);
+                    } catch (eSoftBoot) {}
+                });
+                pendingHistoryWipe = false;
+            }
+            // Server status is authoritative on reload. A truncated history whose
+            // newest painted line is an old "joined" must not start the chat again.
+            // Visitor close stays on Thanks. Agent close stays locked in the thread.
+            var serverClosedBy = String(data.closed_by || '').toLowerCase();
+            var bootClosedBy = detectClosedByFromMessages();
+            var endedReason = serverClosedBy || bootClosedBy || 'remote';
+            if (endedReason === 'self' || endedReason === 'visitor_close') endedReason = 'visitor';
+            chatClosed = true;
+            showEndedState(endedReason);
+            hideChatLoading();
+            pollMessages(true);
+            startLiveMessageSync();
+            var softToken = data.realtime_token || '';
+            loadRealtimeScript(function () {
+                initVisitorRealtime(softToken || null);
+            });
+            scheduleAutoOpenOnLoad();
+            return;
+        }
+        hideEndedState();
+        showChatView();
+        var inputEl = document.getElementById('lc-input');
+        if (inputEl) inputEl.placeholder = 'Write a message...';
+        updatePrechatStatus(data.agents_online || 0);
+        if (options.resumedByTicket || data.resumed_by_ticket || data.resumed) {
+            ticketResumeAwaitingAgent = data.status !== 'active';
+        }
+        // Resumed same-day thread: load the full transcript (not a post-close "round").
+        if (options.resumeConversationId || options.resumedByTicket || data.resumed_by_ticket || data.resumed) {
+            fullHistoryMode = true;
+        }
+        if (!options.keepMessages) {
+            lastMsgId = 0;
+            lastDateLabel = '';
+            // Don't wipe bubbles until history poll succeeds (avoids blank Admin-Agent screen)
+            pendingHistoryWipe = true;
+        }
+        // Always reset cursor on proactive Start-chat so we never skip transcript
+        if (options.fromProactiveInvite || options.resumeConversationId) {
+            lastMsgId = 0;
+            try { persistLastMsgId(0); } catch (eLm) {}
+        }
+
+        // Paint transcript before the boot shield can lift. An empty dark panel is the black flash.
+        var bootMsgs = Array.isArray(data.messages) ? data.messages : [];
+        if (bootMsgs.length) {
+            bootMsgs.forEach(function (m) {
+                try {
+                    appendMessage(m, {
+                        suppressAgentState: !!(data.agent && data.agent.name) || data.status === 'active'
+                    });
+                    var mid = parseInt(m && m.id, 10) || 0;
+                    if (mid > 0) advanceLastMsgId(mid);
+                } catch (eBoot) {}
+            });
+            pendingHistoryWipe = false;
+            if (transcriptHasBubbles()) {
+                bootHistorySettled = true;
+                finishResumeTranscriptGate();
+            }
+        }
+
+        var isResume = !!(options.resumeConversationId);
+        if (isResume && transcriptHasBubbles()) {
+            hideChatLoading();
+        } else if (isResume && options.fromProactiveInvite && !messagesNeedHistoryReload()) {
+            // Seeded invite transcript already painted — don't flash blank loading
+            pendingResumeStatus = null;
+            hideChatLoading();
+            if (data.status === 'waiting') {
+                setWaitingState(true, { soft: false });
+                updateStatus('Connecting to live agent...', (data.agents_online || 0) > 0);
+            } else {
+                updateHeaderAgent(data.agent || null);
+                applyAgentConnectionState(data);
+            }
+        } else if (isResume) {
+            // Reload: show loading until transcript paints — not "Waiting for agent" on blank screen
+            pendingResumeStatus = {
+                status: data.status,
+                agent: data.agent,
+                agent_name: data.agent_name,
+                agent_id: data.agent_id,
+                is_assigned: data.is_assigned,
+                agents_online: data.agents_online
+            };
+            showChatLoading('Loading chat...', 'Waiting for chat to load');
+        } else if (ticketResumeAwaitingAgent || data.status === 'waiting') {
+            updateHeaderAgent(null);
+            setWaitingState(true, { soft: false });
+            updateStatus('Connecting to live agent...', (data.agents_online || 0) > 0);
+        } else {
+            updateHeaderAgent(data.agent || null);
+            applyAgentConnectionState(data);
+            if (!data.agent && !data.agent_name && data.status !== 'waiting' && !(data.is_assigned || (parseInt(data.agent_id, 10) || 0) > 0)) {
+                updateStatus(data.agents_online > 0 ? 'Team online' : 'We\'ll reply soon', data.agents_online > 0);
+            }
+        }
+        resetVisitorPollTimers();
+        pollMessages(true, function () {
+            if (isResume || chatHistoryLoading) {
+                hideChatLoading();
+            }
+        });
+        startLiveMessageSync();
+        var seedToken = data.realtime_token || '';
+        loadRealtimeScript(function () {
+            initVisitorRealtime(seedToken || null);
+        });
+        requestBrowserGeo();
+        capturePublicIpv4();
+        // Refresh resume of active chat: auto-maximize into the thread
+        if (transcriptHasBubbles()) {
+            finishResumeTranscriptGate();
+        } else {
+            tryRevealWidget();
+        }
+        if (isResume) {
+            scheduleAutoOpenOnLoad();
+            return;
+        }
+        scheduleAutoOpenOnLoad();
+    }
+
+    function initChat(options) {
+        options = options || {};
+        if (chatInitInFlight || proactiveInviteInFlight) {
+            return;
+        }
+        chatInitInFlight = true;
+        var resumeConvId = options.resumeConversationId || null;
+        if (resumeConvId) {
+            showChatLoading('Loading chat...', 'Waiting for chat to load');
+        }
+        fetch(siteUrl + '/api/widget-init.php', {
+            method: 'POST',
+            headers: apiHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+                visitor_uid: visitorUid,
+                brand_key: brandKey,
+                name: storedVisitorName(),
+                email: storedVisitorEmail(),
+                page_url: window.location.href,
+                website_url: '',
+                public_ipv4: publicIpv4,
+                chat_token: getStoredChatToken() || chatToken || '',
+                resume_conversation_id: resumeConvId
+            })
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            chatInitInFlight = false;
+            if (!data.success) {
+                if (isWidgetIpBlockedError(data)) {
+                    hideWidgetForBlockedIp();
+                    return;
+                }
+                hideChatLoading();
+                handleInitFailure(data.error || 'Could not connect');
+                return;
+            }
+            handleChatStarted(data, options);
+        })
+        .catch(function () {
+            chatInitInFlight = false;
+            hideChatLoading();
+            handleInitFailure('Connection error. Please try again.');
+        });
+    }

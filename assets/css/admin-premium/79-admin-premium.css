@@ -1,0 +1,189 @@
+/* 79-admin-premium.css part 79 */
+.lc-supervise-bar.is-minimized .lc-supervise-chip {
+    display: inline-flex;
+}
+
+.lc-supervise-bar-compact {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 34px;
+    padding: 0.3rem 0.45rem 0.3rem 0.55rem;
+    background: rgba(254, 243, 199, 0.92);
+    border: 1px solid #f0c36a;
+    border-radius: 8px;
+}
+
+.lc-supervise-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #d97706;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.lc-supervise-bar-agent {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.8rem;
+    color: #78350f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lc-supervise-bar-agent strong {
+    color: #92400e;
+    font-weight: 700;
+}
+
+.lc-supervise-bar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.lc-supervise-menu {
+    position: relative;
+}
+
+.lc-supervise-menu-btn,
+.lc-supervise-min-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #92400e;
+    cursor: pointer;
+}
+
+.lc-supervise-menu-btn:hover,
+.lc-supervise-min-btn:hover {
+    background: rgba(217, 119, 6, 0.12);
+}
+
+.lc-supervise-menu-panel {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 40;
+    width: min(280px, 72vw);
+    padding: 0.65rem;
+    background: #fff;
+    border: 1px solid #e7dfd0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.lc-supervise-menu-panel[hidden] {
+    display: none !important;
+}
+
+.lc-supervise-menu-note {
+    margin: 0 0 0.55rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #6b5a3e;
+}
+
+.lc-supervise-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 100%;
+    min-height: 34px;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid #d97706;
+    border-radius: 8px;
+    background: #f59e0b;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lc-supervise-menu-item:hover {
+    background: #d97706;
+}
+
+.lc-supervise-chip {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 28px;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid #f0c36a;
+    border-radius: 999px;
+    background: rgba(254, 243, 199, 0.95);
+    color: #92400e;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lc-supervise-chip:hover {
+    background: #fde68a;
+}
+
+.lc-supervise-chip i {
+    font-size: 0.85rem;
+}
+
+/* Compose Mode Tabs — legacy bar styles superseded by .lc-compose-toolbar */
+.lc-compose-mode-bar {
+    display: contents;
+}
+
+/* When composer is in Note mode — see .lc-compose-shell rules above */
+
+/* Inline Internal Notes in Main Messages Feed (Right-aligned under agent messages) */
+body.lc-page-chats .lc-chats-pro .lc-msg.is-note,
+.lc-msg.is-note {
+    align-self: flex-end !important;
+    flex: 0 0 auto !important;
+    max-width: min(92%, 640px) !important;
+    min-width: 220px !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0.45rem 0 !important;
+    background: #fffbeb !important;
+    border: 1.5px solid #fde68a !important;
+    border-left: 4.5px solid #f59e0b !important;
+    border-radius: 14px 14px 4px 14px !important;
+    padding: 0 !important;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.12) !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+}
+
+body.lc-page-chats .lc-chats-pro .lc-msg.is-note .lc-msg-note-head,
+.lc-msg-note-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    padding: 0.45rem 0.85rem 0.3rem !important;
+    font-size: 0.74rem !important;
+    color: #b45309 !important;
+    font-weight: 600 !important;
+    border-bottom: 1px dashed rgba(245, 158, 11, 0.3) !important;
+    background: rgba(254, 243, 199, 0.65) !important;
+}

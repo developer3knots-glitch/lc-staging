@@ -1,3 +1,5 @@
+/** GENERATED from realtime/server/modules */
+/* realtime/server/modules/01-server.js — part 1 of server.js */
 'use strict';
 
 const fs = require('fs');
@@ -195,6 +197,7 @@ function unregisterVisitorSocket(ws) {
   }
 }
 
+/* realtime/server/modules/02-server.js — part 2 of server.js */
 function queueVisitorPending(uid, rawPayload) {
   uid = String(uid || '');
   if (!uid || !rawPayload) return;
@@ -381,6 +384,7 @@ function deliverToVisitorUid(uid, event, data, skipClients) {
   return n;
 }
 
+/* realtime/server/modules/03-server.js — part 3 of server.js */
 /** Touch agents.last_seen via PHP so browser never polls agent-status.php. */
 function forwardAgentPresenceTouch(claims) {
   if (!AGENT_TOUCH_URL || !SECRET) return;
@@ -534,6 +538,7 @@ function replyVisitorSend(ws, payload) {
   } catch (eSend) { /* ignore */ }
 }
 
+/* realtime/server/modules/04-server.js — part 4 of server.js */
 /** Persist a visitor bubble via PHP, then return message_id on this socket only. */
 function forwardVisitorMessage(ws, claims, data) {
   const tempId = String((data && data.temp_id) || '').replace(/[^\w.-]/g, '').slice(0, 80);
@@ -728,6 +733,7 @@ function flushVisitorPending(uid) {
   return n;
 }
 
+/* realtime/server/modules/05-server.js — part 5 of server.js */
 function visitorUidsFromChannels(channels) {
   const uids = [];
   (channels || []).forEach(function (ch) {
@@ -925,6 +931,7 @@ function readJson(req) {
   });
 }
 
+/* realtime/server/modules/06-server.js — part 6 of server.js */
 const requestHandler = async function (req, res) {
   // Nginx location /lc-realtime + proxy_pass .../ can produce //health — normalize.
   const urlPath = String(req.url || '/').split('?')[0].replace(/\/{2,}/g, '/') || '/';
@@ -1102,6 +1109,7 @@ const requestHandler = async function (req, res) {
     return;
   }
 
+/* realtime/server/modules/07-server.js — part 7 of server.js */
   if ((req.method === 'GET' || req.method === 'HEAD') && urlPath === '/health') {
     const channels = [];
     channelSubs.forEach(function (set, name) {
@@ -1282,6 +1290,7 @@ function wireWebSocket(server) {
           return;
         }
 
+/* realtime/server/modules/08-server.js — part 8 of server.js */
         // Agent has the thread open — visitor ticks go to Read without an HTTP poll.
         if (role === 'agent' && event === 'agent.receipt_ack') {
           const data = (msg.data && typeof msg.data === 'object') ? msg.data : {};
@@ -1478,3 +1487,4 @@ if (SSL_CERT && SSL_KEY && fs.existsSync(SSL_CERT) && fs.existsSync(SSL_KEY)) {
 } else if (SSL_CERT || SSL_KEY) {
   console.warn('[livechat-realtime] SSL_CERT/SSL_KEY set but file missing — WSS disabled');
 }
+

@@ -1,0 +1,17 @@
+    cursor: pointer;
+}
+.lc-prechat-add button i { font-size: 1.05rem; color: #0f172a; }
+.lc-prechat-add button small {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #64748b;
+}
+.lc-prechat-add button:hover { border-color: #0f172a; background: #fff; }
+.lc-prechat-add button:disabled,
+.lc-prechat-add button.is-used {
+    opacity: 0.55;
+    cursor: default;
+    background: #f1f5f9;
+

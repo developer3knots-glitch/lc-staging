@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from login-parts — edit parts then: node tools/build-php-from-parts.mjs superadmin/login.php */
 require_once __DIR__ . '/../includes/auth.php';
 
 if (!lc_installed()) {
@@ -357,7 +358,6 @@ $emailAttr = htmlspecialchars($emailValue, ENT_QUOTES, 'UTF-8');
             <div class="sa-foot">Authorized operators only</div>
         </div>
     </div>
-
     <script>
     (function () {
         var btn = document.getElementById('sa-pass-toggle');

@@ -1,0 +1,16 @@
+}
+
+.lc-journey-step {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    max-width: 168px;
+    padding: 0.18rem 0.42rem;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    scroll-snap-align: start;
+    line-height: 1.2;
+}
+

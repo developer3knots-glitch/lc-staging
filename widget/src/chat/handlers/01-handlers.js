@@ -1,0 +1,141 @@
+/* widget/src/chat/handlers/01-handlers.js — part 1 of handlers.js */
+/**
+ * chat/handlers.js — WS chat event handlers (message.new, closed, invite, …)
+ */
+    function handleVisitorMessageNew(payload) {
+        try {
+            // Fresh composer has no conversation yet. Old close frames must not
+            // adopt the previous ticket or pull Thanks back over the composer.
+            if (forceNewChat && (parseInt(conversationId, 10) || 0) < 1) {
+                return;
+            }
+            window.__lcLastWsMessageAt = Date.now();
+            window.__lcLastWsMessagePayload = payload || null;
+            try {
+                window.__lcWsInbox = window.__lcWsInbox || [];
+                window.__lcWsInbox.push({
+                    at: window.__lcLastWsMessageAt,
+                    cid: payload && payload.conversation_id,
+                    mid: (payload && payload.message && payload.message.id) || (payload && payload.message_id) || 0,
+                    text: payload && payload.message ? String(payload.message.message || '').slice(0, 80) : ''
+                });
+                if (window.__lcWsInbox.length > 30) window.__lcWsInbox = window.__lcWsInbox.slice(-30);
+            } catch (eLog) {}
+
+            var payloadCid = parseInt(payload && payload.conversation_id, 10) || 0;
+            var myCidNow = parseInt(conversationId, 10) || 0;
+            var msg = payload && payload.message;
+            var isAgent = !!(msg && msg.sender_type === 'agent');
+            var msgText = String((msg && msg.message) || '');
+            var isCloseLine = !!(msg && msg.sender_type === 'system' && isAgentCloseSystemMessage(msgText));
+            var isVisitorCloseLine = !!(msg && msg.sender_type === 'system' && /closed the live chat/i.test(msgText)
+                && !/chat closed by agent/i.test(msgText));
+            var isJoinOrReopen = !!(msg && msg.sender_type === 'system' && !isCloseLine && (
+                isAgentJoinMessage(msg)
+                || /reopened this chat/i.test(msgText)
+            ));
+            // Agent + join/reopen system lines may retarget cid after soft-close / resume.
+            var adoptLive = isAgent || isJoinOrReopen || isCloseLine;
+            if (payloadCid > 0 && (myCidNow < 1 || (adoptLive && payloadCid !== myCidNow))) {
+                conversationId = payloadCid;
+                try { persistConversationId(payloadCid); } catch (eP) {}
+                try { ensureVisitorConvChannel(); } catch (eSub2) {}
+            }
+            var mid = parseInt(msg && msg.id, 10) || parseInt(payload && payload.message_id, 10) || 0;
+            var alreadyPainted = mid > 0 && !!document.querySelector('#lc-panel-messages [data-msg-id="' + mid + '"]');
+            // Presence / ops lines are agent-only. They must never reopen a closed chat.
+            if (msg && isAdminOnlySystemMessage(msg)) {
+                return;
+            }
+            // Visitor already chose Thanks. Join/close/agent frames must not
+            // blink the transcript back. Resume and Start a new chat opt out.
+            if (isVisitorEndedScreen()) {
+                if (isVisitorCloseLine) showEndedState('visitor');
+                return;
+            }
+            if (isJoinOrReopen && chatClosed) {
+                markChatContinuedFromClosed({
+                    status: 'active',
+                    agent: (msg && msg.agent_name)
+                        ? { name: msg.agent_name, avatar: msg.agent_avatar }
+                        : (payload && payload.agent) || null,
+                    message_id: mid
+                }, { fromAgentReopen: true });
+            } else if (!alreadyPainted && isJoinOrReopen) {
+                try { showChatView(); } catch (eSv) {}
+                if (mid > 0) noteVisitorThreadReopened(mid);
+            } else if (!alreadyPainted && isAgent && !chatClosed) {
+                try { showChatView(); } catch (eSv2) {}
+            }
+            // Minimized widget: only NEW agent messages maximize (not ack/replay dupes).
+            if (isAgent && !isOpen && !alreadyPainted) {
+                try {
+                    ensureChatMaximized({ silenceFlow: true, focusComposeOnOpen: true });
+                } catch (eMax) {}
+            }
+            var painted = applyRealtimeMessage(payload);
+            var inDom = mid > 0 && !!document.querySelector('#lc-panel-messages [data-msg-id="' + mid + '"]');
+            // WS-only: the close line itself is the runtime lock. Do not wait for
+            // a later history reload. Watermark only blocks an older replayed id.
+            if (isVisitorCloseLine) {
+                // A replayed close from before Resume / Start new must not put Thanks back.
+                if (!resumeDraft && !deferHistoryCloseLines && !isStaleVisitorClosePayload({ message_id: mid, status: 'closed', closed_by: 'visitor' })) {
+                    showEndedState('visitor');
+                }
+            } else if (isCloseLine) {
+                if (!(mid > 0 && mid <= (ignoreClosedBelowMsgId || 0))) {
+                    lastAgentCloseLine = msgText;
+                    lastAgentCloseMsgId = mid;
+                    showEndedState('agent', msgText);
+                }
+            }
+            if (painted && isAgent && inDom) {
+                window.__lcWsAgentPainted = true;
+            }
+            // Frame arrived but bubble missing — one emergency history merge
+            if (mid > 0 && !inDom && !isVisitorEndedScreen()) {
+                if (msg && msg.id) {
+                    try {
+                        showChatView();
+                        appendMessage(msg);
+                    } catch (eAp) {}
+                    inDom = !!document.querySelector('#lc-panel-messages [data-msg-id="' + mid + '"]');
+                }
+            }
+            if (inDom && mid > 0) {
+                // Tell Node the browser actually got + painted this frame
+                ackVisitorMessagePainted(mid);
+                stopVisitorLongPoll();
+            } else if (isWaitingForAgent && !resumeDraft) {
+                // Missed Assign frame: ask the socket to replay it. No visitor-poll.
+                try {
+                    if (realtimeClient && typeof realtimeClient.ping === 'function') realtimeClient.ping();
+                } catch (eJoinPing) {}
+            } else if (!blockHttpMessageSync()) {
+                // Emergency HTTP only when WS-only test is off
+                window.__lcForcePollOnce = true;
+                try {
+                    pollMessages(true);
+                } finally {
+                    window.__lcForcePollOnce = false;
+                }
+            }
+        } catch (e) {
+            if (!blockHttpMessageSync()) {
+                window.__lcForcePollOnce = true;
+                try { pollMessages(true); } finally { window.__lcForcePollOnce = false; }
+            }
+        }
+    }
+
+    function bindVisitorRealtimeHandlers(client) {
+        if (!client) return;
+        // Idempotent — early-return reconnect paths used to skip bind and leave a
+        // live socket with zero message.new listeners (poll became the only path).
+        if (client._lcVisitorHandlersBound) {
+            if (client.isConnected && client.isConnected()) {
+                ensureVisitorConvChannel();
+            }
+            return;
+        }
+        client._lcVisitorHandlersBound = true;

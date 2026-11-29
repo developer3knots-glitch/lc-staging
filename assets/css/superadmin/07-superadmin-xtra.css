@@ -1,0 +1,17 @@
+}
+.sa-inbox-item-top span {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--sa-faint);
+}
+.sa-inbox-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  color: var(--sa-muted);
+}
+.sa-inbox-status {
+  padding: 0.1rem 0.4rem;
+

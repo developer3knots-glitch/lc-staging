@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from visitor-poll-parts — edit parts then: node tools/build-php-from-parts.mjs api/visitor-poll.php */
 require_once __DIR__ . '/../includes/functions.php';
 lc_cors_headers();
 
@@ -171,7 +172,6 @@ try {
     }
 
     $typing = lc_typing_state_for_viewer($conversationId, 'visitor');
-
     $agentId = (int) ($conv['agent_id'] ?? 0);
     $convStatus = (string) ($conv['status'] ?? '');
     $agentName = trim((string) ($conv['agent_name'] ?? ''));

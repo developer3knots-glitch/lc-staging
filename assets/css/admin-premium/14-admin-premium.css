@@ -1,0 +1,199 @@
+/* 14-admin-premium.css part 14 */
+.lc-dash-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 1rem;
+    align-items: start;
+}
+
+.lc-dash-alert {
+    margin-bottom: 1rem;
+}
+
+.lc-card-pro {
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.lc-card-pro .lc-card-head {
+    background: linear-gradient(180deg, #fcfdfe 0%, #f8fafc 100%);
+    padding: 1rem 1.15rem;
+}
+
+.lc-card-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.35rem;
+    margin-left: 0.35rem;
+    border-radius: 999px;
+    background: #fff7ed;
+    color: #c2410c;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.lc-card-sub {
+    font-size: 0.74rem;
+    color: var(--lc-muted);
+    font-weight: 600;
+}
+
+.lc-conv-feed {
+    padding: 0.35rem;
+}
+
+.lc-conv-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 0.9rem;
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+a.lc-conv-item:hover,
+div.lc-conv-item:hover {
+    background: #f8fafc;
+    border-color: var(--lc-border);
+    transform: translateX(2px);
+}
+
+.lc-conv-item-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+    color: inherit;
+}
+
+.lc-conv-item-main:hover {
+    text-decoration: none;
+    color: inherit;
+}
+
+.lc-conv-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
+.lc-conv-supervise {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.34rem 0.72rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.lc-conv-supervise:hover {
+    background: #0284c7;
+    color: #fff;
+    border-color: #0284c7;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28);
+    transform: translateY(-1px);
+}
+
+.lc-conv-supervise i {
+    font-size: 0.95rem;
+}
+
+.lc-conv-supervise.is-on,
+.lc-conv-supervise.is-on:hover {
+    background: #ecfdf3;
+    color: #166534;
+    border-color: #86efac;
+    box-shadow: none;
+    transform: none;
+    cursor: default;
+}
+
+.lc-conv-item-arrow-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lc-muted);
+    text-decoration: none;
+    padding: 2px;
+}
+
+.lc-conv-item-arrow-link:hover .lc-conv-item-arrow {
+    opacity: 0.85;
+    color: var(--lc-primary, #0284c7);
+}
+
+.lc-conv-item.has-unread {
+    background: #f0fdf4;
+    border-color: rgba(111, 217, 67, 0.35);
+    box-shadow: inset 3px 0 0 var(--lc-primary);
+}
+
+.lc-conv-item.is-waiting {
+    background: linear-gradient(90deg, #fff7ed 0%, #fff 28%);
+    border: 1px solid #ffedd5;
+    margin-bottom: 0.35rem;
+}
+
+.lc-conv-item-av {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(145deg, #64748b, #334155);
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+}
+
+.lc-conv-item.is-waiting .lc-conv-item-av {
+    background: linear-gradient(145deg, #fb923c, #ea580c);
+}
+
+.lc-conv-item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-conv-item-top {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.2rem;
+}
+
+.lc-conv-item-top strong {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.lc-conv-item-msg {
+    font-size: 0.82rem;
+    color: var(--lc-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0.35rem;
+}

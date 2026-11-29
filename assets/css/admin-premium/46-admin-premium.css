@@ -1,0 +1,196 @@
+/* 46-admin-premium.css part 46 */
+.lc-details-heading {
+    margin: 0 0 0.65rem;
+    font-size: 0.65rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+}
+
+.lc-details-customer {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.lc-details-av {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    background: #64748b;
+}
+
+.lc-details-customer strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 750;
+    color: var(--lc-ink);
+    line-height: 1.25;
+}
+
+.lc-details-email {
+    display: block;
+    margin-top: 0.12rem;
+    font-size: 0.72rem;
+    color: var(--lc-muted);
+    word-break: break-all;
+}
+
+.lc-details-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.lc-details-row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.35rem 0.5rem;
+    align-items: start;
+}
+
+.lc-details-row dt {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 0.28rem;
+}
+
+.lc-details-row dt i {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.lc-details-row dd {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--lc-ink);
+    word-break: break-word;
+    line-height: 1.35;
+}
+
+.lc-details-page {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #0284c7;
+    text-decoration: none;
+    line-height: 1.4;
+    word-break: break-all;
+}
+
+.lc-details-page:hover {
+    text-decoration: underline;
+}
+
+.lc-details-page[aria-disabled="true"] {
+    color: var(--lc-muted);
+    pointer-events: none;
+    text-decoration: none;
+}
+
+.lc-details-journey-section {
+    padding-top: 0.45rem;
+}
+
+.lc-chat-details .lc-page-journey-pro {
+    border: none;
+    background: transparent;
+}
+
+.lc-chat-details .lc-journey-bar {
+    padding: 0.45rem 0;
+    border-radius: 8px;
+}
+
+.lc-chat-details .lc-journey-track-wrap {
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+/* Cleaner chat header on desk */
+.lc-chat-desk .lc-chat-header-pro {
+    padding: 0.65rem 1rem;
+    background: #fff;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.lc-chat-desk .lc-chat-header-av {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+.lc-chat-desk .lc-visitor-details-inline {
+    display: none;
+}
+
+.lc-chat-desk .lc-chat-context-bar {
+    display: none !important;
+}
+
+.lc-chat-desk .lc-chat-messages-pro {
+    background: #f8fafc;
+}
+
+.lc-chat-desk .lc-chat-compose-pro {
+    background: #fff;
+    border-top: 1px solid #e8edf3;
+}
+
+/* Inbox polish */
+.lc-chat-desk .lc-chat-item-pro {
+    padding: 0.7rem 0.85rem;
+}
+
+.lc-chat-desk .lc-chat-item-pro.active {
+    background: #ecfdf5;
+}
+
+.lc-chat-desk .lc-chat-tabs-pro .lc-chat-tab {
+    font-size: 0.72rem;
+}
+
+@media (max-width: 1480px) {
+    .lc-details-hero {
+        padding: 0.85rem 0.75rem 0.7rem;
+    }
+
+    .lc-details-hero-av {
+        width: 56px;
+        height: 56px;
+        font-size: 1.05rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .lc-details-hero-name {
+        font-size: 0.92rem;
+    }
+
+    .lc-details-hero .lc-details-email-btn {
+        margin-top: 0.55rem;
+        font-size: 0.75rem;
+        min-height: 32px;
+    }
+}
+
+/* Keep 20% | 60% | 20% through laptop widths including 1400px */
+@media (min-width: 1101px) {
+    .lc-chat-layout-pro.lc-chat-desk {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+    }
+}

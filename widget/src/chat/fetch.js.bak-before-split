@@ -1,0 +1,385 @@
+/**
+ * chat/fetch.js — Fetch / poll chat history + token refresh
+ */
+    function resumeChatOnLoad() {
+        clearSiteNavigation();
+        if (isDocumentReload()) {
+            clearReloadNavigation();
+        }
+        lastMsgId = 0;
+
+        // Do NOT initChat here — settings_only must confirm IP/visitor first.
+        // Blind resume from sessionStorage caused "Thanks for chatting" on new IPs.
+        var storedId = parseInt(getStoredConversationId(), 10) || 0;
+        if (storedId > 0 && !conversationId) {
+            pendingResumeConvId = storedId;
+        }
+    }
+
+    function messagesNeedHistoryReload() {
+        var box = document.getElementById('lc-panel-messages');
+        if (!box) return true;
+        return !box.querySelector('[data-msg-id]');
+    }
+
+    function pollMessages(isHistoryLoad, done) {
+        if (!conversationId) {
+            if (typeof done === 'function') done();
+            return;
+        }
+        var convAtStart = parseInt(conversationId, 10) || 0;
+        var gen = ++pollGen;
+        var hasBubbles = !messagesNeedHistoryReload();
+
+        // WS-only: block ALL visitor-poll except empty-transcript one-shot seed.
+        if (blockHttpMessageSync() || (isVisitorWsLive() && !window.__lcForcePollOnce)) {
+            if (!(isHistoryLoad && !hasBubbles)) {
+                if (typeof done === 'function') done();
+                return;
+            }
+        }
+
+        // If transcript is empty, always do a floor history load.
+        // IMPORTANT: do NOT convert history→incremental when bubbles exist — that
+        // skips gap-fill (missed WS messages between painted ids never arrive).
+        if (!isHistoryLoad && !hasBubbles) {
+            isHistoryLoad = true;
+        }
+
+        if (!isHistoryLoad && lastMsgId >= 100000000) {
+            isHistoryLoad = true;
+            lastMsgId = 0;
+        }
+
+        // Incremental: poll after contiguous painted id (not lastMsgId — that can
+        // sit on the visitor's own newest bubble and skip unpainted agent msgs).
+        if (!isHistoryLoad) {
+            syncCursorFromDom();
+            var afterPainted = contiguousPollAfterId();
+            if (afterPainted > 0) {
+                lastMsgId = afterPainted;
+            }
+        }
+        var fetchLastId = isHistoryLoad ? 0 : lastMsgId;
+        var viewing = isVisitorActivelyViewingChat() ? '1' : '0';
+        var pollToken = chatToken || (typeof getStoredChatToken === 'function' ? getStoredChatToken() : '') || '';
+
+        fetch(siteUrl + '/api/visitor-poll.php?conversation_id=' + conversationId +
+            '&last_id=' + fetchLastId +
+            '&visitor_uid=' + encodeURIComponent(visitorUid) +
+            '&chat_token=' + encodeURIComponent(pollToken) +
+            '&viewing=' + viewing +
+            ((fullHistoryMode) ? '&full_history=1' : '') +
+            (currentReference ? '&ticket_ref=' + encodeURIComponent(currentReference) : ''), {
+                headers: apiHeaders()
+            })
+            .then(function (r) {
+                return r.json().then(function (data) {
+                    data = data || {};
+                    data._httpOk = r.ok;
+                    return data;
+                });
+            })
+            .then(function (data) {
+                if ((parseInt(conversationId, 10) || 0) !== convAtStart) return;
+                if (isHistoryLoad && gen !== pollGen) return;
+                if (!data || !data.success) {
+                    hideChatLoading();
+                    // Soft-closed with bubbles already painted — stop. Empty panel must still retry.
+                    if (chatClosed && lastClosedBy !== 'visitor' && !messagesNeedHistoryReload()) {
+                        return;
+                    }
+                    // Auth/network miss — keep retrying history so transcript appears (active or soft-closed)
+                    if (conversationId && messagesNeedHistoryReload() && lastClosedBy !== 'visitor') {
+                        if (historyRetryTimer) clearTimeout(historyRetryTimer);
+                        historyRetryTimer = setTimeout(function () {
+                            historyRetryTimer = null;
+                            if (conversationId && messagesNeedHistoryReload() && lastClosedBy !== 'visitor') {
+                                lastMsgId = 0;
+                                pollMessages(true);
+                            }
+                        }, 1200);
+                    }
+                    return;
+                }
+
+                var serverCursor = parseInt(data.message_cursor, 10) || 0;
+                if (!isHistoryLoad && serverCursor > 0 && lastMsgId > serverCursor) {
+                    lastMsgId = 0;
+                    persistLastMsgId(0);
+                    try { chatStore().removeItem(LAST_MSG_KEY); } catch (eClr) {}
+                    pollMessages(true, done);
+                    done = null;
+                    return;
+                }
+                // Server has messages beyond what DOM shows (skipped agent bubbles)
+                if (!isHistoryLoad && serverCursor > 0 && serverCursor > maxDomMessageId()) {
+                    scheduleGapFill();
+                }
+
+                if (data.ticket_display_enabled !== undefined) {
+                    applyTicketFeatureFlags(data.ticket_display_enabled, data.ticket_resume_enabled);
+                }
+                if (data.reference && ticketDisplayEnabled) {
+                    updateWidgetReference(data.reference);
+                }
+                applyTranscriptPollState(data);
+
+                if (data.agents_online !== undefined) {
+                    agentsOnline = data.agents_online;
+                    setBubbleOnline(agentsOnline > 0);
+                }
+                if (chatClosed && data.status && data.status !== 'closed') {
+                    var pollReopen = data.reopened_by === 'visitor' || !!data.resumed;
+                    if (lastClosedBy === 'visitor' && !pollReopen) {
+                        showEndedState('visitor');
+                    } else if (pollReopen) {
+                        markChatContinuedFromClosed({
+                            status: data.status,
+                            agent: data.agent || null
+                        }, {
+                            fromVisitorAction: true
+                        });
+                    }
+                } else if (!resumeDraft && data.status !== 'closed' && !chatClosed) {
+                    applyAgentConnectionState(data);
+                }
+
+                if (data.receipts && data.receipts.length) {
+                    applyReceipts(data.receipts);
+                } else if (data.last_visitor_delivery_status && lastMsgId) {
+                    appendMessage({
+                        id: lastMsgId,
+                        sender_type: 'visitor',
+                        delivery_status: data.last_visitor_delivery_status,
+                        is_read: data.last_visitor_read
+                    }, { updateRead: true });
+                } else if (data.last_visitor_read !== undefined && lastMsgId) {
+                    appendMessage({ id: lastMsgId, sender_type: 'visitor', is_read: data.last_visitor_read }, { updateRead: true });
+                }
+
+                var messages = Array.isArray(data.messages) ? data.messages : [];
+                if (isHistoryLoad) {
+                    // Never wipe bubbles that arrived via WS (or optimistic) while this
+                    // poll was in flight — that permanently drops agent replies.
+                    var pollIdMap = {};
+                    var pollMaxId = 0;
+                    messages.forEach(function (pm) {
+                        var pid = parseInt(pm && pm.id, 10) || 0;
+                        if (pid > 0) {
+                            pollIdMap[pid] = true;
+                            if (pid > pollMaxId) pollMaxId = pid;
+                        }
+                    });
+                    var domHasExtras = false;
+                    var histBox = document.getElementById('lc-panel-messages');
+                    if (histBox) {
+                        histBox.querySelectorAll('[data-msg-id]').forEach(function (el) {
+                            var did = parseInt(el.getAttribute('data-msg-id'), 10) || 0;
+                            if (did > 0 && !pollIdMap[did]) {
+                                domHasExtras = true;
+                            }
+                        });
+                    }
+                    if (domHasExtras || (!messagesNeedHistoryReload() && !pendingHistoryWipe)) {
+                        // Merge only — keep live/WS bubbles
+                        pendingHistoryWipe = false;
+                    } else if ((pendingHistoryWipe || messagesNeedHistoryReload()) && messages.length > 0) {
+                        lastDateLabel = '';
+                        lastMsgId = 0;
+                        if (histBox) {
+                            // Keep loading shell if present — don't destroy it with wipe
+                            var keepLoad = document.getElementById('lc-chat-loading');
+                            histBox.innerHTML = '';
+                            if (keepLoad) {
+                                histBox.appendChild(keepLoad);
+                            } else if (chatHistoryLoading) {
+                                histBox.insertAdjacentHTML('afterbegin',
+                                    '<div id="lc-chat-loading" class="lcw-chat-loading">' +
+                                    '<div class="lcw-connecting-spinner" aria-hidden="true"></div>' +
+                                    '<div class="lcw-connecting-copy">' +
+                                    '<strong id="lc-chat-loading-title">Loading chat...</strong>' +
+                                    '<span id="lc-chat-loading-sub">Waiting for chat to load</span>' +
+                                    '</div></div>');
+                            }
+                        }
+                        pendingHistoryWipe = false;
+                    } else if (pendingHistoryWipe && messages.length === 0) {
+                        pendingHistoryWipe = false;
+                        // Empty history response — retry (including soft-closed). Never wipe bubbles.
+                        if (messagesNeedHistoryReload() && conversationId && lastClosedBy !== 'visitor') {
+                            if (historyRetryTimer) clearTimeout(historyRetryTimer);
+                            historyRetryTimer = setTimeout(function () {
+                                historyRetryTimer = null;
+                                if (conversationId && messagesNeedHistoryReload() && lastClosedBy !== 'visitor') {
+                                    lastMsgId = 0;
+                                    pollMessages(true);
+                                }
+                            }, 800);
+                        }
+                    } else {
+                        pendingHistoryWipe = false;
+                    }
+                }
+
+                messages.forEach(function (m) {
+                    var mid = parseInt(m.id, 10) || 0;
+                    if (isAdminOnlySystemMessage(m)) {
+                        advanceLastMsgId(mid);
+                        return;
+                    }
+                    var exists = mid > 0 && !!document.querySelector('#lc-panel-messages [data-msg-id="' + mid + '"]');
+                    if (exists) {
+                        if (m.attachment) hydrateMessageAttachment(m);
+                        if (m.reactions) paintWidgetReactions(mid, m.reactions);
+                        advanceLastMsgId(mid);
+                        return;
+                    }
+                    if (mid < 1 && !isHistoryLoad) return;
+                    var isNewIncoming = !isHistoryLoad && m.sender_type !== 'visitor';
+                    // Waiting/unassigned = connecting: never let transcript agent rows
+                    // reclaim the header (same IP / soft-continue race).
+                    // Active thread: show the agent. Waiting history must not stick an old assignee.
+                    var suppressAgentState = data.status !== 'active' && (
+                        data.status === 'waiting'
+                        || isWaitingForAgent
+                        || ticketResumeAwaitingAgent
+                        || isHistoryLoad
+                    );
+                    // appendMessage adopts matching temp_* bubbles — do not remove+repaint
+                    appendMessage(m, { suppressAgentState: suppressAgentState });
+                    if (mid > 0 && document.querySelector('#lc-panel-messages [data-msg-id="' + mid + '"]')) {
+                        advanceLastMsgId(mid);
+                    }
+                    if (isNewIncoming) {
+                        setPeerTypingVisible(false);
+                        var openedNow = false;
+                        if (m.sender_type === 'agent') {
+                            notifyIncomingAgentMessage(m);
+                        } else {
+                            playNotifySound();
+                        }
+                        if (!isOpen) {
+                            if (m.sender_type === 'agent' || autoOpenOnMessage) {
+                                ensureChatMaximized({
+                                    silenceFlow: true,
+                                    focusComposeOnOpen: m.sender_type === 'agent'
+                                });
+                                openedNow = true;
+                            } else {
+                                var badge = document.getElementById('lc-bubble-badge');
+                                if (badge) badge.style.display = 'flex';
+                            }
+                        }
+                        if (m.sender_type === 'agent' && !openedNow) {
+                            focusVisitorCompose();
+                        }
+                    }
+                });
+
+                if (isHistoryLoad) {
+                    stickToBottom = true;
+                    scrollMessagesToBottom(true);
+                }
+
+                if (!chatClosed && data.status && data.status !== 'closed') {
+                    var histFloor = ignoreClosedBelowMsgId || 0;
+                    if (Array.isArray(data.messages)) {
+                        for (var hfi = 0; hfi < data.messages.length; hfi++) {
+                            var hmid = parseInt(data.messages[hfi] && data.messages[hfi].id, 10) || 0;
+                            if (hmid > histFloor) histFloor = hmid;
+                        }
+                    }
+                    if (histFloor > 0) {
+                        ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, histFloor);
+                    }
+                    deferHistoryCloseLines = false;
+                    lastClosedBy = '';
+                }
+                if (resumeDraft) {
+                    deferHistoryCloseLines = false;
+                } else if (data.status === 'closed') {
+                    setPeerTypingVisible(false);
+                    stopOwnTyping();
+                    // Prefer message-id watermark over blind resumeGrace — a NEW close
+                    // after continue must still soft-close immediately.
+                    var pollCloseMid = 0;
+                    if (Array.isArray(data.messages)) {
+                        for (var pci = data.messages.length - 1; pci >= 0; pci--) {
+                            var pcm = data.messages[pci];
+                            if (pcm && pcm.sender_type === 'system' && isAgentCloseSystemMessage(pcm.message || '')) {
+                                pollCloseMid = parseInt(pcm.id, 10) || 0;
+                                break;
+                            }
+                        }
+                    }
+                    if (!isStaleVisitorClosePayload({
+                        message_id: pollCloseMid,
+                        status: 'closed',
+                        closed_by: data.closed_by
+                    })) {
+                        if (lastClosedBy === 'visitor' || detectClosedByFromMessages() === 'visitor') {
+                            showEndedState('visitor');
+                        } else {
+                            showEndedState(data.closed_by || detectClosedByFromMessages() || 'remote');
+                        }
+                    }
+                } else {
+                    setPeerTypingVisible(!!data.peer_typing, data.peer_typing_name || (data.agent && data.agent.name) || data.agent_name);
+                }
+                if (data.reactions) applyWidgetReactionSnapshot(data.reactions);
+                if (isHistoryLoad && transcriptHasBubbles()) {
+                    bootHistorySettled = true;
+                    finishResumeTranscriptGate();
+                }
+                hideChatLoading();
+                if (viewing === '1') {
+                    // Poll already marked read server-side when viewing=1; nudge again if needed
+                    ackAgentMessagesSeen();
+                }
+            })
+            .catch(function () {})
+            .then(function () {
+                hideChatLoading();
+                if (typeof done === 'function') done();
+            });
+    }
+
+    function refreshChatToken() {
+        var cid = parseInt(conversationId, 10) || 0;
+        if (cid < 1) {
+            return Promise.resolve('');
+        }
+        return fetch(siteUrl + '/api/widget-init.php', {
+            method: 'POST',
+            headers: apiHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+                visitor_uid: visitorUid,
+                brand_key: brandKey,
+                name: storedVisitorName(),
+                email: storedVisitorEmail(),
+                page_url: window.location.href,
+                website_url: '',
+                public_ipv4: publicIpv4,
+                chat_token: getStoredChatToken() || chatToken || '',
+                resume_conversation_id: cid
+            })
+        })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                if (!data || !data.success || !data.chat_token) {
+                    return '';
+                }
+                if (data.conversation_id) {
+                    conversationId = parseInt(data.conversation_id, 10) || conversationId;
+                    persistConversationId(conversationId);
+                }
+                chatToken = data.chat_token;
+                persistChatToken(chatToken);
+                if (data.visitor_uid) {
+                    adoptVisitorUid(data.visitor_uid, !!data.visitor_uid_rotated);
+                }
+                return chatToken;
+            })
+            .catch(function () { return ''; });
+    }

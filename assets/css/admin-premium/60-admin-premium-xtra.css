@@ -1,0 +1,16 @@
+}
+
+body.lc-page-chats .lc-canned-hash-picker[hidden] {
+    display: none !important;
+}
+
+body.lc-page-chats .lc-canned-hash-picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    background: #fffbeb;
+}
+

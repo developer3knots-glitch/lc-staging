@@ -1,0 +1,23 @@
+[
+  {
+    "file": "01-admin-dashboard.js",
+    "lines": 203
+  },
+  {
+    "file": "01-admin-dashboard-cont.js",
+    "lines": 203,
+    "id": "01-admin-dashboard-cont"
+  },
+  {
+    "file": "02-admin-dashboard.js",
+    "lines": 195
+  },
+  {
+    "file": "03-admin-dashboard.js",
+    "lines": 197
+  },
+  {
+    "file": "04-admin-dashboard.js",
+    "lines": 59
+  }
+]

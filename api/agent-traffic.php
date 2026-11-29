@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from agent-traffic-parts — edit parts then: node tools/build-php-from-parts.mjs api/agent-traffic.php */
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/pageviews.php';
 
@@ -167,7 +168,6 @@ try {
     if (function_exists('lc_traffic_rows_one_per_uid')) {
         $rows = lc_traffic_rows_one_per_uid($rows);
     }
-
     $pageBrandByVisitor = [];
     $needBrand = [];
     foreach ($rows as $row) {
@@ -316,7 +316,6 @@ try {
     } catch (Throwable $e) {
         $greetingByBrand = [];
     }
-
     $visitors = [];
     $supervisedIds = [];
     if (function_exists('lc_ensure_supervisors_schema')) {
@@ -486,7 +485,6 @@ try {
             }
         }
         $ipBlocked = $ip !== '' && !empty($blockedSet[$ip]);
-
         $conversationId = $row['conversation_id'] !== null ? (int) $row['conversation_id'] : null;
         $agentId = $row['agent_id'] !== null ? (int) $row['agent_id'] : 0;
         $agentName = (string) ($row['agent_name'] ?? '');

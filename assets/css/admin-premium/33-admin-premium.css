@@ -1,0 +1,199 @@
+/* 33-admin-premium.css part 33 */
+.lc-chat-inbox-pro {
+    width: var(--lc-inbox-w);
+    max-width: 100%;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid var(--lc-border);
+    box-shadow: none;
+    background: #fff;
+    min-width: 0;
+    min-height: 0;
+}
+
+.lc-chat-panel-pro {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background: #fff;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    height: 100%;
+}
+
+.lc-chat-inbox-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 0.85rem 0.55rem;
+    border-bottom: 1px solid var(--lc-border);
+    background: #fff;
+    min-height: 52px;
+}
+
+.lc-chat-inbox-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    min-width: 0;
+}
+
+.lc-chat-inbox-icon {
+    display: none;
+}
+
+.lc-chat-inbox-title strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--lc-ink);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.lc-chat-inbox-title span {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--lc-muted);
+    font-weight: 500;
+    margin-top: 0;
+}
+
+.lc-chat-inbox-waiting {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-transform: none;
+}
+
+.lc-chat-inbox-search-wrap {
+    position: relative;
+    padding: 0.5rem 0.7rem 0.4rem;
+}
+
+.lc-chat-inbox-search-wrap i {
+    position: absolute;
+    left: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--lc-muted);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.lc-chat-inbox-search-wrap input {
+    width: 100%;
+    border: 1px solid var(--lc-border);
+    border-radius: 8px;
+    padding: 0.42rem 0.55rem 0.42rem 1.9rem;
+    font-size: 0.78rem;
+    font-family: inherit;
+    background: #f8fafc;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.lc-chat-inbox-search-wrap input:focus {
+    outline: none;
+    border-color: #94a3b8;
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.2);
+}
+
+.lc-chat-tabs-pro {
+    display: flex;
+    gap: 0;
+    padding: 0 0.55rem;
+    border-bottom: 1px solid var(--lc-border);
+    background: #fff;
+}
+
+.lc-chat-tabs-pro .lc-chat-tab {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.55rem 0.25rem;
+    border-radius: 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-size: 0.7rem;
+    font-weight: 650;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--lc-muted);
+    background: transparent;
+}
+
+.lc-chat-tabs-pro .lc-chat-tab i {
+    display: none;
+}
+
+.lc-chat-tabs-pro .lc-chat-tab:hover {
+    color: var(--lc-ink);
+}
+
+.lc-chat-tabs-pro .lc-chat-tab.active {
+    color: var(--lc-ink);
+    background: transparent;
+    border-color: transparent;
+    border-bottom-color: var(--lc-primary);
+    font-weight: 700;
+}
+
+.lc-chat-items.is-interacting {
+    pointer-events: auto;
+}
+
+.lc-chats-pro .lc-chat-items {
+    padding: 0;
+    background: #fff;
+}
+
+.lc-chat-item-pro {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.65rem 0.75rem;
+    margin-bottom: 0;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid #f1f5f9;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    position: relative;
+}
+
+.lc-chat-item-close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin-top: 0.1rem;
+    margin-left: auto;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    background: #fef2f2;
+    color: #b91c1c;
+    cursor: pointer;
+    opacity: 1;
+    pointer-events: auto;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}

@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from chat-parts — edit parts then: node tools/build-php-from-parts.mjs superadmin/chat.php */
 require_once __DIR__ . '/../includes/auth.php';
 $superAdmin = lc_require_superadmin();
 
@@ -171,7 +172,6 @@ $backUrl = lc_superadmin_url('user', ['id' => $userId]);
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;');
     }
-
     function formatTime(iso) {
         if (!iso) return '';
         try {

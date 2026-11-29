@@ -1,0 +1,186 @@
+/* 13-admin-premium.css part 13 */
+.lc-hero-glow-1 {
+    width: 220px;
+    height: 220px;
+    right: 8%;
+    top: -60px;
+    background: color-mix(in srgb, var(--lc-primary) 40%, transparent);
+    animation: lc-float 8s ease-in-out infinite;
+}
+
+.lc-hero-glow-2 {
+    width: 140px;
+    height: 140px;
+    left: 55%;
+    bottom: -40px;
+    background: rgba(59, 130, 246, 0.25);
+    animation: lc-float 10s ease-in-out infinite reverse;
+}
+
+@keyframes lc-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(12px);
+    }
+}
+
+.lc-hero-main {
+    flex: 1;
+    min-width: min(260px, 100%);
+}
+
+.lc-hero-pro .lc-hero-metrics {
+    min-width: 0;
+    flex: 1 1 280px;
+    max-width: 100%;
+}
+
+.lc-hero-pro .lc-hero-title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+}
+
+.lc-hero-pro .lc-hero-sub {
+    max-width: 560px;
+    line-height: 1.55;
+}
+
+.lc-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1rem;
+}
+
+.lc-hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.lc-hero-chip:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.lc-hero-cta {
+    margin: 0.85rem 0 0;
+}
+
+.lc-hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(88px, 1fr));
+    gap: 0.65rem;
+    align-self: center;
+}
+
+.lc-hero-metric {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 0.85rem 0.75rem;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+
+.lc-hero-metric.is-accent {
+    background: color-mix(in srgb, var(--lc-primary) 22%, rgba(255, 255, 255, 0.06));
+    border-color: color-mix(in srgb, var(--lc-primary) 35%, rgba(255, 255, 255, 0.12));
+}
+
+.lc-hero-metric-val {
+    display: block;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.lc-hero-metric-label {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.82;
+}
+
+.lc-kpi-grid-pro {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.lc-kpi-pro {
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    padding: 1.1rem 1rem;
+    border-radius: 16px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.lc-kpi-pro::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--lc-kpi-accent, var(--lc-primary));
+    opacity: 0.85;
+}
+
+.lc-kpi-waiting {
+    --lc-kpi-accent: #ea580c;
+}
+
+.lc-kpi-active {
+    --lc-kpi-accent: #059669;
+}
+
+.lc-kpi-unread {
+    --lc-kpi-accent: #dc2626;
+}
+
+.lc-kpi-agents {
+    --lc-kpi-accent: #2563eb;
+}
+
+.lc-kpi-closed {
+    --lc-kpi-accent: #9333ea;
+}
+
+.lc-kpi-pro:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+    border-color: color-mix(in srgb, var(--lc-kpi-accent) 25%, var(--lc-border));
+}
+
+.lc-kpi-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-kpi-hint {
+    margin-top: 0.15rem;
+    font-size: 0.72rem;
+    color: var(--lc-muted);
+    font-weight: 500;
+}
+
+@import url("./13-admin-premium-xtra.css");

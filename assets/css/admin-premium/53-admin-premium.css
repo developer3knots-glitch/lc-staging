@@ -1,0 +1,195 @@
+/* 53-admin-premium.css part 53 */
+.lc-home-week-tabs {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.lc-home-week-tab {
+    border: 0;
+    background: transparent;
+    color: #4b5563;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.lc-home-week-tab:hover {
+    color: #111827;
+}
+
+.lc-home-week-tab.is-active {
+    background: #f3f4f6;
+    color: #111827;
+    font-weight: 600;
+}
+
+/* LiveChat-style activity chart */
+.lc-home-chart {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: stretch;
+    min-height: 250px;
+    padding: 0.15rem 0 0;
+}
+
+.lc-home-chart-y {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 0 2.15rem;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: #9ca3af;
+    font-weight: 500;
+    user-select: none;
+}
+
+.lc-home-chart-plot {
+    position: relative;
+    min-width: 0;
+    min-height: 230px;
+}
+
+.lc-home-chart-grid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 2.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.lc-home-chart-grid-line {
+    width: 100%;
+    height: 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+.lc-home-chart-bars {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+    min-height: 230px;
+}
+
+.lc-home-chart .lc-activity-bar-wrap {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+}
+
+.lc-home-chart .lc-activity-bar-track {
+    flex: 1 1 auto;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 0;
+}
+
+.lc-home-chart .lc-activity-bar {
+    width: 48%;
+    max-width: 56px;
+    min-width: 28px;
+    min-height: 0;
+    border-radius: 0;
+    background: #1d87f5;
+}
+
+.lc-home-chart .lc-activity-bar.is-zero {
+    height: 0 !important;
+    min-height: 0;
+    visibility: hidden;
+}
+
+.lc-home-chart .lc-activity-label {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: 0.55rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.25rem;
+    font-size: 0.8125rem;
+    color: #6b7280;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.lc-home-chart .lc-activity-val {
+    display: none;
+}
+
+.lc-home-week-foot {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid #eef2f6;
+}
+
+.lc-home-week-foot div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.lc-home-week-foot span {
+    font-size: 0.875rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.lc-home-week-foot strong {
+    font-size: 1.125rem;
+    color: #111827;
+    font-weight: 700;
+}
+
+.lc-home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.lc-home-panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+}
+
+.lc-home-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #eef2f6;
+}

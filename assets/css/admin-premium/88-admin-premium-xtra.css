@@ -1,0 +1,17 @@
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.35rem;
+}
+.lc-vis-bar span {
+    display: block;
+    width: 100%;
+    max-width: 22px;
+    border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(180deg, var(--lc-primary, #6FD943), #166534);
+}
+.lc-vis-bar small { color: #94a3b8; font-size: 0.65rem; font-weight: 700; }
+.lc-vis-ranks { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.85rem; }
+.lc-vis-rank { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; gap: 0.55rem; align-items: center; }
+.lc-vis-rank-copy strong, .lc-vis-rank-copy span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lc-vis-rank-copy strong { font-size: 0.82rem; color: #0f172a; }
+

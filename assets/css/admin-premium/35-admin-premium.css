@@ -1,0 +1,198 @@
+/* 35-admin-premium.css part 35 */
+.lc-chat-inbox-empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--lc-muted);
+}
+
+.lc-chat-inbox-empty i {
+    font-size: 1.6rem;
+    opacity: 0.35;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.lc-chat-inbox-empty p {
+    margin: 0;
+    font-weight: 700;
+    color: var(--lc-ink);
+    font-size: 0.82rem;
+}
+
+.lc-chat-inbox-empty span {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.72rem;
+    line-height: 1.4;
+}
+
+.lc-chats-pro .lc-chat-panel-empty {
+    padding: 3rem 2rem;
+    background:
+        radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--lc-primary) 8%, transparent), transparent 55%),
+        linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+}
+
+.lc-chat-empty-art {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 1.25rem;
+}
+
+.lc-chat-empty-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed #cbd5e1;
+    animation: lc-chat-ring-spin 18s linear infinite;
+}
+
+.lc-chat-empty-icon {
+    position: absolute;
+    inset: 14px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #0ea5e9, #0284c7);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 12px 28px rgba(14, 165, 233, 0.28);
+}
+
+@keyframes lc-chat-ring-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.lc-chats-pro .lc-chat-panel-empty h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--lc-ink);
+    letter-spacing: -0.02em;
+}
+
+.lc-chats-pro .lc-chat-panel-empty p {
+    margin: 0;
+    max-width: 320px;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--lc-muted);
+}
+
+.lc-chat-active-pro {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.lc-chat-back {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-top: 2px;
+    border: none;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #0f172a;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+.lc-chat-back:hover {
+    background: #e2e8f0;
+}
+
+.lc-chat-header-pro {
+    padding: 0.85rem 1rem;
+    background:
+        radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--lc-primary) 10%, transparent), transparent 50%),
+        linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+    border-bottom: 1px solid var(--lc-border);
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.lc-chat-header-visitor {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-chat-header-av {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    background: linear-gradient(145deg, #64748b, #334155);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+}
+
+.lc-chat-header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-chat-header-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.lc-chat-header-title-row>strong {
+    display: block;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--lc-ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 0;
+}
+
+.lc-chat-ref {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.45rem 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    border: 1px solid #bfdbfe;
+    font-size: 0.68rem;
+    line-height: 1;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.lc-chat-ref-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1d4ed8;
+    flex-shrink: 0;
+}
+
+.lc-chat-ref-icon i {
+    font-size: 0.95rem;
+}
+
+.lc-chat-ref-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #1d4ed8;
+}

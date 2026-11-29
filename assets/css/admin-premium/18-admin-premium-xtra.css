@@ -1,0 +1,16 @@
+.lc-canned-alert {
+    margin-bottom: 1rem;
+}
+
+.lc-canned-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 1rem;
+    align-items: start;
+}
+
+.lc-canned-toolbar-wrap {
+    padding: 0.75rem 1rem !important;
+    border-bottom: 1px solid var(--lc-border);
+}
+

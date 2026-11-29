@@ -1,0 +1,196 @@
+/* 40-admin-premium.css part 40 */
+.lc-chat-canned-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #475569;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.lc-chat-canned-toggle .ti-bolt {
+    color: #ea580c;
+    font-size: 0.95rem;
+}
+
+.lc-chat-canned-toggle:hover,
+.lc-chat-canned-toggle[aria-expanded="true"] {
+    background: #fff7ed;
+    border-color: #fdba74;
+    color: #9a3412;
+}
+
+.lc-chat-canned-manage {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #64748b;
+    text-decoration: none;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.lc-chat-canned-manage:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.lc-chat-compose-inner {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.45rem;
+    padding: 0.35rem 0.4rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.lc-chat-compose-inner:focus-within {
+    border-color: #93c5fd;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.lc-chat-compose-pro {
+    flex-shrink: 0;
+}
+
+.lc-chat-compose-pro textarea {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.65rem 0.45rem;
+    resize: none;
+    font-family: inherit;
+    font-size: 0.92rem;
+    min-height: clamp(76px, 14vh, 120px);
+    max-height: clamp(128px, 28vh, 240px);
+    line-height: 1.5;
+    color: #0f172a;
+    overflow-y: auto;
+}
+
+.lc-chat-compose-pro textarea::placeholder {
+    color: #94a3b8;
+}
+
+.lc-chat-compose-pro textarea:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.lc-chat-attach-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.12s, color 0.12s;
+}
+
+.lc-chat-attach-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+    border: none;
+}
+
+.lc-chat-send-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 11px;
+    background: #1e3a5f;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, transform 0.12s;
+}
+
+.lc-chat-send-btn:hover:not(:disabled) {
+    background: #0f2744;
+    transform: translateY(-1px);
+}
+
+.lc-chat-send-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.lc-compose-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 1rem;
+    padding: 0 0.15rem;
+}
+
+.lc-chat-compose-hint {
+    margin: 0;
+    font-size: 0.68rem;
+    color: #94a3b8;
+    letter-spacing: 0.01em;
+}
+
+.lc-chat-compose-hint kbd {
+    display: inline-block;
+    padding: 0.05rem 0.28rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    background: #f8fafc;
+    font-size: 0.62rem;
+    font-family: inherit;
+    color: #64748b;
+}
+
+/* Note mode — whole shell shifts warm */
+.lc-chat-compose.is-note-mode .lc-compose-shell {
+    border-color: #fcd34d;
+    background: #fffdf7;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.lc-chat-compose.is-note-mode .lc-chat-compose-inner {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.lc-chat-compose.is-note-mode .lc-chat-compose-inner:focus-within {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+.lc-chat-compose.is-note-mode #lc-reply-input {
+    background: transparent;
+}
+
+.lc-chat-compose.is-note-mode .lc-chat-send-btn {
+    background: #d97706 !important;
+    color: #fff !important;
+}
+
+.lc-chat-compose.is-note-mode .lc-chat-send-btn:hover:not(:disabled) {
+    background: #b45309 !important;
+}

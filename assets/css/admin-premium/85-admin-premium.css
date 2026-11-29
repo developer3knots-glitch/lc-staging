@@ -1,0 +1,186 @@
+/* 85-admin-premium.css part 85 */
+.lc-prechat-copy input:focus,
+.lc-prechat-field input[type="text"]:focus,
+.lc-prechat-field textarea:focus {
+    outline: none;
+    border-color: #94a3b8;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06);
+}
+.lc-prechat-field {
+    padding: 0.55rem 0.65rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #e8edf3;
+    border-radius: 14px;
+    background: #fff;
+}
+.lc-prechat-field.is-open {
+    padding: 0.7rem 0.75rem 0.85rem;
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+.lc-prechat-field-empty {
+    margin-bottom: 0.75rem;
+    padding: 0.9rem 0.85rem;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    color: #64748b;
+    font-size: 0.84rem;
+    background: #f8fafc;
+}
+.lc-prechat-field-top,
+.lc-prechat-field-moves,
+.lc-prechat-toggles {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+.lc-prechat-field-top { justify-content: space-between; gap: 0.6rem; }
+.lc-prechat-field-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 1;
+    min-width: 0;
+    padding: 0.35rem 0.2rem;
+    border: 0;
+    background: transparent;
+    color: #0f172a;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.lc-prechat-field-summary strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+.lc-prechat-field-summary .ti { margin-left: auto; color: #94a3b8; }
+.lc-prechat-req {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #166534;
+    background: #dcfce7;
+    border-radius: 999px;
+    padding: 0.12rem 0.45rem;
+}
+.lc-prechat-remove {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 32px;
+    padding: 0 0.65rem;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    background: #fff;
+    color: #b91c1c;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.lc-prechat-remove:hover { background: #fef2f2; }
+.lc-prechat-type {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0f172a;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 0.22rem 0.55rem;
+}
+.lc-prechat-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+}
+.lc-prechat-icon:disabled { opacity: 0.35; cursor: default; }
+.lc-prechat-icon.is-danger:hover { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+.lc-prechat-field small { display: block; margin-top: 0.2rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #94a3b8; }
+.lc-prechat-toggles { margin-top: 0.15rem; }
+.lc-form .lc-prechat-switch-row {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: auto;
+    min-width: 168px;
+    margin: 0;
+    padding: 0.4rem 0.55rem 0.4rem 0.7rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+    color: #334155;
+    cursor: pointer;
+}
+.lc-form .lc-prechat-switch-row > span:first-child {
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 600;
+    color: #334155;
+}
+.lc-prechat-add {
+    display: block;
+    margin-top: 0.85rem;
+    padding: 0.85rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+}
+.lc-prechat-add > span {
+    display: block;
+    margin-bottom: 0.65rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #0f172a;
+}
+.lc-prechat-add-label {
+    margin: 0.65rem 0 0.4rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+.lc-prechat-add-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+.lc-prechat-add button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    width: 100%;
+    min-height: 74px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 12px;
+    padding: 0.6rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: left;
+@import url("./85-admin-premium-xtra.css");

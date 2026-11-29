@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from agents-parts — edit parts then: node tools/build-php-from-parts.mjs admin/agents.php */
 require_once __DIR__ . '/../includes/auth.php';
 $currentAgent = lc_require_admin();
 lc_ensure_brands_schema();
@@ -171,7 +172,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $params[] = $accountId;
                 }
                 $db->prepare($sql)->execute($params);
-
                 // Refresh session display name/avatar if editing self
                 if ($isSelf) {
                     $_SESSION['agent_name'] = $name;
@@ -350,7 +350,6 @@ require __DIR__ . '/includes/header.php';
                         </form>
                         <?php endif; ?>
                     </div>
-
                     <div class="lc-agent-edit-panel" id="<?= lc_sanitize($editPanelId) ?>"<?= $isEditing ? '' : ' hidden' ?>>
                         <form method="post" class="lc-form lc-agent-edit-form" enctype="multipart/form-data" data-agent-form>
                             <input type="hidden" name="action" value="edit">

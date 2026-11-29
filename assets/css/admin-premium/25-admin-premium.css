@@ -1,0 +1,195 @@
+/* 25-admin-premium.css part 25 */
+.lc-traffic-refresh {
+    flex: 0 0 auto;
+    width: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+#lc-traffic-refresh.is-spinning i {
+    animation: lc-spin 0.8s linear infinite;
+}
+
+.lc-traffic-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+    padding: 0.35rem;
+    background: #eef2f6;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+}
+
+.lc-traffic-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 0;
+    background: transparent;
+    padding: 0.55rem 0.8rem;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    white-space: nowrap;
+    border-radius: 10px;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lc-traffic-tab .ti {
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+.lc-traffic-tab:hover {
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.lc-traffic-tab.is-active {
+    color: #0f172a;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.lc-traffic-tab.is-active::after {
+    display: none;
+}
+
+.lc-traffic-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.35rem;
+    margin-left: 0.05rem;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 1;
+}
+
+.lc-traffic-tab.is-active .lc-traffic-tab-count {
+    background: color-mix(in srgb, var(--lc-primary) 22%, white);
+    color: color-mix(in srgb, var(--lc-primary-dark) 70%, #0f172a);
+}
+
+.lc-traffic-card {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e8edf3;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px rgba(15, 23, 42, 0.05);
+}
+
+.lc-traffic-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.lc-traffic-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+}
+
+.lc-traffic-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    padding: 0.9rem 1.05rem;
+    border-bottom: 1px solid #e8edf3;
+    background: linear-gradient(180deg, #fbfcfd 0%, #f5f7fa 100%);
+    white-space: nowrap;
+}
+
+.lc-traffic-th-actions,
+.lc-traffic-td-actions {
+    text-align: left;
+}
+
+.lc-traffic-table td {
+    padding: 0.95rem 1.05rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    color: #111827;
+}
+
+.lc-traffic-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.lc-traffic-table tbody tr:hover td {
+    background: #f8fafc;
+}
+
+.lc-traffic-row.is-browsing td {
+    background: color-mix(in srgb, #22c55e 4%, white);
+}
+
+.lc-traffic-row.is-browsing:hover td {
+    background: color-mix(in srgb, #22c55e 7%, white);
+}
+
+.lc-traffic-row.is-chatting td {
+    background: color-mix(in srgb, #2563eb 4%, white);
+}
+
+.lc-traffic-row.is-chatting:hover td {
+    background: color-mix(in srgb, #2563eb 7%, white);
+}
+
+.lc-traffic-row.is-queued td {
+    background: color-mix(in srgb, #f59e0b 5%, white);
+}
+
+.lc-traffic-row.is-queued:hover td {
+    background: color-mix(in srgb, #f59e0b 8%, white);
+}
+
+.lc-traffic-row.is-left td {
+    color: #64748b;
+}
+
+.lc-traffic-row.is-left .lc-traffic-person-text strong {
+    color: #475569;
+    font-weight: 600;
+}
+
+.lc-traffic-person {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 170px;
+}
+
+.lc-traffic-av {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}

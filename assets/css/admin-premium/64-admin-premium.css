@@ -1,0 +1,194 @@
+/* 64-admin-premium.css part 64 */
+.lc-details-acc-body {
+    display: block;
+    padding: 0 1rem 0.95rem;
+}
+
+.lc-details-acc:not(.is-open) .lc-details-acc-body {
+    display: none;
+}
+
+.lc-details-kv-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+}
+
+.lc-details-kv {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.18rem;
+}
+
+.lc-details-kv dt {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #9ca3af;
+}
+
+.lc-details-kv dd {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.lc-details-copyline,
+.lc-details-page-title-row,
+.lc-details-contact-copy {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.lc-details-copyline > span,
+.lc-details-page-title-row .lc-details-page-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-details-contact-copy {
+    align-items: center;
+}
+
+.lc-details-contact-copy .lc-details-contact-input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+.lc-meta-copy {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: #f3f4f6;
+    color: #4b5563;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.lc-meta-copy:hover {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.lc-meta-copy.is-copied {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.lc-visitor-details .lc-meta-copy {
+    width: 16px;
+    height: 16px;
+    background: transparent;
+    color: inherit;
+}
+
+.lc-details-group-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.lc-details-group-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lc-details-device-empty {
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.lc-details-device-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.7rem 0.75rem;
+    border-radius: 12px;
+    border: 1px solid #e8edf3;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.lc-details-device-hero {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.lc-details-device-hero-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8eef8;
+    color: #1d4ed8;
+    flex-shrink: 0;
+}
+
+.lc-details-device-hero-icon .ti {
+    font-size: 1.15rem;
+}
+
+.lc-details-device-card.is-mobile .lc-details-device-hero-icon {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.lc-details-device-card.is-tablet .lc-details-device-hero-icon {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.lc-details-device-card.is-desktop .lc-details-device-hero-icon {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.lc-details-device-hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    min-width: 0;
+}
+
+.lc-details-device-hero-text strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.01em;
+}
+
+.lc-details-device-hero-text span {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.lc-details-device-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}

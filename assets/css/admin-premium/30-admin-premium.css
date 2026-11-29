@@ -1,0 +1,192 @@
+/* 30-admin-premium.css part 30 */
+.lc-settings-tile-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.lc-settings-tile-icon.blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.lc-settings-tile-icon.green {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.lc-settings-tile-icon.violet {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.lc-settings-tile-icon.amber {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.lc-settings-tile-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-settings-tile-body>label:first-child:not(.lc-settings-toggle) {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--lc-ink);
+    margin-bottom: 0.2rem;
+}
+
+.lc-settings-tile-hint {
+    margin: 0 0 0.65rem;
+    font-size: 0.76rem;
+    color: var(--lc-muted);
+    line-height: 1.45;
+}
+
+.lc-settings-range-val {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+}
+
+.lc-settings-range-val input[type="number"] {
+    width: 90px;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--lc-border);
+    border-radius: 8px;
+    font-weight: 700;
+    font-family: inherit;
+}
+
+.lc-settings-range-val span {
+    font-size: 0.78rem;
+    color: var(--lc-muted);
+    font-weight: 600;
+}
+
+.lc-settings-tile input[type="range"] {
+    width: 100%;
+    max-width: 100%;
+    accent-color: var(--lc-primary);
+}
+
+.lc-form .lc-settings-toggle,
+.lc-settings-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    margin: 0;
+    position: relative;
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: normal;
+    color: inherit;
+}
+
+.lc-settings-toggle-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.lc-settings-toggle input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.lc-settings-toggle-ui {
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+.lc-settings-toggle-ui::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s;
+}
+
+.lc-settings-toggle input:checked+.lc-settings-toggle-ui {
+    background: var(--lc-primary);
+}
+
+.lc-settings-toggle input:checked+.lc-settings-toggle-ui::after {
+    transform: translateX(18px);
+}
+
+.lc-settings-toggle-text strong {
+    display: block;
+    font-size: 0.88rem;
+    margin-bottom: 0.15rem;
+}
+
+.lc-settings-toggle-text small {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--lc-muted);
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+.lc-country-picker-pro {
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    background: #fff;
+    overflow: hidden;
+}
+
+.lc-settings-geo-pro .lc-card-head h3 i {
+    color: #e11d48;
+}
+
+.lc-settings-geo-pro .lc-card-sub {
+    color: #be123c;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+}
+
+.lc-country-picker-pro .lc-country-tags {
+    background: linear-gradient(180deg, #fff1f2 0%, #fff 100%);
+    min-height: 2.85rem;
+    padding: 0.7rem 0.85rem;
+    align-items: center;
+}
+
+.lc-country-tags-empty {
+    font-size: 0.76rem;
+    color: var(--lc-muted);
+    font-weight: 600;
+}
+
+.lc-country-picker-pro .lc-country-tag {
+    background: #fff;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+    padding: 0.28rem 0.55rem;
+    font-size: 0.74rem;
+    box-shadow: 0 1px 2px rgba(190, 18, 60, 0.08);
+}

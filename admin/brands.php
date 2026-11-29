@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from brands-parts — edit parts then: node tools/build-php-from-parts.mjs admin/brands.php */
 require_once __DIR__ . '/../includes/auth.php';
 $currentAgent = lc_require_admin();
 lc_ensure_brands_schema();
@@ -158,7 +159,6 @@ require __DIR__ . '/includes/header.php';
             </div>
         </div>
     </div>
-
     <div class="lc-brands-workspace">
         <aside class="lc-brands-list" id="lc-brands-grid">
             <div class="lc-brands-search-wrap">
@@ -271,7 +271,6 @@ require __DIR__ . '/includes/header.php';
                     </div>
                 </form>
             </section>
-
             <?php foreach ($brands as $b):
                 $color = $b['widget_color'] ?? '#6FD943';
                 $embed = lc_brand_embed_code($b);

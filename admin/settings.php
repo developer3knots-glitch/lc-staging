@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from settings-parts — edit parts then: node tools/build-php-from-parts.mjs admin/settings.php */
 require_once __DIR__ . '/../includes/auth.php';
 $agent = lc_require_admin();
 lc_ensure_blocking_schema();
@@ -290,7 +291,6 @@ require __DIR__ . '/includes/header.php';
         <a href="#lc-settings-geo" class="lc-settings-nav-link"><i class="ti ti-world-off"></i> Countries</a>
         <a href="#lc-settings-security" class="lc-settings-nav-link"><i class="ti ti-ban"></i> IP Block</a>
     </nav>
-
     <div class="lc-settings-layout">
         <div class="lc-settings-main">
             <section class="lc-card lc-card-pro lc-settings-section is-active" id="lc-settings-system">
@@ -440,7 +440,6 @@ require __DIR__ . '/includes/header.php';
                     </form>
                 </div>
             </section>
-
             <section class="lc-card lc-card-pro lc-settings-section" id="lc-settings-sidebar">
                 <div class="lc-card-head">
                     <h3><i class="ti ti-layout-sidebar-right"></i> Customer sidebar</h3>

@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from dashboard-stats-parts — edit parts then: node tools/build-php-from-parts.mjs api/dashboard-stats.php */
 require_once __DIR__ . '/../includes/auth.php';
 $agent = lc_auth_agent();
 if (!$agent) {
@@ -150,7 +151,6 @@ try {
             $supervisedIds = [];
         }
     }
-
     $recentFormatted = [];
     foreach ($recent as $r) {
         $msg = $r['last_msg'] ?? '-';

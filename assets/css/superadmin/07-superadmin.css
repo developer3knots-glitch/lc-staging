@@ -1,0 +1,186 @@
+/* 07-superadmin.css part 7 */
+.sa-brand-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+}
+.sa-brand-tile {
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--sa-line);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--brand-c) 12%, transparent), transparent 55%),
+    var(--sa-input-bg);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.sa-brand-tile:hover {
+  border-color: color-mix(in srgb, var(--brand-c) 45%, var(--sa-line));
+  transform: translateY(-2px);
+}
+.sa-brand-tile-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.sa-brand-swatch {
+  width: 14px;
+  height: 14px;
+  margin-top: 0.25rem;
+  border-radius: 5px;
+  background: var(--brand-c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-c) 22%, transparent);
+  flex-shrink: 0;
+}
+.sa-brand-tile-top > div { min-width: 0; flex: 1; }
+.sa-brand-tile-top strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.sa-brand-tile-top code {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--sa-accent);
+  font-size: 0.78rem;
+}
+.sa-brand-tile-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--sa-line);
+  color: var(--sa-faint);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Super Admin inbox (split pane) */
+body.sa-body-inbox .sa-app { height: 100vh; min-height: 100vh; overflow: hidden; }
+body.sa-body-inbox .sa-main { min-height: 0; overflow: hidden; }
+.sa-content-inbox {
+  padding: 0 1.25rem 1.25rem !important;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: none !important;
+}
+.sa-inbox {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  border: 1px solid var(--sa-line-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--sa-inbox-shell);
+  box-shadow: var(--sa-shadow);
+}
+.sa-inbox-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--sa-line);
+  background: var(--sa-inbox-list);
+}
+.sa-inbox-list-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--sa-line);
+}
+.sa-inbox-list-title {
+  min-width: 0;
+}
+.sa-inbox-list-title strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sa-inbox-list-title span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--sa-muted);
+}
+.sa-inbox-search {
+  position: relative;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--sa-line);
+}
+.sa-inbox-search i {
+  position: absolute;
+  left: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--sa-faint);
+  font-size: 0.95rem;
+}
+.sa-inbox-search input {
+  width: 100%;
+  height: 38px;
+  padding: 0 0.8rem 0 2.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--sa-line-strong);
+  background: var(--sa-input-bg);
+  color: var(--sa-text);
+  font: 500 0.86rem/1 var(--sa-font);
+}
+.sa-inbox-search input:focus {
+  outline: none;
+  border-color: var(--sa-accent-deep);
+  box-shadow: 0 0 0 3px rgba(45, 212, 168, 0.15);
+}
+.sa-inbox-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(45, 212, 168, 0.35) transparent;
+}
+.sa-inbox-empty-list {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--sa-muted);
+  font-size: 0.88rem;
+}
+.sa-inbox-item {
+  width: 100%;
+  text-align: left;
+  display: block;
+  padding: 0.75rem 0.8rem;
+  margin-bottom: 0.3rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.sa-inbox-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--sa-line);
+}
+.sa-inbox-item.is-active {
+  background: var(--sa-accent-soft);
+  border-color: rgba(45, 212, 168, 0.35);
+}
+.sa-inbox-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.sa-inbox-item-top strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+@import url("./07-superadmin-xtra.css");

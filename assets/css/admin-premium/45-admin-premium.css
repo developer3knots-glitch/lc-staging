@@ -1,0 +1,195 @@
+/* 45-admin-premium.css part 45 */
+body.lc-page-chats .lc-sidebar-footer .lc-btn {
+    padding: 0.4rem;
+    min-width: 0;
+    font-size: 0;
+    gap: 0;
+    justify-content: center;
+}
+
+body.lc-page-chats .lc-sidebar-footer .lc-btn i {
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Slim desk topbar — keep LiveChat black chrome */
+body.lc-page-chats .lc-topbar.lc-topbar-desk {
+    min-height: 52px;
+    height: auto;
+    padding: 0 1rem 0 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: #0b0c0f;
+    box-shadow: none;
+}
+
+body.lc-page-chats .lc-topbar-desk .lc-topbar-title h2 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: #f3f4f6;
+}
+
+body.lc-page-chats .lc-topbar-desk .lc-status-trigger {
+    min-height: 32px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.78rem;
+}
+
+/* 3-column LiveChat desk — left 20% | chat 60% | right 20% (>1100px) */
+.lc-chat-layout-pro.lc-chat-desk {
+    --lc-inbox-w: 20%;
+    --lc-details-w: 20%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+    background: #f1f5f9;
+}
+
+.lc-chat-layout-pro.lc-chat-desk .lc-chat-inbox-pro {
+    width: 100%;
+    max-width: none;
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+}
+
+.lc-chat-layout-pro.lc-chat-desk .lc-chat-panel-pro {
+    width: 100%;
+    max-width: none;
+    background: #fff;
+    border-right: 1px solid #e2e8f0;
+}
+
+.lc-chat-layout-pro.lc-chat-desk .lc-chat-details {
+    width: 100%;
+    max-width: none;
+}
+
+.lc-chat-details-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 34px;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lc-chat-details-toggle:hover,
+.lc-chat-details-toggle[aria-expanded="true"] {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.lc-chat-details-toggle i {
+    font-size: 1.05rem;
+}
+
+.lc-details-drawer-close {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.lc-details-drawer-close:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.lc-details-backdrop[hidden] {
+    display: none !important;
+}
+
+.lc-details-backdrop {
+    display: none;
+}
+
+.lc-chat-inbox-live {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.28rem;
+    font-size: 0.66rem !important;
+    color: var(--lc-muted) !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.lc-chat-inbox-live .lc-status-dot {
+    width: 6px;
+    height: 6px;
+}
+
+/* Right details rail */
+.lc-chat-details {
+    width: var(--lc-details-w);
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.lc-chat-details-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: var(--lc-muted);
+}
+
+.lc-chat-details-empty[hidden] {
+    display: none !important;
+}
+
+.lc-chat-details-empty i {
+    font-size: 2rem;
+    opacity: 0.35;
+}
+
+.lc-chat-details-empty p {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    max-width: 12rem;
+}
+
+.lc-chat-details-body {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0.75rem 0 1rem;
+}
+
+.lc-chat-details-body[hidden] {
+    display: none !important;
+}
+
+.lc-details-section {
+    padding: 0.65rem 0.9rem 0.85rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.lc-details-section:last-child {
+    border-bottom: none;
+}

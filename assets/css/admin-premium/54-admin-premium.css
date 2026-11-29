@@ -1,0 +1,198 @@
+/* 54-admin-premium.css part 54 */
+.lc-home-panel-head h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.lc-home-panel-head a,
+.lc-home-panel-head span {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.lc-home-count {
+    display: inline-flex;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.35rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #fff4e5;
+    color: #b45309;
+    font-size: 0.75rem;
+}
+
+.lc-home-panel .lc-conv-feed,
+.lc-home-panel .lc-team-list,
+.lc-home-panel .lc-brand-stack {
+    padding: 0.35rem 0.5rem 0.65rem;
+}
+
+body.lc-page-dashboard .lc-conv-item-top strong {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+body.lc-page-dashboard .lc-conv-item-msg {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+body.lc-page-dashboard .lc-conv-item-meta {
+    font-size: 0.8125rem;
+    color: #9ca3af;
+}
+
+body.lc-page-dashboard .lc-team-meta strong {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+body.lc-page-dashboard .lc-team-status {
+    font-size: 0.8125rem;
+    color: #6b7280;
+}
+
+@media (max-width: 960px) {
+    .lc-home {
+        min-width: 0;
+        max-width: 100%;
+        padding: 32px 16px;
+        overflow-x: hidden;
+    }
+
+    .lc-home-grid,
+    .lc-home-panel,
+    .lc-conv-feed,
+    .lc-conv-item,
+    .lc-conv-item-main,
+    .lc-conv-item-body {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .lc-conv-item-msg {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+
+    .lc-conv-item-meta span {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    body.lc-page-dashboard .lc-content {
+        padding: 0;
+    }
+
+    .lc-home-rt {
+        grid-template-columns: 1fr;
+    }
+
+    .lc-home-rt-4 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .lc-home-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lc-home-week-foot {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .lc-home-week {
+        padding: 1rem 0.95rem 0.9rem;
+    }
+
+    .lc-home-week-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
+    }
+
+    .lc-home-week-total {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+    }
+
+    .lc-home-week-total strong {
+        font-size: 2.5rem;
+    }
+
+    .lc-home-week-delta {
+        line-height: 1.35;
+    }
+
+    .lc-home-week-link {
+        white-space: nowrap;
+    }
+
+    .lc-home-week-tabs {
+        width: 100%;
+    }
+
+    .lc-home-week-tab {
+        flex: 1 1 0;
+        text-align: center;
+    }
+
+    .lc-home-banner {
+        padding: 1.35rem 1.25rem 1.4rem;
+        min-height: 0;
+        align-items: flex-start;
+    }
+
+    .lc-home-banner-art {
+        position: absolute;
+        right: 0.35rem;
+        bottom: 0.35rem;
+        width: 96px;
+        min-width: 96px;
+        height: 72px;
+        opacity: 0.92;
+        margin: 0;
+        pointer-events: none;
+    }
+
+    .lc-home-banner-mail {
+        width: 92px;
+    }
+
+    .lc-home-banner-copy {
+        max-width: calc(100% - 4.5rem);
+    }
+
+    .lc-home-banner p {
+        margin-bottom: 1rem;
+    }
+}
+
+/* ===== Icon-only sidebar rail + hover tooltips (LiveChat-style) ===== */
+:root {
+    --lc-sidebar-w: 64px;
+}
+
+.lc-sidebar.lc-sidebar-rail,
+.lc-sidebar {
+    width: var(--lc-sidebar-w);
+    min-width: var(--lc-sidebar-w);
+    background: #1a1d24;
+    /* Must be visible so hover tips can paint outside the rail */
+    overflow: visible !important;
+    z-index: 60;
+}

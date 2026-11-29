@@ -1,0 +1,197 @@
+/* 78-admin-premium.css part 78 */
+.lc-supervise-note-form textarea {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    resize: none;
+    transition: border-color 0.15s ease;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.lc-supervise-note-form textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.lc-supervise-note-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lc-supervise-note-hint {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* Chat Details Rail Notes Accordion */
+.lc-details-notes-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.lc-notes-badge {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.lc-details-notes-list {
+    max-height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.lc-details-notes-empty {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    text-align: center;
+    margin: 0.5rem 0;
+}
+
+.lc-rail-note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    padding: 0.5rem 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.lc-rail-note-head {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.lc-rail-note-av {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 0.58rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lc-rail-note-agent {
+    font-size: 0.75rem;
+    color: #92400e;
+    font-weight: 700;
+}
+
+.lc-rail-note-time {
+    font-size: 0.68rem;
+    color: #b45309;
+    margin-left: auto;
+}
+
+.lc-rail-note-body {
+    font-size: 0.78rem;
+    color: #78350f;
+    line-height: 1.45;
+    word-break: break-word;
+    white-space: pre-wrap;
+    overflow: visible;
+}
+.lc-rail-note-body strong {
+    font-weight: 750;
+}
+
+.lc-details-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.lc-details-note-form textarea {
+    width: 100%;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--lc-border, #e2e8f0);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-family: inherit;
+    resize: none;
+    background: #f8fafc;
+    color: var(--lc-ink, #0f172a);
+}
+
+.lc-details-note-form textarea:focus {
+    outline: none;
+    border-color: var(--lc-primary, #2563eb);
+    background: #ffffff;
+}
+
+.lc-details-note-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lc-details-note-hint {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* Take Over Chat Button */
+.lc-btn-warning {
+    background: #f59e0b;
+    color: #ffffff;
+    border-color: #d97706;
+}
+
+.lc-btn-warning:hover {
+    background: #d97706;
+    color: #ffffff;
+    border-color: #b45309;
+}
+
+/* Supervise Bar in Chat View — compact by default */
+.lc-supervise-bar {
+    display: flex;
+    align-items: center;
+    margin: 0.35rem 1rem 0.15rem;
+    animation: lcSuperviseBarIn 0.2s ease-out;
+}
+
+@keyframes lcSuperviseBarIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.lc-supervise-bar[hidden] {
+    display: none !important;
+}
+
+.lc-supervise-bar.is-minimized .lc-supervise-bar-compact {
+    display: none;
+}

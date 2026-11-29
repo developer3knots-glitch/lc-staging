@@ -1,0 +1,199 @@
+/* 81-admin-premium.css part 81 */
+    body.lc-page-chats .lc-chat-details {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .lc-content {
+        padding: 0.9rem 0.8rem calc(1.25rem + env(safe-area-inset-bottom));
+    }
+
+    body.lc-page-chats .lc-content {
+        padding: 0 !important;
+    }
+
+    .lc-hero,
+    .lc-card,
+    .lc-settings-layout,
+    .lc-settings-main,
+    .lc-notify-sound-row {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .lc-settings-nav {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .lc-settings-nav-link {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .lc-notify-sound-row select,
+    .lc-notify-sound-row .lc-notify-sound-preview {
+        width: 100%;
+    }
+
+    .lc-cmdk-card {
+        width: min(100%, calc(100vw - 1rem));
+        max-height: min(80dvh, 640px);
+    }
+
+    .lc-ip-modal-card,
+    .lc-cmdk {
+        max-width: calc(100vw - 1rem);
+    }
+}
+
+.lc-sidebar-drawer-close,
+.lc-topbar-close,
+.lc-inbox-return,
+.lc-inbox-return-bar {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .lc-topbar {
+        z-index: 60;
+        min-height: 48px;
+        padding: 0 0.4rem 0 0.2rem;
+        gap: 0.25rem;
+    }
+
+    .lc-topbar-title {
+        display: block;
+        flex: 1 1 auto;
+        max-width: none;
+    }
+
+    .lc-topbar-title h2 {
+        font-size: 0.98rem;
+        font-weight: 650;
+    }
+
+    .lc-topbar-center {
+        flex: 0 0 auto;
+    }
+
+    .lc-topbar-actions {
+        gap: 0.3rem;
+    }
+
+    .lc-topbar-black .lc-sidebar-toggle {
+        width: 36px;
+        height: 36px;
+        border: 0;
+        background: transparent;
+        color: #f3f4f6;
+        border-radius: 10px;
+    }
+
+    .lc-topbar .lc-status-trigger-label,
+    .lc-topbar .lc-status-trigger-chevron {
+        display: none;
+    }
+
+    .lc-topbar .lc-status-trigger {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        justify-content: center;
+        gap: 0;
+        border-radius: 50%;
+    }
+
+    .lc-topbar-close {
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .lc-app.lc-sidebar-open .lc-topbar-close {
+        display: inline-flex;
+    }
+
+    body.lc-page-chats.lc-inbox-can-return .lc-inbox-return-bar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0.55rem 0.7rem 0;
+    }
+
+    body.lc-page-chats.lc-inbox-can-return .lc-inbox-return {
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: #fff;
+        color: #111827;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.05rem;
+        cursor: pointer;
+    }
+
+    .lc-sidebar {
+        top: 48px;
+        height: calc(100% - 48px);
+        max-height: calc(100dvh - 48px);
+    }
+
+    .lc-sidebar-backdrop {
+        top: 48px;
+    }
+
+    .lc-sidebar-drawer-close {
+        display: none;
+        position: absolute;
+        top: 0.55rem;
+        right: 0.5rem;
+        z-index: 3;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        cursor: pointer;
+    }
+
+    .lc-app.lc-sidebar-open .lc-sidebar-drawer-close {
+        display: inline-flex;
+    }
+
+
+    body.lc-page-chats .lc-chat-inbox-head {
+        min-height: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    body.lc-page-chats .lc-chat-inbox-title {
+        display: none;
+    }
+
+    body.lc-page-chats .lc-chat-ref {
+        display: none !important;
+    }
+
+    body.lc-page-chats .lc-chat-header-pro {
+        min-height: 52px !important;
+        padding: 0.35rem 0.45rem !important;
+        background: #fff !important;
+    }

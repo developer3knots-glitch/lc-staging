@@ -1,0 +1,199 @@
+/* 66-admin-premium.css part 66 */
+.lc-details-contact-label:first-of-type {
+    margin-top: 0;
+}
+
+.lc-details-contact-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--lc-border);
+    border-radius: 8px;
+    padding: 0.42rem 0.55rem;
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--lc-ink);
+    background: #f8fafc;
+}
+
+.lc-details-contact-input:focus {
+    outline: none;
+    border-color: var(--lc-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--lc-primary) 14%, transparent);
+    background: #fff;
+}
+
+.lc-details-contact-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.55rem;
+    flex-wrap: wrap;
+}
+
+.lc-details-contact-actions .lc-btn-primary {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 38px;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.lc-details-contact-status {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--lc-muted);
+}
+
+.lc-details-contact-status.is-ok {
+    color: #059669;
+}
+
+.lc-details-contact-status.is-error {
+    color: #dc2626;
+}
+
+.lc-details-contact-input.is-readonly {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: default;
+    border-color: #e2e8f0;
+}
+
+.lc-details-contact-readonly-note {
+    width: 100%;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* ===== LiveChat-style History (premium table) ===== */
+.lc-history-pro {
+    padding: 0 0 1.5rem;
+}
+
+.lc-hx-panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.lc-hx-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.35rem 1rem;
+    border-bottom: 1px solid #eef2f6;
+}
+
+.lc-hx-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 750;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.lc-hx-sub {
+    margin: 0.25rem 0 0;
+    font-size: 0.84rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.lc-hx-top-right {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.lc-hx-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #111827;
+    font-size: 0.82rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.lc-hx-btn:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.lc-hx-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-bottom: 1px solid #eef2f6;
+    background: #fafbfc;
+}
+
+.lc-hx-stat {
+    padding: 0.95rem 1.2rem;
+    border-right: 1px solid #eef2f6;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.lc-hx-stat:last-child {
+    border-right: none;
+}
+
+.lc-hx-stat-label {
+    font-size: 0.72rem;
+    font-weight: 650;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.lc-hx-stat-val {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.lc-hx-tabs {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+    overflow-x: auto;
+    background: #fff;
+}
+
+.lc-hx-tab {
+    position: relative;
+    padding: 0.95rem 0.55rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6b7280;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.lc-hx-tab:hover {
+    color: #111827;
+}
+
+.lc-hx-tab.is-active {
+    color: #111827;
+    font-weight: 600;
+}

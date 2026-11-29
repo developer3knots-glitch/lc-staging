@@ -1,0 +1,16 @@
+.lc-kpi-arrow {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    font-size: 0.95rem;
+    color: var(--lc-muted);
+    opacity: 0.45;
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+.lc-kpi-pro:hover .lc-kpi-arrow {
+    opacity: 0.9;
+    transform: translate(1px, -1px);
+    color: var(--lc-kpi-accent);
+}
+

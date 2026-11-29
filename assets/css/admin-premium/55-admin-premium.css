@@ -1,0 +1,198 @@
+/* 55-admin-premium.css part 55 */
+.lc-sidebar-rail .lc-nav,
+.lc-sidebar .lc-nav {
+    overflow: visible !important;
+}
+
+.lc-sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 0.4rem;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.lc-sidebar-brand-text {
+    display: none;
+}
+
+.lc-brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #ff8a3d, #f97316);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+    font-size: 1.05rem;
+}
+
+.lc-nav {
+    padding: 0.55rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.lc-nav-link {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 0.7rem 0.35rem;
+    margin-bottom: 0.15rem;
+    border-radius: 12px;
+}
+
+.lc-nav-text {
+    display: none;
+}
+
+.lc-nav-icon {
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    font-size: 1.25rem;
+    color: #c5ccd6;
+}
+
+.lc-nav-link:hover .lc-nav-icon {
+    color: #fff;
+}
+
+.lc-nav-link.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.lc-nav-link.active .lc-nav-icon {
+    background: transparent;
+    color: #fff;
+}
+
+/* Hover tooltips ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬úΓö£┬║╬ô├╢┬ú╬ô├▓├│ fixed layer via JS class; CSS fallback absolute */
+.lc-tip {
+    position: relative;
+}
+
+.lc-tip[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-4px);
+    white-space: nowrap;
+    background: #0b1220;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    padding: 0.42rem 0.7rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s;
+    z-index: 9999;
+}
+
+.lc-tip[data-tip]::before {
+    content: "";
+    position: absolute;
+    left: calc(100% + 5px);
+    top: 50%;
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-right-color: #0b1220;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease, visibility 0.12s;
+    z-index: 10000;
+}
+
+.lc-tip[data-tip]:hover::after,
+.lc-tip[data-tip]:focus-visible::after,
+.lc-tip.is-tip-open[data-tip]::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+.lc-tip[data-tip]:hover::before,
+.lc-tip[data-tip]:focus-visible::before,
+.lc-tip.is-tip-open[data-tip]::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Floating tip bubble (never clipped by sidebar overflow) */
+#lc-sidebar-float-tip {
+    position: fixed;
+    z-index: 100000;
+    left: 0;
+    top: 0;
+    transform: translateY(-50%);
+    background: #0b1220;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    padding: 0.42rem 0.7rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.1s ease;
+}
+
+#lc-sidebar-float-tip.is-on {
+    opacity: 1;
+    visibility: visible;
+}
+
+#lc-sidebar-float-tip::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-right-color: #0b1220;
+}
+
+.lc-sidebar-footer {
+    padding: 0.65rem 0.4rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    overflow: visible;
+}
+
+.lc-agent-mini {
+    position: relative;
+    margin-bottom: 0;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+}
+
+.lc-agent-mini.lc-tip {
+    display: inline-flex;
+}
+
+.lc-agent-mini .lc-agent-meta {
+    display: none;
+}
+
+.lc-avatar-sidebar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+}

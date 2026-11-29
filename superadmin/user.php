@@ -1,4 +1,5 @@
 <?php
+/** GENERATED from user-parts — edit parts then: node tools/build-php-from-parts.mjs superadmin/user.php */
 require_once __DIR__ . '/../includes/auth.php';
 $superAdmin = lc_require_superadmin();
 
@@ -167,7 +168,6 @@ $tabUrl = static function (string $tab) use ($user): string {
         </div>
     </div>
 </section>
-
 <?php if ($editMode): ?>
 <section class="sa-panel">
     <div class="sa-panel-head"><h3><i class="ti ti-pencil"></i> Edit user</h3></div>
@@ -338,7 +338,6 @@ $tabUrl = static function (string $tab) use ($user): string {
             </section>
         </div>
     </div>
-
     <div class="sa-tab-panel<?= $activeTab === 'agents' ? ' is-active' : '' ?>" id="sa-panel-agents" role="tabpanel" data-panel="agents"<?= $activeTab !== 'agents' ? ' hidden' : '' ?>>
         <section class="sa-panel">
             <div class="sa-panel-head">
@@ -513,7 +512,6 @@ $tabUrl = static function (string $tab) use ($user): string {
             history.replaceState({ tab: name }, '', url.toString());
         }
     }
-
     tabs.addEventListener('click', function (e) {
         var tab = e.target.closest('.sa-tab');
         if (!tab) return;
