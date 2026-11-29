@@ -1,286 +1,79 @@
 [
-  {
-    "file": "boot/01-boot.js",
-    "desc": "boot/01-boot.js"
-  },
-  {
-    "file": "boot/02-boot.js",
-    "desc": "boot/02-boot.js"
-  },
-  {
-    "file": "boot/03-boot.js",
-    "desc": "boot/03-boot.js"
-  },
-  {
-    "file": "presence/active.js",
-    "desc": "presence/active.js"
-  },
-  {
-    "file": "presence/core/01-core.js",
-    "desc": "presence/core/01-core.js"
-  },
-  {
-    "file": "presence/core/02-core.js",
-    "desc": "presence/core/02-core.js"
-  },
-  {
-    "file": "presence/core/03-core.js",
-    "desc": "presence/core/03-core.js"
-  },
-  {
-    "file": "presence/minimized.js",
-    "desc": "presence/minimized.js"
-  },
-  {
-    "file": "presence/site-left.js",
-    "desc": "presence/site-left.js"
-  },
-  {
-    "file": "presence/tab-change.js",
-    "desc": "presence/tab-change.js"
-  },
-  {
-    "file": "presence/tab-closed.js",
-    "desc": "presence/tab-closed.js"
-  },
-  {
-    "file": "presence/wire.js",
-    "desc": "presence/wire.js"
-  },
-  {
-    "file": "presence/boot-ui/01-boot-ui.js",
-    "desc": "presence/boot-ui/01-boot-ui.js"
-  },
-  {
-    "file": "presence/boot-ui/02-boot-ui.js",
-    "desc": "presence/boot-ui/02-boot-ui.js"
-  },
-  {
-    "file": "dom/01-dom.js",
-    "desc": "dom/01-dom.js"
-  },
-  {
-    "file": "dom/01-dom-cont.js",
-    "desc": "dom/01-dom-cont.js"
-  },
-  {
-    "file": "dom/02-dom.js",
-    "desc": "dom/02-dom.js"
-  },
-  {
-    "file": "dom/03-dom.js",
-    "desc": "dom/03-dom.js"
-  },
-  {
-    "file": "dom/04-dom.js",
-    "desc": "dom/04-dom.js"
-  },
-  {
-    "file": "dom/05-dom.js",
-    "desc": "dom/05-dom.js"
-  },
-  {
-    "file": "screens/01-screens.js",
-    "desc": "screens/01-screens.js"
-  },
-  {
-    "file": "screens/02-screens.js",
-    "desc": "screens/02-screens.js"
-  },
-  {
-    "file": "screens/03-screens.js",
-    "desc": "screens/03-screens.js"
-  },
-  {
-    "file": "screens/04-screens.js",
-    "desc": "screens/04-screens.js"
-  },
-  {
-    "file": "screens/05-screens.js",
-    "desc": "screens/05-screens.js"
-  },
-  {
-    "file": "screens/06-screens.js",
-    "desc": "screens/06-screens.js"
-  },
-  {
-    "file": "screens/07-screens.js",
-    "desc": "screens/07-screens.js"
-  },
-  {
-    "file": "screens/08-screens.js",
-    "desc": "screens/08-screens.js"
-  },
-  {
-    "file": "realtime/connection/01-connection.js",
-    "desc": "realtime/connection/01-connection.js"
-  },
-  {
-    "file": "realtime/connection/02-connection.js",
-    "desc": "realtime/connection/02-connection.js"
-  },
-  {
-    "file": "chat/state.js",
-    "desc": "chat/state.js"
-  },
-  {
-    "file": "chat/agent-state.js",
-    "desc": "chat/agent-state.js"
-  },
-  {
-    "file": "chat/compose.js",
-    "desc": "chat/compose.js"
-  },
-  {
-    "file": "chat/ui/01-ui.js",
-    "desc": "chat/ui/01-ui.js"
-  },
-  {
-    "file": "chat/ui/02-ui.js",
-    "desc": "chat/ui/02-ui.js"
-  },
-  {
-    "file": "chat/ui/02-ui-cont.js",
-    "desc": "chat/ui/02-ui-cont.js"
-  },
-  {
-    "file": "chat/ui/03-ui.js",
-    "desc": "chat/ui/03-ui.js"
-  },
-  {
-    "file": "chat/typing.js",
-    "desc": "chat/typing.js"
-  },
-  {
-    "file": "chat/reactions/01-reactions.js",
-    "desc": "chat/reactions/01-reactions.js"
-  },
-  {
-    "file": "chat/reactions/02-reactions.js",
-    "desc": "chat/reactions/02-reactions.js"
-  },
-  {
-    "file": "chat/paint/01-paint.js",
-    "desc": "chat/paint/01-paint.js"
-  },
-  {
-    "file": "chat/paint/02-paint.js",
-    "desc": "chat/paint/02-paint.js"
-  },
-  {
-    "file": "chat/fetch/01-fetch.js",
-    "desc": "chat/fetch/01-fetch.js"
-  },
-  {
-    "file": "chat/fetch/02-fetch.js",
-    "desc": "chat/fetch/02-fetch.js"
-  },
-  {
-    "file": "chat/fetch/03-fetch.js",
-    "desc": "chat/fetch/03-fetch.js"
-  },
-  {
-    "file": "chat/attachments/01-attachments.js",
-    "desc": "chat/attachments/01-attachments.js"
-  },
-  {
-    "file": "chat/attachments/02-attachments.js",
-    "desc": "chat/attachments/02-attachments.js"
-  },
-  {
-    "file": "chat/send/01-send.js",
-    "desc": "chat/send/01-send.js"
-  },
-  {
-    "file": "chat/send/02-send.js",
-    "desc": "chat/send/02-send.js"
-  },
-  {
-    "file": "chat/send/03-send.js",
-    "desc": "chat/send/03-send.js"
-  },
-  {
-    "file": "chat/handlers/01-handlers.js",
-    "desc": "chat/handlers/01-handlers.js"
-  },
-  {
-    "file": "chat/handlers/02-handlers.js",
-    "desc": "chat/handlers/02-handlers.js"
-  },
-  {
-    "file": "chat/handlers/02-handlers-cont.js",
-    "desc": "chat/handlers/02-handlers-cont.js"
-  },
-  {
-    "file": "chat/handlers/03-handlers.js",
-    "desc": "chat/handlers/03-handlers.js"
-  },
-  {
-    "file": "chat/handlers/04-handlers.js",
-    "desc": "chat/handlers/04-handlers.js"
-  },
-  {
-    "file": "chat/notify.js",
-    "desc": "chat/notify.js"
-  },
-  {
-    "file": "chat/transcript-email/01-transcript-email.js",
-    "desc": "chat/transcript-email/01-transcript-email.js"
-  },
-  {
-    "file": "chat/transcript-email/02-transcript-email.js",
-    "desc": "chat/transcript-email/02-transcript-email.js"
-  },
-  {
-    "file": "chat/transcript-email/03-transcript-email.js",
-    "desc": "chat/transcript-email/03-transcript-email.js"
-  },
-  {
-    "file": "chat/ended/01-ended.js",
-    "desc": "chat/ended/01-ended.js"
-  },
-  {
-    "file": "chat/ended/02-ended.js",
-    "desc": "chat/ended/02-ended.js"
-  },
-  {
-    "file": "chat/panel/01-panel.js",
-    "desc": "chat/panel/01-panel.js"
-  },
-  {
-    "file": "chat/panel/02-panel.js",
-    "desc": "chat/panel/02-panel.js"
-  },
-  {
-    "file": "chat/panel/03-panel.js",
-    "desc": "chat/panel/03-panel.js"
-  },
-  {
-    "file": "chat/panel/04-panel.js",
-    "desc": "chat/panel/04-panel.js"
-  },
-  {
-    "file": "chat/settings.js",
-    "desc": "chat/settings.js"
-  },
-  {
-    "file": "chat/routing/01-routing.js",
-    "desc": "chat/routing/01-routing.js"
-  },
-  {
-    "file": "chat/routing/02-routing.js",
-    "desc": "chat/routing/02-routing.js"
-  },
-  {
-    "file": "chat/routing/03-routing.js",
-    "desc": "chat/routing/03-routing.js"
-  },
-  {
-    "file": "chat/routing/04-routing.js",
-    "desc": "chat/routing/04-routing.js"
-  },
-  {
-    "file": "chat/boot.js",
-    "desc": "chat/boot.js"
-  }
+  { "file": "boot/01-boot.js", "desc": "Boot flags + identity (1/3)" },
+  { "file": "boot/02-boot.js", "desc": "Boot nav hooks (2/3)" },
+  { "file": "boot/03-boot.js", "desc": "Boot helpers + open initPageTracker (3/3)" },
+
+  { "file": "presence/core/01-core.js", "desc": "Presence transport (inside tracker)" },
+  { "file": "presence/core/02-core.js", "desc": "Presence transport (inside tracker)" },
+  { "file": "presence/core/03-core.js", "desc": "Presence transport (inside tracker)" },
+  { "file": "presence/active.js", "desc": "EVENT Active (inside tracker)" },
+  { "file": "presence/tab-change.js", "desc": "EVENT Tab change (inside tracker)" },
+  { "file": "presence/tab-closed.js", "desc": "EVENT Tab closed (inside tracker)" },
+  { "file": "presence/site-left.js", "desc": "EVENT Site left (inside tracker)" },
+  { "file": "presence/wire.js", "desc": "Close initPageTracker + call it" },
+
+  { "file": "presence/minimized.js", "desc": "requestMinimize / minimizePanel (IIFE top-level)" },
+  { "file": "presence/boot-ui/01-boot-ui.js", "desc": "Reload gate + reveal helpers" },
+  { "file": "presence/boot-ui/02-boot-ui.js", "desc": "Icons + open buildWidget" },
+
+  { "file": "dom/01-dom.js", "desc": "buildWidget DOM (1)" },
+  { "file": "dom/01-dom-cont.js", "desc": "buildWidget DOM (1 cont)" },
+  { "file": "dom/02-dom.js", "desc": "buildWidget DOM (2)" },
+  { "file": "dom/03-dom.js", "desc": "buildWidget DOM (3)" },
+  { "file": "dom/04-dom.js", "desc": "buildWidget DOM (4)" },
+  { "file": "dom/05-dom.js", "desc": "buildWidget DOM (5)" },
+
+  { "file": "screens/01-screens.js", "desc": "Screens (1)" },
+  { "file": "screens/02-screens.js", "desc": "Screens (2)" },
+  { "file": "screens/03-screens.js", "desc": "Screens (3)" },
+  { "file": "screens/04-screens.js", "desc": "Screens (4)" },
+  { "file": "screens/05-screens.js", "desc": "Screens (5)" },
+  { "file": "screens/06-screens.js", "desc": "Screens (6)" },
+  { "file": "screens/07-screens.js", "desc": "Screens (7)" },
+  { "file": "screens/08-screens.js", "desc": "Screens (8)" },
+
+  { "file": "realtime/connection/01-connection.js", "desc": "WS connection (1)" },
+  { "file": "realtime/connection/02-connection.js", "desc": "WS connection (2)" },
+
+  { "file": "chat/state.js", "desc": "Chat state" },
+  { "file": "chat/agent-state.js", "desc": "Agent state" },
+  { "file": "chat/compose.js", "desc": "Compose" },
+  { "file": "chat/ui/01-ui.js", "desc": "Chat UI (1)" },
+  { "file": "chat/ui/02-ui.js", "desc": "Chat UI (2)" },
+  { "file": "chat/ui/02-ui-cont.js", "desc": "Chat UI (2 cont)" },
+  { "file": "chat/ui/03-ui.js", "desc": "Chat UI (3)" },
+  { "file": "chat/typing.js", "desc": "Typing" },
+  { "file": "chat/reactions/01-reactions.js", "desc": "Reactions (1)" },
+  { "file": "chat/reactions/02-reactions.js", "desc": "Reactions (2)" },
+  { "file": "chat/paint/01-paint.js", "desc": "Paint (1)" },
+  { "file": "chat/paint/02-paint.js", "desc": "Paint (2)" },
+  { "file": "chat/fetch/01-fetch.js", "desc": "Fetch (1)" },
+  { "file": "chat/fetch/02-fetch.js", "desc": "Fetch (2)" },
+  { "file": "chat/fetch/03-fetch.js", "desc": "Fetch (3)" },
+  { "file": "chat/attachments/01-attachments.js", "desc": "Attachments (1)" },
+  { "file": "chat/attachments/02-attachments.js", "desc": "Attachments (2)" },
+  { "file": "chat/send/01-send.js", "desc": "Send (1)" },
+  { "file": "chat/send/02-send.js", "desc": "Send (2)" },
+  { "file": "chat/send/03-send.js", "desc": "Send (3)" },
+  { "file": "chat/handlers/01-handlers.js", "desc": "Handlers (1)" },
+  { "file": "chat/handlers/02-handlers.js", "desc": "Handlers (2)" },
+  { "file": "chat/handlers/02-handlers-cont.js", "desc": "Handlers (2 cont)" },
+  { "file": "chat/handlers/03-handlers.js", "desc": "Handlers (3)" },
+  { "file": "chat/handlers/04-handlers.js", "desc": "Handlers (4)" },
+  { "file": "chat/notify.js", "desc": "Notify" },
+  { "file": "chat/transcript-email/01-transcript-email.js", "desc": "Transcript email (1)" },
+  { "file": "chat/transcript-email/02-transcript-email.js", "desc": "Transcript email (2)" },
+  { "file": "chat/transcript-email/03-transcript-email.js", "desc": "Transcript email (3)" },
+  { "file": "chat/ended/01-ended.js", "desc": "Ended (1)" },
+  { "file": "chat/ended/02-ended.js", "desc": "Ended (2)" },
+  { "file": "chat/panel/01-panel.js", "desc": "Panel (1)" },
+  { "file": "chat/panel/02-panel.js", "desc": "Panel (2)" },
+  { "file": "chat/panel/03-panel.js", "desc": "Panel (3)" },
+  { "file": "chat/panel/04-panel.js", "desc": "Panel (4)" },
+  { "file": "chat/settings.js", "desc": "Settings" },
+  { "file": "chat/routing/01-routing.js", "desc": "Routing (1)" },
+  { "file": "chat/routing/02-routing.js", "desc": "Routing (2)" },
+  { "file": "chat/routing/03-routing.js", "desc": "Routing (3)" },
+  { "file": "chat/routing/04-routing.js", "desc": "Routing (4)" },
+  { "file": "chat/boot.js", "desc": "bootWidget entry" }
 ]
