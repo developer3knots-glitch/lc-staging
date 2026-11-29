@@ -1,7 +1,6 @@
 /**
  * assets/js/admin-visitors/01-admin-visitors.js — split from admin-visitors.js
  */
-(function () {
     var root = document.getElementById('lc-visitors');
     if (!root) return;
 

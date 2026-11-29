@@ -33,7 +33,7 @@
             return;
         }
         var script = document.createElement('script');
-        script.src = siteUrl + '/assets/js/lc-chat-attachments.js?v=7';
+        script.src = siteUrl + '/assets/js/lc-chat-attachments.js?v=8';
         script.onload = callback;
         script.onerror = callback;
         document.head.appendChild(script);

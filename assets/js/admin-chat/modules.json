@@ -108,6 +108,10 @@
     "desc": "details/format-parts/01-format.js"
   },
   {
+    "file": "details/format-parts/01-format-cont.js",
+    "desc": "details/format-parts/01-format-cont.js"
+  },
+  {
     "file": "details/format-parts/02-format.js",
     "desc": "details/format-parts/02-format.js"
   },
