@@ -909,20 +909,17 @@ var LC_WIDGET_BUILD = 311;
         });
 
 /* LC widget module: presence/tab-change.js — EVENT: Tab change
- * Switched to another browser tab or window (panel still open).
+ * Switched to another browser tab or window.
  * Agent status: away / label "Tab"
  *
- * Launcher-only (minimized) never reports Tab — stays Minimized.
+ * Works with panel open OR minimized (launcher-only) — tab hide still reports Tab.
+ * Back on tab restores Active (panel open) or Minimized (launcher) via active.js.
  */
         function emitPresenceTabChange(forceSend) {
             // Never paint Tab after Left website — unload/close owns the stamp.
             if (siteLeaveSent) return;
-            if (!isChatPanelOpen()) {
-                emitPresenceMinimized(forceSend);
-                return;
-            }
             reportEngagementPresence(false, forceSend !== false, {
-                chat_open: 1,
+                chat_open: isChatPanelOpen() ? 1 : 0,
                 page_visible: 0,
                 window_focused: 0,
                 force_status: 'away'

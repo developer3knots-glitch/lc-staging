@@ -145,12 +145,12 @@ function lc_visitor_engagement_status(?array $row, int $staleSec = 90): array
 
     // Only 4 statuses: active | minimized | away(tab) | left.
     // No "window" / "disconnected" — WS live frames own freshness.
-    // Closed panel is Minimized even if the tab is in the background.
-    if (!$widgetOpen) {
-        return array_merge($base, ['status' => 'minimized', 'label' => 'Chat minimized']);
-    }
+    // Tab hide wins over Minimized: launcher-only + background tab → Tab.
     if (!$pageVisible) {
         return array_merge($base, ['status' => 'away', 'label' => 'Tab']);
+    }
+    if (!$widgetOpen) {
+        return array_merge($base, ['status' => 'minimized', 'label' => 'Chat minimized']);
     }
     return array_merge($base, ['status' => 'active', 'label' => 'Active']);
 }

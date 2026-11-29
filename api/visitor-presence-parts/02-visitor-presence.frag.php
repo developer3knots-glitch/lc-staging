@@ -39,11 +39,18 @@
     // agent 250ms presence poll / WS backup is not waiting on DB + curl after.
     $earlyClientStatus = strtolower(trim((string) ($input['status'] ?? '')));
     $earlyPanelClosed = !$leftSite && (int) $widgetOpen === 0;
-    $earlyStatus = $leftSite ? 'left' : ($earlyPanelClosed ? 'minimized' : (
-        in_array($earlyClientStatus, ['active', 'minimized', 'away', 'window'], true) ? $earlyClientStatus : (
-            ((int) $pageVisible === 0) ? 'away' : (((int) $windowOpenFlag === 0) ? 'window' : 'active')
-        )
-    ));
+    // Tab hide wins even when panel is minimized (launcher-only).
+    if ($leftSite) {
+        $earlyStatus = 'left';
+    } elseif ((int) $pageVisible === 0 || $earlyClientStatus === 'away' || $earlyClientStatus === 'window') {
+        $earlyStatus = 'away';
+    } elseif ($earlyPanelClosed || $earlyClientStatus === 'minimized') {
+        $earlyStatus = 'minimized';
+    } elseif (in_array($earlyClientStatus, ['active', 'minimized', 'away', 'window'], true)) {
+        $earlyStatus = $earlyClientStatus;
+    } else {
+        $earlyStatus = ((int) $windowOpenFlag === 0) ? 'window' : 'active';
+    }
     $earlyPrev = (string) (lc_visitor_engagement_status([
         'left_site_at' => $row['left_site_at'] ?? null,
         'widget_open' => (int) ($row['widget_open'] ?? 0),
@@ -132,7 +139,12 @@
     $clientStatus = strtolower(trim((string) ($input['status'] ?? '')));
     $allowedStatus = ['active', 'minimized', 'away', 'window', 'left', 'disconnected'];
     $panelClosed = !$leftSite && (int) $widgetOpen === 0;
-    if ($panelClosed) {
+    $tabHidden = (int) $pageVisible === 0 || $clientStatus === 'away' || $clientStatus === 'window';
+    if ($panelClosed && $tabHidden) {
+        $presence['status'] = 'away';
+        $presence['label'] = 'Tab';
+        $presence['widget_open'] = false;
+    } elseif ($panelClosed) {
         $presence['status'] = 'minimized';
         $presence['label'] = 'Chat minimized';
         $presence['widget_open'] = false;
@@ -146,9 +158,11 @@
     }
     $presence['from_status'] = $fromStatus;
     $statusChanged = $fromStatus !== (string) ($presence['status'] ?? '');
-    // Closed panel is always Minimized, even when the browser window is blurred.
+    // Minimize transcript only when landing on Minimized (not Tab-while-minimized).
     $justMinimized = $conversationId > 0
-        && $panelClosed
+        && ((string) ($presence['status'] ?? '') === 'minimized')
         && $fromStatus !== ''
         && $fromStatus !== 'minimized'
-        && $fromStatus !== 'left';
+        && $fromStatus !== 'left'
+        && $fromStatus !== 'away'
+        && $fromStatus !== 'window';
