@@ -1,6 +1,10 @@
 [
-  "01-chats.frag.php",
-  "02-chats.frag.php",
-  "03-chats.frag.php",
-  "04-chats.frag.php"
+  "01-boot.frag.php",
+  "02-inbox.frag.php",
+  "03-thread-header.frag.php",
+  "04-thread-body.frag.php",
+  "05-compose.frag.php",
+  "06-details-rail.frag.php",
+  "07-modals.frag.php",
+  "08-footer.frag.php"
 ]

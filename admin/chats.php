@@ -12,7 +12,7 @@ require __DIR__ . '/includes/header.php';
 
 <div class="lc-chats-pro">
     <div class="lc-chat-layout lc-chat-layout-pro lc-chat-desk" id="lc-chat-app" data-agent-id="<?= (int)$agent['id'] ?>" data-agent-role="<?= lc_sanitize($agent['role']) ?>" data-selected="<?= $selectedId ?>">
-        <aside class="lc-chat-list lc-chat-inbox-pro">
+﻿        <aside class="lc-chat-list lc-chat-inbox-pro">
             <div class="lc-chat-inbox-head">
                 <div class="lc-chat-inbox-title">
                     <strong>Chats</strong>
@@ -52,20 +52,13 @@ require __DIR__ . '/includes/header.php';
             }
             ?>
             <div class="lc-chat-tabs lc-chat-tabs-pro" role="tablist">
-                <?php if (($agent['role'] ?? '') === 'admin'): ?>
-                    <button type="button" class="lc-chat-tab <?= $defaultTab === 'all' ? 'active' : '' ?>" data-tab="all" role="tab">All</button>
-                    <button type="button" class="lc-chat-tab <?= $defaultTab === 'waiting' ? 'active' : '' ?>" data-tab="waiting" role="tab">Unassigned</button>
-                    <button type="button" class="lc-chat-tab <?= $defaultTab === 'active' ? 'active' : '' ?>" data-tab="active" role="tab">My chats</button>
-                <?php else: ?>
-                    <button type="button" class="lc-chat-tab <?= $defaultTab === 'all' ? 'active' : '' ?>" data-tab="all" role="tab">All</button>
-                    <button type="button" class="lc-chat-tab <?= $defaultTab === 'waiting' ? 'active' : '' ?>" data-tab="waiting" role="tab">Unassigned</button>
-                    <button type="button" class="lc-chat-tab <?= $defaultTab === 'active' ? 'active' : '' ?>" data-tab="active" role="tab">My chats</button>
-                <?php endif; ?>
+                <button type="button" class="lc-chat-tab <?= $defaultTab === 'all' ? 'active' : '' ?>" data-tab="all" role="tab">All</button>
+                <button type="button" class="lc-chat-tab <?= $defaultTab === 'waiting' ? 'active' : '' ?>" data-tab="waiting" role="tab">Unassigned</button>
+                <button type="button" class="lc-chat-tab <?= $defaultTab === 'active' ? 'active' : '' ?>" data-tab="active" role="tab">My chats</button>
             </div>
             <div class="lc-chat-items" id="lc-conversation-list"></div>
         </aside>
-
-        <div class="lc-chat-panel lc-chat-panel-pro">
+﻿        <div class="lc-chat-panel lc-chat-panel-pro">
             <div class="lc-chat-panel-empty" id="lc-chat-empty">
                 <div class="lc-chat-empty-art">
                     <span class="lc-chat-empty-ring"></span>
@@ -86,7 +79,7 @@ require __DIR__ . '/includes/header.php';
                             <div class="lc-chat-header-title-row">
                                 <strong id="lc-chat-visitor-name">Visitor</strong>
                                 <span id="lc-chat-visitor-kind" class="lc-visitor-kind-badge" hidden></span>
-                                <span id="lc-chat-transfer-badge" class="lc-visitor-kind-badge is-transferred" hidden title="This chat is active. It was transferred to you.">Active · Transferred to you</span>
+                                <span id="lc-chat-transfer-badge" class="lc-visitor-kind-badge is-transferred" hidden title="This chat is active. It was transferred to you.">Active Â· Transferred to you</span>
                                 <div class="lc-chat-ref" id="lc-chat-ref" hidden>
                                     <span class="lc-chat-ref-icon" title="Ticket reference" aria-hidden="true"><i class="ti ti-ticket"></i></span>
                                     <code class="lc-chat-ref-code" id="lc-chat-ref-code"> - </code>
@@ -173,8 +166,7 @@ require __DIR__ . '/includes/header.php';
 
                 <!-- Kept for JS hooks; content mirrored to right details rail -->
                 <div class="lc-chat-context-bar" id="lc-chat-visitor-meta" hidden></div>
-
-                <div id="lc-visitor-presence-bar" class="lc-visitor-presence-bar" hidden role="status" aria-live="polite">
+﻿                <div id="lc-visitor-presence-bar" class="lc-visitor-presence-bar" hidden role="status" aria-live="polite">
                     <span class="lc-visitor-presence-dot" aria-hidden="true"></span>
                     <span id="lc-visitor-presence-text">Visitor status unknown</span>
                 </div>
@@ -244,8 +236,7 @@ require __DIR__ . '/includes/header.php';
                         <i class="ti ti-chevron-down"></i>
                     </button>
                 </div>
-
-                <div class="lc-chat-compose lc-chat-compose-pro" id="lc-chat-compose">
+﻿                <div class="lc-chat-compose lc-chat-compose-pro" id="lc-chat-compose">
                     <div class="lc-canned-hash-picker" id="lc-canned-hash-picker" hidden role="listbox" aria-label="Canned response shortcuts">
                         <div class="lc-canned-hash-list" id="lc-canned-hash-list"></div>
                         <div class="lc-canned-hash-foot">
@@ -284,20 +275,19 @@ require __DIR__ . '/includes/header.php';
                         <div class="lc-chat-compose-inner">
                             <button type="button" class="lc-chat-attach-btn" id="lc-compose-emoji" title="Emoji" aria-label="Insert emoji" aria-expanded="false" aria-controls="lc-compose-emoji-picker"><i class="ti ti-mood-smile"></i></button>
                             <div class="lc-react-picker is-emoji-panel" id="lc-compose-emoji-picker" hidden></div>
-                            <button type="button" class="lc-chat-attach-btn" id="lc-attach-file" title="Attach files (images, PDF, Word, Excel…)" aria-label="Attach file"><i class="ti ti-paperclip"></i></button>
-                            <textarea id="lc-reply-input" rows="4" placeholder="Type a message…"></textarea>
+                            <button type="button" class="lc-chat-attach-btn" id="lc-attach-file" title="Attach files (images, PDF, Word, Excelâ€¦)" aria-label="Attach file"><i class="ti ti-paperclip"></i></button>
+                            <textarea id="lc-reply-input" rows="4" placeholder="Type a messageâ€¦"></textarea>
                             <button type="button" class="lc-chat-send-btn" id="lc-send-reply" title="Send message"><i class="ti ti-send"></i></button>
                             <input type="file" id="lc-file-input" accept="<?= lc_sanitize(lc_attachment_file_accept()) ?>" hidden>
                         </div>
                         <div class="lc-compose-footer">
-                            <p class="lc-chat-compose-hint"><kbd>Enter</kbd> send · <kbd>Shift+Enter</kbd> new line · <kbd>#</kbd> canned</p>
+                            <p class="lc-chat-compose-hint"><kbd>Enter</kbd> send Â· <kbd>Shift+Enter</kbd> new line Â· <kbd>#</kbd> canned</p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
-        <div class="lc-details-backdrop" id="lc-details-backdrop" hidden></div>
+﻿        <div class="lc-details-backdrop" id="lc-details-backdrop" hidden></div>
         <aside class="lc-chat-details lc-details-rail" id="lc-chat-details" aria-label="Customer details">
             <div class="lc-chat-details-empty" id="lc-chat-details-empty">
                 <i class="ti ti-user-circle"></i>
@@ -480,8 +470,7 @@ require __DIR__ . '/includes/header.php';
         </aside>
     </div>
 </div>
-
-<div class="lc-ip-modal" id="lc-ip-modal" hidden aria-hidden="true">
+﻿<div class="lc-ip-modal" id="lc-ip-modal" hidden aria-hidden="true">
     <div class="lc-ip-modal-backdrop" id="lc-ip-modal-backdrop"></div>
     <div class="lc-ip-modal-card" role="dialog" aria-modal="true" aria-labelledby="lc-ip-modal-title">
         <div class="lc-ip-modal-icon" id="lc-ip-modal-icon"><i class="ti ti-ban"></i></div>
@@ -523,5 +512,7 @@ require __DIR__ . '/includes/header.php';
     </div>
 </div>
 
+<?php require __DIR__ . '/includes/force-read-blue.php'; ?>
+<?php require __DIR__ . '/includes/footer.php'; ?>
 <?php require __DIR__ . '/includes/force-read-blue.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>
