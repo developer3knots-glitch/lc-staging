@@ -68,7 +68,8 @@
                     setText('lc-details-time-on-site', formatTimeOnSite(lastConversations[i]));
                 }
                 changed = true;
-                if (String(lastConversations[i].status || '') === 'closed' && !visitorIsBrowsing(lastConversations[i]) && !inboxSearch && currentTab === 'all') {
+                // Only closed + not-browsing may leave All. Live/selected never purged.
+                if (typeof inboxRowMayPurge === 'function' && inboxRowMayPurge(lastConversations[i], currentTab)) {
                     lastConversations = lastConversations.filter(function (row) {
                         return (parseInt(row.id, 10) || 0) !== conversationId;
                     });

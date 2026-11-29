@@ -1,22 +1,43 @@
 /**
- * admin-chat/17-inbox-order.js — Inbox stable order / collapse
+ * admin-chat/inbox/order.js — Stable create-order + safe collapse.
+ *
+ * Identity: live chats key by visitor_uid/visitor_id (never IP alone) so
+ * two active office visitors never wipe each other. Closed rows may collapse
+ * into the same visitor's live row.
+ *
+ * Display order: sticky session order; newcomers prepend once.
+ * Message activity never reorders.
  */
+    function inboxRowIsLive(row) {
+        var status = String((row && row.status) || '');
+        return status === 'waiting' || status === 'active';
+    }
+
     function inboxIdentityKeys(row) {
         var keys = [];
-        var ip = String((row && row.visitor_ip) || '').trim();
-        // Same public IP → one inbox row (do NOT merge different IPs via email/name)
-        if (ip && ip !== '0.0.0.0' && ip !== '127.0.0.1' && ip !== '::1') {
-            keys.push('ip:' + ip);
-            return keys;
-        }
         var uid = String((row && row.visitor_uid) || '').trim();
         var email = String((row && row.visitor_email) || '').trim().toLowerCase();
         var vid = parseInt((row && row.visitor_id) || 0, 10) || 0;
+        var id = parseInt((row && row.id) || 0, 10) || 0;
+        var live = inboxRowIsLive(row);
+
+        // Live rows: never IP-merge (NAT / shared office IP was dropping actives).
+        if (live) {
+            if (uid) keys.push('uid:' + uid);
+            if (vid > 0) keys.push('vid:' + vid);
+            if (!keys.length) keys.push('id:' + id);
+            return keys;
+        }
+
+        var ip = String((row && row.visitor_ip) || '').trim();
+        if (ip && ip !== '0.0.0.0' && ip !== '127.0.0.1' && ip !== '::1') {
+            keys.push('ip:' + ip);
+        }
         if (uid) keys.push('uid:' + uid);
         if (vid > 0) keys.push('vid:' + vid);
         if (email && email.indexOf('@') !== -1) keys.push('em:' + email);
         if (!keys.length) {
-            keys.push('id:' + (parseInt((row && row.id) || 0, 10) || 0));
+            keys.push('id:' + id);
         }
         return keys;
     }
@@ -27,7 +48,7 @@
 
     function inboxRowRank(row) {
         var status = String((row && row.status) || '');
-        // Only for picking which duplicate row to keep — NOT for list display order
+        // Prefer live over closed when collapsing duplicates — NOT display order.
         var statusRank = status === 'waiting' ? 0 : (status === 'active' ? 1 : 2);
         var id = parseInt((row && row.id) || 0, 10) || 0;
         return [statusRank, -id];
@@ -43,11 +64,18 @@
         return false;
     }
 
+    function inboxCreatedStamp(row) {
+        var raw = String((row && (row.started_at || row.created_at)) || '');
+        var t = Date.parse(raw);
+        if (!isNaN(t)) return t;
+        return parseInt((row && row.id) || 0, 10) || 0;
+    }
+
     /**
      * Keep chats glued in place. Existing ids stay where they were;
-     * only brand-new chats are prepended. Message activity never reorders.
+     * only brand-new chats are prepended (newest created first among newcomers).
+     * Message activity never reorders.
      */
-
     function applyStableInboxOrder(list) {
         list = list || [];
         var byId = {};
@@ -65,7 +93,6 @@
                 seen[id] = true;
             }
         });
-        // Truly new conversations (first time in this session/tab) — show at top once
         var newcomers = [];
         list.forEach(function (row) {
             if (!row) return;
@@ -74,6 +101,9 @@
                 newcomers.push(row);
                 seen[id] = true;
             }
+        });
+        newcomers.sort(function (a, b) {
+            return inboxCreatedStamp(b) - inboxCreatedStamp(a);
         });
         out = newcomers.concat(out);
         inboxStableIds = out.map(function (row) {
@@ -95,9 +125,12 @@
         function union(a, b) {
             a = find(a);
             b = find(b);
-            if (a !== b) {
-                parent[b] = a;
+            if (a === b) return;
+            // Never merge two live chats — both must stay in All.
+            if (inboxRowIsLive(list[a]) && inboxRowIsLive(list[b])) {
+                return;
             }
+            parent[b] = a;
         }
         var keyMap = {};
         list.forEach(function (row, idx) {
@@ -119,6 +152,5 @@
             }
         });
         var collapsed = Object.keys(best).map(function (k) { return best[k]; });
-        // Never sort by last_message_at — keep positions stable
         return applyStableInboxOrder(collapsed);
     }

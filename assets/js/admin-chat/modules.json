@@ -3,6 +3,9 @@
   { "file": "boot/thread-shell.js", "desc": "DOM refs + thread shell" },
   { "file": "boot/browser-sync.js", "desc": "URL / browser sync" },
 
+  { "file": "inbox/filter.js", "desc": "Inbox membership (All/My/Unassigned)" },
+  { "file": "inbox/order.js", "desc": "Inbox order + safe collapse" },
+
   { "file": "presence/normalize-parts/01-normalize.js", "desc": "Presence normalize (1)" },
   { "file": "presence/normalize-parts/02-normalize.js", "desc": "Presence normalize (2)" },
   { "file": "presence/badge.js", "desc": "Presence badge" },
@@ -20,9 +23,6 @@
   { "file": "header/sounds.js", "desc": "Sounds" },
   { "file": "header/more-menu.js", "desc": "More menu" },
   { "file": "header/meta.js", "desc": "Visitor meta" },
-
-  { "file": "inbox/filter.js", "desc": "Inbox filter" },
-  { "file": "inbox/order.js", "desc": "Inbox order" },
   { "file": "inbox/render-item.js", "desc": "Inbox item render" },
   { "file": "inbox/paint.js", "desc": "Inbox paint" },
   { "file": "inbox/paint-p2.js", "desc": "Inbox paint (2)" },

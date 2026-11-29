@@ -104,14 +104,41 @@
                 lastInboxUnread = unreadTotal;
                 lastReturningWaiting = returningWaiting;
 
-                if (!data.conversations.length) {
-                    lastConversations = [];
-                    inboxStableIds = [];
-                    paintConversationList([]);
+                var rawList = data.conversations || [];
+                var previousRows = lastConversations || [];
+                // Empty API must never erase local live / selected rows (race / SQL gate flicker).
+                if (!rawList.length) {
+                    var retained = previousRows.filter(function (c) {
+                        if (!c) return false;
+                        var id = parseInt(c.id, 10) || 0;
+                        if (selectedId && id === selectedId) return true;
+                        return conversationMatchesTab(c, currentTab);
+                    });
+                    lastConversations = retained;
+                    if (!retained.length) {
+                        inboxStableIds = [];
+                    }
+                    paintConversationList(filterConversations(lastConversations));
                     return;
                 }
-                var rawList = data.conversations || [];
-                var previousRows = lastConversations;
+                // Re-attach local live rows missing from this payload (IP/SQL miss).
+                var apiIds = {};
+                rawList.forEach(function (row) {
+                    var id = parseInt(row && row.id, 10) || 0;
+                    if (id > 0) apiIds[id] = true;
+                });
+                previousRows.forEach(function (row) {
+                    if (!row) return;
+                    var id = parseInt(row.id, 10) || 0;
+                    if (!id || apiIds[id]) return;
+                    if (selectedId && id === selectedId) {
+                        rawList.push(row);
+                        return;
+                    }
+                    if (inboxStatusIsLive(row.status) && conversationMatchesTab(row, currentTab)) {
+                        rawList.push(row);
+                    }
+                });
                 // Dedupe + keep sticky positions (no bump-to-top on new messages)
                 lastConversations = collapseInboxConversations(rawList);
                 lastConversations = mergeFresherVisitorPresence(lastConversations, previousRows);

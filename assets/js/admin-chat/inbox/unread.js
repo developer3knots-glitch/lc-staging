@@ -121,8 +121,8 @@
                     break;
                 }
             }
-            // If it was found but its status/agent changed so it no longer matches currentTab, remove it from list
-            if (!inboxSearch && kept && !conversationMatchesTab(kept, currentTab)) {
+            // Tab mismatch may hide a row — never purge live All rows or the open thread.
+            if (kept && typeof inboxRowMayPurge === 'function' && inboxRowMayPurge(kept, currentTab)) {
                 lastConversations = (lastConversations || []).filter(function (row) {
                     return (parseInt(row.id, 10) || 0) !== id;
                 });

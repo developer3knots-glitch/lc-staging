@@ -2,7 +2,9 @@
 /** Split from ip-resume.php part 5 */
 function lc_inbox_identity_key(array $row): string
 {
-    $ip = trim((string) ($row['visitor_ip'] ?? ''));
+    $status = (string) ($row['status'] ?? '');
+    $live = $status === 'waiting' || $status === 'active';
+    $uid = trim((string) ($row['visitor_uid'] ?? ''));
     $email = function_exists('lc_normalize_visitor_email')
         ? lc_normalize_visitor_email((string) ($row['visitor_email'] ?? ''))
         : strtolower(trim((string) ($row['visitor_email'] ?? '')));
@@ -18,6 +20,18 @@ function lc_inbox_identity_key(array $row): string
         ? lc_conversation_day_key((string) ($row['started_at'] ?? $row['last_message_at'] ?? ''))
         : date('Y-m-d');
 
+    // Live chats: never IP-merge — shared NAT was dropping other actives from All.
+    if ($live) {
+        if ($uid !== '') {
+            return 'uid:' . $uid . ':b' . $brandPart;
+        }
+        if ($visitorId > 0) {
+            return 'vid:' . $visitorId . ':b' . $brandPart;
+        }
+        return 'id:' . (int) ($row['id'] ?? 0);
+    }
+
+    $ip = trim((string) ($row['visitor_ip'] ?? ''));
     if (function_exists('lc_ip_usable_for_identity') ? lc_ip_usable_for_identity($ip) : ($ip !== '' && $ip !== '127.0.0.1' && $ip !== '::1')) {
         return 'ip:' . $ip . ':b' . $brandPart . ':' . $day;
     }
@@ -33,13 +47,12 @@ function lc_inbox_identity_key(array $row): string
 function lc_inbox_row_rank(array $row): array
 {
     $status = (string) ($row['status'] ?? '');
-    // Prefer live queue over archived/closed so returning visitors don't blink two rows.
+    // Prefer live queue over closed when collapsing duplicates — not display order.
     $statusRank = $status === 'waiting' ? 0 : ($status === 'active' ? 1 : 2);
-    // Newest human activity first (ignore closed_at — it made agent-replied chats sink).
-    $ts = strtotime((string) ($row['last_message_at'] ?? $row['started_at'] ?? '')) ?: 0;
-    $msgs = (int) ($row['msg_count'] ?? 0);
+    // Newest created first (started_at), never last_message bump.
+    $ts = strtotime((string) ($row['started_at'] ?? $row['created_at'] ?? '')) ?: 0;
     $id = (int) ($row['id'] ?? 0);
-    return [$statusRank, -$ts, -$msgs, -$id];
+    return [$statusRank, -$ts, -$id];
 }
 
 function lc_dedupe_inbox_conversations_by_ip(array $conversations): array
@@ -49,25 +62,35 @@ function lc_dedupe_inbox_conversations_by_ip(array $conversations): array
     }
 
     $best = [];
+    $extras = [];
     foreach ($conversations as $row) {
         if (!is_array($row)) {
             continue;
         }
+        $status = (string) ($row['status'] ?? '');
+        $live = $status === 'waiting' || $status === 'active';
         $key = lc_inbox_identity_key($row);
         if (!isset($best[$key])) {
             $best[$key] = $row;
             continue;
         }
+        $prev = $best[$key];
+        $prevLive = in_array((string) ($prev['status'] ?? ''), ['waiting', 'active'], true);
+        // Two live chats with the same soft key → keep both (never drop an active).
+        if ($live && $prevLive) {
+            $extras[] = $row;
+            continue;
+        }
         $cur = lc_inbox_row_rank($row);
-        $prev = lc_inbox_row_rank($best[$key]);
+        $prevRank = lc_inbox_row_rank($prev);
         $better = false;
-        $len = min(count($cur), count($prev));
+        $len = min(count($cur), count($prevRank));
         for ($i = 0; $i < $len; $i++) {
-            if ($cur[$i] < $prev[$i]) {
+            if ($cur[$i] < $prevRank[$i]) {
                 $better = true;
                 break;
             }
-            if ($cur[$i] > $prev[$i]) {
+            if ($cur[$i] > $prevRank[$i]) {
                 break;
             }
         }
@@ -76,18 +99,14 @@ function lc_dedupe_inbox_conversations_by_ip(array $conversations): array
         }
     }
 
-    $out = array_values($best);
+    $out = array_merge(array_values($best), $extras);
     usort($out, static function ($a, $b) {
-        $ra = lc_inbox_row_rank($a);
-        $rb = lc_inbox_row_rank($b);
-        $len = min(count($ra), count($rb));
-        for ($i = 0; $i < $len; $i++) {
-            if ($ra[$i] !== $rb[$i]) {
-                return $ra[$i] <=> $rb[$i];
-            }
+        $ta = strtotime((string) ($a['started_at'] ?? $a['created_at'] ?? '')) ?: 0;
+        $tb = strtotime((string) ($b['started_at'] ?? $b['created_at'] ?? '')) ?: 0;
+        if ($ta !== $tb) {
+            return $tb <=> $ta;
         }
-
-        return 0;
+        return ((int) ($b['id'] ?? 0)) <=> ((int) ($a['id'] ?? 0));
     });
 
     return $out;

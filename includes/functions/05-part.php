@@ -104,15 +104,20 @@ function lc_agent_inbox_sql(array $agent, string $tab, string $alias = 'c'): arr
             ];
         }
 
+        // Closed stays on All while visitor is still on-site (browsing / tab / minimized).
+        // left_site_at alone is not enough — last_seen after leave clears engagement Left.
+        $closedBrowsing = "({$a}.status = 'closed' AND v.last_seen >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 30 MINUTE)"
+            . " AND (v.left_site_at IS NULL OR v.last_seen > v.left_site_at))";
+
         if ($isAdmin) {
             return [
-                "({$a}.status IN ('waiting','active') OR ({$a}.status = 'closed' AND v.left_site_at IS NULL AND v.last_seen >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 120 SECOND)))" . $accountFilter,
+                "({$a}.status IN ('waiting','active') OR {$closedBrowsing})" . $accountFilter,
                 $accountParams,
             ];
         }
 
         return [
-            "(({$a}.status = 'active' AND {$a}.agent_id = ?) OR {$a}.status = 'waiting' OR ({$a}.status = 'active' AND ({$a}.agent_id IS NULL OR {$a}.agent_id = 0)) OR ({$a}.status = 'active' AND {$a}.agent_id != ? AND {$a}.id IN (SELECT conversation_id FROM conversation_supervisors WHERE agent_id = ? AND dismissed_at IS NULL)) OR ({$a}.status = 'closed' AND v.left_site_at IS NULL AND v.last_seen >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 120 SECOND)))" . $accountFilter,
+            "(({$a}.status = 'active' AND {$a}.agent_id = ?) OR {$a}.status = 'waiting' OR ({$a}.status = 'active' AND ({$a}.agent_id IS NULL OR {$a}.agent_id = 0)) OR ({$a}.status = 'active' AND {$a}.agent_id != ? AND {$a}.id IN (SELECT conversation_id FROM conversation_supervisors WHERE agent_id = ? AND dismissed_at IS NULL)) OR {$closedBrowsing})" . $accountFilter,
             array_merge([$agentId, $agentId, $agentId], $accountParams),
         ];
     }
@@ -143,15 +148,18 @@ function lc_agent_inbox_sql(array $agent, string $tab, string $alias = 'c'): arr
         ];
     }
 
+    $closedBrowsing = "({$a}.status = 'closed' AND v.last_seen >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 30 MINUTE)"
+        . " AND (v.left_site_at IS NULL OR v.last_seen > v.left_site_at))";
+
     if ($isAdmin) {
         return [
-            "({$a}.status IN ('waiting','active') OR ({$a}.status = 'closed' AND v.left_site_at IS NULL AND v.last_seen >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 120 SECOND)))" . $extra,
+            "({$a}.status IN ('waiting','active') OR {$closedBrowsing})" . $extra,
             $extraParams,
         ];
     }
 
     return [
-        "(({$a}.status = 'active' AND {$a}.agent_id = ?) OR {$a}.status = 'waiting' OR ({$a}.status = 'active' AND ({$a}.agent_id IS NULL OR {$a}.agent_id = 0)) OR ({$a}.status = 'active' AND {$a}.agent_id != ? AND {$a}.id IN (SELECT conversation_id FROM conversation_supervisors WHERE agent_id = ? AND dismissed_at IS NULL)) OR ({$a}.status = 'closed' AND v.left_site_at IS NULL AND v.last_seen >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 120 SECOND)))" . $extra,
+        "(({$a}.status = 'active' AND {$a}.agent_id = ?) OR {$a}.status = 'waiting' OR ({$a}.status = 'active' AND ({$a}.agent_id IS NULL OR {$a}.agent_id = 0)) OR ({$a}.status = 'active' AND {$a}.agent_id != ? AND {$a}.id IN (SELECT conversation_id FROM conversation_supervisors WHERE agent_id = ? AND dismissed_at IS NULL)) OR {$closedBrowsing})" . $extra,
         array_merge([$agentId, $agentId, $agentId], $extraParams),
     ];
 }
