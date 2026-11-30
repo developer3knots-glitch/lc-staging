@@ -62,14 +62,17 @@
             }
         }
         syncBrowserState(id, currentTab);
-        // Wipe presence clocks BEFORE conv subscribe — otherwise WS Tab/Active
-        // replay lands first, then this clear + stale DB poll paints Minimized.
+        // Re-seed from last WS frame so supervise/re-open never flashes Minimized.
+        var seedPresence = wsPresenceByCid[id]
+            ? normalizeVisitorPresence(wsPresenceByCid[id])
+            : null;
         setVisitorPresenceBadge(null, { force: true });
         livePresenceTs = 0;
         livePresenceSource = '';
         lastPresenceStatusKey = '';
         agentSawWidgetOpen = null;
         syncRealtimeConversationChannel(id);
+        if (seedPresence) setVisitorPresenceBadge(seedPresence, { source: 'ws', force: true });
         lastMsgId = 0;
         needsFullHistory = true;
         stickToBottom = true;

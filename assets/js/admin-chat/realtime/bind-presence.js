@@ -10,6 +10,7 @@ realtimeClient.on('visitor.presence', function (payload) {
             if (presence && !presenceMeansLeft(presence)) {
                 presence = liftPresenceOverLeft(presence, cid);
             }
+            if (presence) wsPresenceByCid[cid] = presence;
             if (presence && String(presence.status || '').toLowerCase() === 'left') {
                 if (window.LCNotifyLeft) {
                     window.LCNotifyLeft({

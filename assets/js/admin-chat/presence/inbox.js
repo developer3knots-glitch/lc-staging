@@ -9,10 +9,15 @@
         });
         return (rows || []).map(function (row) {
             var id = parseInt(row && row.id, 10) || 0;
-            var kept = preferVisitorPresence(local[id], row && row.visitor_presence);
+            var kept = preferVisitorPresence(
+                wsPresenceByCid[id],
+                preferVisitorPresence(local[id], row && row.visitor_presence)
+            );
             if (!kept) return row;
             var serverNorm = normalizeVisitorPresence(row && row.visitor_presence);
-            if (serverNorm && presenceStamp(serverNorm) === presenceStamp(kept) && presenceMeansLeft(serverNorm) === presenceMeansLeft(kept) && String(serverNorm.status || '') === String(kept.status || '')) {
+            if (serverNorm && presenceStamp(serverNorm) === presenceStamp(kept)
+                && presenceMeansLeft(serverNorm) === presenceMeansLeft(kept)
+                && String(serverNorm.status || '') === String(kept.status || '')) {
                 return row;
             }
             var next = Object.assign({}, row, { visitor_presence: kept });
@@ -20,8 +25,6 @@
             return next;
         });
     }
-
-    /** A live non-left status must beat a stored Left, even if its clock is behind. */
 
     function liftPresenceOverLeft(presence, conversationId) {
         presence = normalizeVisitorPresence(presence);
@@ -157,16 +160,12 @@
         if (!presence.presence_ts || presence.presence_ts <= floor) {
             presence.presence_ts = floor + 1;
         }
+        wsPresenceByCid[conversationId] = presence;
         applyVisitorPresenceToInbox(conversationId, presence);
         if (selectedId === conversationId) {
             setVisitorPresenceBadge(presence, { source: 'ws', force: true });
         }
     }
-
-    /**
-     * agent-poll / inbox engagement. Trust status over a stale left_site_at column —
-     * last_seen > left clears left_site in engagement while the column may still be set.
-     */
 
     function applyPolledVisitorPresence(conv) {
         if (!conv) return;

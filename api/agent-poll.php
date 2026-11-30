@@ -114,10 +114,20 @@ try {
             if (!empty($conv['visitor_left_site_at']) && function_exists('lc_to_iso8601')) {
                 $formattedConv['visitor_left_site_at'] = lc_to_iso8601($conv['visitor_left_site_at']);
             }
+            // Active/Tab/Minimized are WS-only — DB widget_open lags → false Minimized flash.
+            // HTTP may only seed Left (and left_site) for inbox/poll.
             if (isset($conv['visitor_presence']) && is_array($conv['visitor_presence'])) {
-                $formattedConv['visitor_presence'] = $conv['visitor_presence'];
+                $vp = $conv['visitor_presence'];
+                $st = strtolower((string) ($vp['status'] ?? ''));
+                if ($st === 'left' || !empty($vp['left_site'])) {
+                    $formattedConv['visitor_presence'] = $vp;
+                }
             } elseif (function_exists('lc_visitor_engagement_status')) {
-                $formattedConv['visitor_presence'] = lc_visitor_engagement_status($conv);
+                $vp = lc_visitor_engagement_status($conv);
+                $st = strtolower((string) ($vp['status'] ?? ''));
+                if ($st === 'left' || !empty($vp['left_site'])) {
+                    $formattedConv['visitor_presence'] = $vp;
+                }
             }
             if ($visitorId > 0 && function_exists('lc_visitor_geo_payload')) {
                 $geo = lc_visitor_geo_payload([

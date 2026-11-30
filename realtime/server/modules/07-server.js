@@ -97,6 +97,9 @@ function wireWebSocket(server) {
           if (/^(conv|visitor|staff:conv|agent):/.test(name)) {
             replayMessageNew(ws, name);
             replayVisitorPresence(ws, name);
+          } else if (/^brand:\d+:inbox$/.test(name)) {
+            // Supervisor login — catch up Active before they open a chat.
+            replayVisitorPresence(ws, name);
           }
         });
         flushVisitorPending(String(claims.visitor_uid || ''));
@@ -136,6 +139,8 @@ function wireWebSocket(server) {
             // Supervisor/agent open chat late — catch up live Active (DB often stale).
             replayVisitorPresence(ws, ch);
             nudgeVisitorPresenceRefresh(ch);
+          } else if (/^brand:\d+:inbox$/.test(ch)) {
+            replayVisitorPresence(ws, ch);
           }
         }
         return;

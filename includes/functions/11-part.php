@@ -164,8 +164,13 @@ function lc_get_conversation(int $id): ?array
                 $row['visitor_ipv4'] = '';
             }
         }
+        // Active/Tab/Minimized come from WS; DB engagement only seeds Left.
         if (function_exists('lc_visitor_engagement_status')) {
-            $row['visitor_presence'] = lc_visitor_engagement_status($row);
+            $vp = lc_visitor_engagement_status($row);
+            $st = strtolower((string) ($vp['status'] ?? ''));
+            if ($st === 'left' || !empty($vp['left_site'])) {
+                $row['visitor_presence'] = $vp;
+            }
         }
     }
     return $row ?: null;

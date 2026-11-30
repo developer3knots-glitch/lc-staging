@@ -59,6 +59,11 @@ try {
             'left_site' => !empty($row['left_site_at']),
             'presence_ts' => (int) ($row['presence_ts'] ?? 0),
         ];
+    // WS owns Active/Tab/Minimized; HTTP fallback only reports Left.
+    $st = strtolower((string) ($presence['status'] ?? ''));
+    if ($st !== 'left' && empty($presence['left_site'])) {
+        $presence = null;
+    }
 
     lc_json([
         'success' => true,

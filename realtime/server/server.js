@@ -55,7 +55,7 @@ const visitorSse = new Map();
 const visitorMsgAcks = new Map();
 /** Last message.new publish — exposed on /health for live debugging */
 let lastMessageNew = null;
-const REALTIME_BUILD = 39;
+const REALTIME_BUILD = 40;
 /** Optional PHP visitor-ack bridge (e.g. http://127.0.0.1/api/visitor-ack.php or full https URL). */
 const VISITOR_ACK_URL = String(process.env.LC_VISITOR_ACK_URL || '').trim();
 /** Browser never POSTs visitor-send. Node saves the row, then replies on the same socket. */
@@ -1477,6 +1477,9 @@ function wireWebSocket(server) {
           if (/^(conv|visitor|staff:conv|agent):/.test(name)) {
             replayMessageNew(ws, name);
             replayVisitorPresence(ws, name);
+          } else if (/^brand:\d+:inbox$/.test(name)) {
+            // Supervisor login — catch up Active before they open a chat.
+            replayVisitorPresence(ws, name);
           }
         });
         flushVisitorPending(String(claims.visitor_uid || ''));
@@ -1516,6 +1519,8 @@ function wireWebSocket(server) {
             // Supervisor/agent open chat late — catch up live Active (DB often stale).
             replayVisitorPresence(ws, ch);
             nudgeVisitorPresenceRefresh(ch);
+          } else if (/^brand:\d+:inbox$/.test(ch)) {
+            replayVisitorPresence(ws, ch);
           }
         }
         return;

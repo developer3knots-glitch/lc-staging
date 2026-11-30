@@ -68,6 +68,7 @@
         }
         if (source === 'ws') {
             livePresenceSource = 'ws';
+            if (selectedId) wsPresenceByCid[selectedId] = presence;
         } else if (!livePresenceSource || opts.force) {
             livePresenceSource = source;
         }
