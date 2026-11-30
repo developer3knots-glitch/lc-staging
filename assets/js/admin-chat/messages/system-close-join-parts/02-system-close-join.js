@@ -43,7 +43,6 @@
         closeMoreMenu();
         if (superviseBar) superviseBar.hidden = true;
         isSupervising = false;
-        if (typeof syncSuperviseComposeClass === 'function') syncSuperviseComposeClass();
         setReopenBarVisible(browsing && !currentIpBlocked);
         // Header strip: don't leave "Active" looking like the chat is still live
         var presenceText = document.getElementById('lc-visitor-presence-text');

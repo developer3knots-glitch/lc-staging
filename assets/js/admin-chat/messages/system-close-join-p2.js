@@ -18,7 +18,6 @@
         isSupervising = false;
         chatTransferredAway = false;
         if (superviseBar) superviseBar.hidden = true;
-        if (typeof syncSuperviseComposeClass === 'function') syncSuperviseComposeClass();
         setTakeoverMenuVisible(false);
         setReopenBarVisible(false);
         setUnassignedMode(false);
@@ -140,7 +139,6 @@
         isSupervising = false;
         chatTransferredAway = false;
         if (superviseBar) superviseBar.hidden = true;
-        if (typeof syncSuperviseComposeClass === 'function') syncSuperviseComposeClass();
         setTakeoverMenuVisible(false);
         if (replyInput) {
             replyInput.disabled = true;

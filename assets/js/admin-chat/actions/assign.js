@@ -78,10 +78,6 @@
         document.body.classList.toggle('lc-chat-is-unassigned', !!on);
     }
 
-    function syncSuperviseComposeClass() {
-        if (composeBox) composeBox.classList.toggle('is-supervise-mode', !!isSupervising);
-    }
-
     function setComposeMode(mode) {
         composeMode = (mode === 'note') ? 'note' : 'reply';
         if (modeTabReply) {
@@ -94,7 +90,6 @@
         }
         if (composeBox) {
             composeBox.classList.toggle('is-note-mode', composeMode === 'note');
-            syncSuperviseComposeClass();
         }
         // Switching to Note must clear visitor "typing…" immediately
         if (composeMode === 'note') {
