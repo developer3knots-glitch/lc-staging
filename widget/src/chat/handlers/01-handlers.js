@@ -110,6 +110,7 @@
                 if (!(mid > 0 && mid <= (ignoreClosedBelowMsgId || 0))) {
                     lastAgentCloseLine = msgText;
                     lastAgentCloseMsgId = mid;
+                    // Force soft-close UI even if conversation.updated was missed.
                     showEndedState('agent', msgText);
                 }
             }

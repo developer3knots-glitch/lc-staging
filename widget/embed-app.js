@@ -6901,6 +6901,7 @@ var LC_WIDGET_BUILD = 311;
                 if (!(mid > 0 && mid <= (ignoreClosedBelowMsgId || 0))) {
                     lastAgentCloseLine = msgText;
                     lastAgentCloseMsgId = mid;
+                    // Force soft-close UI even if conversation.updated was missed.
                     showEndedState('agent', msgText);
                 }
             }
@@ -7039,14 +7040,14 @@ var LC_WIDGET_BUILD = 311;
             if (lastTxt === line || lastTxt.indexOf(line) !== -1) return;
         }
         var mid = parseInt(id, 10) || 0;
-        if (mid < 1) return;
-        if (document.querySelector('#lc-panel-messages [data-msg-id="' + mid + '"]')) return;
+        if (mid > 0 && document.querySelector('#lc-panel-messages [data-msg-id="' + mid + '"]')) return;
         try {
-            appendMessage({
-                id: mid,
+            var row = {
                 sender_type: 'system',
                 message: line
-            }, { suppressAgentState: true, forceScroll: true });
+            };
+            if (mid > 0) row.id = mid;
+            appendMessage(row, { suppressAgentState: true, forceScroll: true });
         } catch (eLine) {}
     }
 
@@ -7086,19 +7087,24 @@ var LC_WIDGET_BUILD = 311;
         if (!sameConversation(payload && payload.conversation_id)) {
             var pCid = parseInt(payload && payload.conversation_id, 10) || 0;
             var myCidLive = parseInt(conversationId, 10) || 0;
-            // Live/new thread: never adopt another ticket (Unassigned dupe / history steal).
-            if (forceNewChat || myCidLive > 0) {
+            var isCloseFrame = String(payload && payload.status || '').toLowerCase() === 'closed';
+            // Agent/visitor close for the OPEN thread: allow missing cid on some hops.
+            if (isCloseFrame && myCidLive > 0 && (pCid < 1 || pCid === myCidLive)) {
+                // fall through — this is our live chat closing
+            } else if (forceNewChat || myCidLive > 0) {
+                // Live/new thread: never adopt another ticket.
                 return;
-            }
-            // Allow close frames that carry visitor_uid even if cid briefly drifted.
-            var pUid = payload && payload.visitor_uid ? String(payload.visitor_uid) : '';
-            var myUid = visitorUid ? String(visitorUid) : '';
-            if (!(payload && payload.status === 'closed' && pUid && myUid && pUid === myUid)) {
-                return;
-            }
-            if (pCid > 0) {
-                conversationId = pCid;
-                try { persistConversationId(pCid); } catch (eCidClose) {}
+            } else {
+                // Allow close frames that carry visitor_uid even if cid briefly drifted.
+                var pUid = payload && payload.visitor_uid ? String(payload.visitor_uid) : '';
+                var myUid = visitorUid ? String(visitorUid) : '';
+                if (!(isCloseFrame && pUid && myUid && pUid === myUid)) {
+                    return;
+                }
+                if (pCid > 0) {
+                    conversationId = pCid;
+                    try { persistConversationId(pCid); } catch (eCidClose) {}
+                }
             }
         }
         if (payload && payload.status === 'closed') {
@@ -7106,8 +7112,14 @@ var LC_WIDGET_BUILD = 311;
             if (forceNewChat || !conversationId) return;
             // Resume is the closed transcript + composer until they send.
             if (resumeDraft) return;
-            // Reload of an open chat replays the old close. Wait for the history seed.
-            if (deferHistoryCloseLines) return;
+            var closeMidGate = parseInt(payload.message_id, 10)
+                || parseInt(payload.message && payload.message.id, 10)
+                || 0;
+            // History-seed defer must not swallow a FRESH agent close (new msg id).
+            if (deferHistoryCloseLines
+                && (closeMidGate < 1 || closeMidGate <= (ignoreClosedBelowMsgId || 0))) {
+                return;
+            }
             // Drop a repeat of a close we already passed (rejoin/resume). An open
             // thread must still lock the moment a NEW close arrives.
             if (isStaleVisitorClosePayload(payload)) {
@@ -8154,8 +8166,14 @@ var LC_WIDGET_BUILD = 311;
         if (mid > 0 && mid <= (ignoreClosedBelowMsgId || 0)) {
             return true;
         }
-        // Status-only / retry close with no id after we already continued/rejoined
+        // Status-only / retry close with no id after we already continued/rejoined.
+        // Agent close with closed_by=agent must still apply even during reopen grace
+        // when the message object is present without a numeric id yet.
         if (mid < 1 && !chatClosed && Date.now() < (ignoreClosedStatusUntil || 0)) {
+            var by = String(payload.closed_by || '').toLowerCase();
+            if (by === 'agent' || by === 'inactivity' || by === 'leave') {
+                return false;
+            }
             return true;
         }
         return false;
@@ -8184,9 +8202,12 @@ var LC_WIDGET_BUILD = 311;
         }
         var detected = detectClosedByFromMessages();
         reason = reason || detected || 'remote';
-        // Explicit visitor close must NEVER be overridden by an older agent-close line.
+        // Explicit reason wins. Never let an older "Visitor closed…" line in the
+        // transcript rewrite an agent close into Thanks (or drop the close line).
         if (isVisitorSelfCloseReason(explicit)) {
             reason = 'visitor';
+        } else if (explicit === 'agent' || explicit === 'inactivity' || explicit === 'leave' || explicit === 'remote') {
+            reason = explicit;
         } else if (!isVisitorSelfCloseReason(reason) && detected === 'visitor') {
             reason = 'visitor';
         } else if (!isVisitorSelfCloseReason(explicit) && (detected === 'agent' || detected === 'inactivity')) {

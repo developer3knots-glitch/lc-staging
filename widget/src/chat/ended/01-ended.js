@@ -81,8 +81,14 @@
         if (mid > 0 && mid <= (ignoreClosedBelowMsgId || 0)) {
             return true;
         }
-        // Status-only / retry close with no id after we already continued/rejoined
+        // Status-only / retry close with no id after we already continued/rejoined.
+        // Agent close with closed_by=agent must still apply even during reopen grace
+        // when the message object is present without a numeric id yet.
         if (mid < 1 && !chatClosed && Date.now() < (ignoreClosedStatusUntil || 0)) {
+            var by = String(payload.closed_by || '').toLowerCase();
+            if (by === 'agent' || by === 'inactivity' || by === 'leave') {
+                return false;
+            }
             return true;
         }
         return false;
@@ -111,9 +117,12 @@
         }
         var detected = detectClosedByFromMessages();
         reason = reason || detected || 'remote';
-        // Explicit visitor close must NEVER be overridden by an older agent-close line.
+        // Explicit reason wins. Never let an older "Visitor closed…" line in the
+        // transcript rewrite an agent close into Thanks (or drop the close line).
         if (isVisitorSelfCloseReason(explicit)) {
             reason = 'visitor';
+        } else if (explicit === 'agent' || explicit === 'inactivity' || explicit === 'leave' || explicit === 'remote') {
+            reason = explicit;
         } else if (!isVisitorSelfCloseReason(reason) && detected === 'visitor') {
             reason = 'visitor';
         } else if (!isVisitorSelfCloseReason(explicit) && (detected === 'agent' || detected === 'inactivity')) {

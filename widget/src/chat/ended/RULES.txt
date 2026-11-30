@@ -10,6 +10,11 @@ Product
 
 2. AGENT / INACTIVITY CLOSE
    - Soft-close: transcript + compose stay (visitor can type to requeue).
+   - MUST paint "Admin closed the chat." (or agent name) in the visitor transcript.
+   - MUST set header/status to Chat closed — never leave prior agent chrome.
+   - Bind: chat.closed + conversation.updated + message.new close line.
+   - Never drop agent close because cid was omitted, history defer, or an older
+     "Visitor closed…" line still sitting in the transcript.
 
 3. THANKS STAYS until
    - Visitor presses Resume or Start a new chat, OR
