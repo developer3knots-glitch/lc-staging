@@ -135,6 +135,7 @@ function wireWebSocket(server) {
             replayMessageNew(ws, ch);
             // Supervisor/agent open chat late — catch up live Active (DB often stale).
             replayVisitorPresence(ws, ch);
+            nudgeVisitorPresenceRefresh(ch);
           }
         }
         return;

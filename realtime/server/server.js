@@ -55,7 +55,7 @@ const visitorSse = new Map();
 const visitorMsgAcks = new Map();
 /** Last message.new publish — exposed on /health for live debugging */
 let lastMessageNew = null;
-const REALTIME_BUILD = 38;
+const REALTIME_BUILD = 39;
 /** Optional PHP visitor-ack bridge (e.g. http://127.0.0.1/api/visitor-ack.php or full https URL). */
 const VISITOR_ACK_URL = String(process.env.LC_VISITOR_ACK_URL || '').trim();
 /** Browser never POSTs visitor-send. Node saves the row, then replies on the same socket. */
@@ -1105,14 +1105,10 @@ function rememberVisitorPresence(channels, data) {
   data = data || {};
   const presence = data.visitor_presence || null;
   if (!presence || typeof presence !== 'object') return;
-  const status = String(presence.status || '').toLowerCase();
-  if (!status) return;
+  if (!String(presence.status || '').toLowerCase()) return;
   const cid = parseInt(data.conversation_id, 10) || 0;
   if (cid < 1) return;
-  const body = {
-    conversation_id: cid,
-    visitor_presence: presence,
-  };
+  const body = { conversation_id: cid, visitor_presence: presence };
   const ts = Date.now();
   presenceReplayKeys(channels, body).forEach(function (key) {
     recentVisitorPresence.set(key, {
@@ -1127,6 +1123,20 @@ function rememberVisitorPresence(channels, data) {
   });
 }
 
+function liveVisitorPresenceForCid(cid) {
+  cid = parseInt(cid, 10) || 0;
+  if (cid < 1 || typeof visitorSockets === 'undefined') return null;
+  let best = null;
+  visitorSockets.forEach(function (sock) {
+    if (!sock || sock.readyState !== 1) return;
+    const claims = sock._lcClaims || {};
+    if ((parseInt(claims.conversation_id, 10) || 0) !== cid) return;
+    const payload = sock._lcLastPresencePayload;
+    if (payload && payload.visitor_presence) best = payload;
+  });
+  return best;
+}
+
 function replayVisitorPresence(ws, channel) {
   const key = String(channel || '');
   if (!ws || ws.readyState !== 1) return 0;
@@ -1138,14 +1148,56 @@ function replayVisitorPresence(ws, channel) {
   ) {
     return 0;
   }
-  const item = recentVisitorPresence.get(key);
-  if (!item || (Date.now() - (item.ts || 0)) > PRESENCE_REPLAY_TTL_MS) return 0;
+  let item = recentVisitorPresence.get(key);
+  if (!item || (Date.now() - (item.ts || 0)) > PRESENCE_REPLAY_TTL_MS) {
+    const m = /^(?:staff:)?conv:(\d+)$/.exec(key);
+    const live = m ? liveVisitorPresenceForCid(m[1]) : null;
+    if (live) {
+      item = {
+        raw: JSON.stringify({
+          type: 'event',
+          channel: key,
+          event: 'visitor.presence',
+          data: live,
+        }),
+        ts: Date.now(),
+      };
+    } else {
+      item = null;
+    }
+  }
+  if (!item) return 0;
   try {
     ws.send(item.raw);
     return 1;
   } catch (eReplay) {
     return 0;
   }
+}
+
+/** Ask the live visitor to re-emit current Active/Tab/Minimized (WS-only). */
+function nudgeVisitorPresenceRefresh(channel) {
+  const m = /^(?:staff:)?conv:(\d+)$/.exec(String(channel || ''));
+  if (!m) return 0;
+  const cid = parseInt(m[1], 10) || 0;
+  if (cid < 1) return 0;
+  const convCh = 'conv:' + cid;
+  const raw = JSON.stringify({
+    type: 'event',
+    channel: convCh,
+    event: 'presence.refresh',
+    data: { conversation_id: cid },
+  });
+  let n = 0;
+  const set = channelSubs.get(convCh);
+  if (set) {
+    set.forEach(function (client) {
+      if (!client || client.readyState !== 1) return;
+      if (String((client._lcClaims && client._lcClaims.role) || '') !== 'visitor') return;
+      try { client.send(raw); n += 1; } catch (eN) { /* ignore */ }
+    });
+  }
+  return n;
 }
 
 /* realtime/server/modules/06-server.js — part 6 of server.js */
@@ -1463,6 +1515,7 @@ function wireWebSocket(server) {
             replayMessageNew(ws, ch);
             // Supervisor/agent open chat late — catch up live Active (DB often stale).
             replayVisitorPresence(ws, ch);
+            nudgeVisitorPresenceRefresh(ch);
           }
         }
         return;
@@ -1628,7 +1681,6 @@ function wireWebSocket(server) {
         if (event !== 'visitor.presence') return;
         const claimCid = parseInt(claims.conversation_id, 10) || 0;
         const data = (msg.data && typeof msg.data === 'object') ? msg.data : {};
-        // Prefer live payload cid — token can lag after reopen / continue
         let cid = parseInt(data.conversation_id, 10) || 0;
         if (cid < 1) cid = claimCid;
         if (cid < 1) return;
@@ -1636,7 +1688,6 @@ function wireWebSocket(server) {
         const staffCh = 'staff:conv:' + cid;
         const brandId = parseInt(claims.brand_id, 10) || parseInt(data.brand_id, 10) || 0;
         const agentId = parseInt(claims.agent_id, 10) || parseInt(data.agent_id, 10) || 0;
-        // Auto-join so early presence isn't dropped pre-subscribe
         if (!(ws._lcChannels && ws._lcChannels.has(convCh))) {
           subscribe(ws, convCh);
           if (ws.readyState === 1) {
@@ -1650,21 +1701,16 @@ function wireWebSocket(server) {
         const statusNow = String((presence && presence.status) || '').toLowerCase();
         if (statusNow) {
           ws._lcLastPresenceStatus = statusNow;
+          ws._lcLastPresencePayload = { conversation_id: cid, visitor_presence: presence };
         }
-        // Live presence from browser — cancel any pending socket-gone Left.
         cancelVisitorSocketGoneLeft(String(claims.visitor_uid || ''));
-        // Fan to every staff surface that can paint the badge without waiting on poll
         const channels = [convCh, staffCh];
         if (brandId > 0) channels.push('brand:' + brandId + ':inbox');
         if (agentId > 0) channels.push('agent:' + agentId);
-        publishMany(
-          channels,
-          'visitor.presence',
-          {
-            conversation_id: cid,
-            visitor_presence: presence,
-          }
-        );
+        publishMany(channels, 'visitor.presence', {
+          conversation_id: cid,
+          visitor_presence: presence,
+        });
         return;
       }
     });

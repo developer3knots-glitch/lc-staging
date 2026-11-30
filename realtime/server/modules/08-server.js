@@ -116,7 +116,6 @@
         if (event !== 'visitor.presence') return;
         const claimCid = parseInt(claims.conversation_id, 10) || 0;
         const data = (msg.data && typeof msg.data === 'object') ? msg.data : {};
-        // Prefer live payload cid — token can lag after reopen / continue
         let cid = parseInt(data.conversation_id, 10) || 0;
         if (cid < 1) cid = claimCid;
         if (cid < 1) return;
@@ -124,7 +123,6 @@
         const staffCh = 'staff:conv:' + cid;
         const brandId = parseInt(claims.brand_id, 10) || parseInt(data.brand_id, 10) || 0;
         const agentId = parseInt(claims.agent_id, 10) || parseInt(data.agent_id, 10) || 0;
-        // Auto-join so early presence isn't dropped pre-subscribe
         if (!(ws._lcChannels && ws._lcChannels.has(convCh))) {
           subscribe(ws, convCh);
           if (ws.readyState === 1) {
@@ -138,21 +136,16 @@
         const statusNow = String((presence && presence.status) || '').toLowerCase();
         if (statusNow) {
           ws._lcLastPresenceStatus = statusNow;
+          ws._lcLastPresencePayload = { conversation_id: cid, visitor_presence: presence };
         }
-        // Live presence from browser — cancel any pending socket-gone Left.
         cancelVisitorSocketGoneLeft(String(claims.visitor_uid || ''));
-        // Fan to every staff surface that can paint the badge without waiting on poll
         const channels = [convCh, staffCh];
         if (brandId > 0) channels.push('brand:' + brandId + ':inbox');
         if (agentId > 0) channels.push('agent:' + agentId);
-        publishMany(
-          channels,
-          'visitor.presence',
-          {
-            conversation_id: cid,
-            visitor_presence: presence,
-          }
-        );
+        publishMany(channels, 'visitor.presence', {
+          conversation_id: cid,
+          visitor_presence: presence,
+        });
         return;
       }
     });

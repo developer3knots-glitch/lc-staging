@@ -62,6 +62,13 @@
             }
         }
         syncBrowserState(id, currentTab);
+        // Wipe presence clocks BEFORE conv subscribe — otherwise WS Tab/Active
+        // replay lands first, then this clear + stale DB poll paints Minimized.
+        setVisitorPresenceBadge(null, { force: true });
+        livePresenceTs = 0;
+        livePresenceSource = '';
+        lastPresenceStatusKey = '';
+        agentSawWidgetOpen = null;
         syncRealtimeConversationChannel(id);
         lastMsgId = 0;
         needsFullHistory = true;
@@ -104,11 +111,6 @@
         setText('lc-details-visitor-kind', '-');
         setVisitorKindBadge(null);
         setTransferBadge(null);
-        setVisitorPresenceBadge(null, { force: true });
-        livePresenceTs = 0;
-        livePresenceSource = '';
-        lastPresenceStatusKey = '';
-        agentSawWidgetOpen = null;
         setText('lc-details-ip', ' - ');
         setText('lc-details-country', ' - ');
         setText('lc-details-brand', ' - ');
@@ -153,8 +155,6 @@
             }
         }
         pollMessages();
-        lastPresenceStatusKey = '';
-        agentSawWidgetOpen = null;
         scheduleReceiptSyncBursts();
         updateHeaderAvatar(visitorNameEl.textContent);
         document.querySelectorAll('.lc-chat-item').forEach(function (el) {

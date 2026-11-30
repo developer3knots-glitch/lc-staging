@@ -3943,6 +3943,13 @@ var LC_WIDGET_BUILD = 311;
         } else {
             reportEngagementPresence(false, true);
         }
+        // Staff open/supervise → Node presence.refresh → re-emit live Active/Tab/Minimized
+        if (client && !client._lcPresenceRefreshBound && typeof client.on === 'function') {
+            client._lcPresenceRefreshBound = true;
+            client.on('presence.refresh', function () {
+                try { reportEngagementPresence(false, true); } catch (eRef) {}
+            });
+        }
         // Self-test + keepalive: server flushes pending message.new on visitor traffic
         try {
             if (client && typeof client.publishClientEvent === 'function') {
