@@ -33,6 +33,11 @@
             && closePaintId > 0 && closePaintId <= (ignoreClosedBelowMsgId || 0)) {
             return true;
         }
+        // Dedup by message id only. Same wording ("Admin closed the chat.") can
+        // appear again after a rejoin — text match would wipe the latest close on refresh.
+        if (closePaintId > 0) {
+            return !!document.querySelector('#lc-panel-messages [data-msg-id="' + closePaintId + '"]');
+        }
         var closeNorm = String(m.message || '').replace(/\s+/g, ' ').trim().toLowerCase();
         var existingSys = document.querySelectorAll('#lc-panel-messages .lcw-msg.lcw-system');
         for (var esi = 0; esi < existingSys.length; esi++) {

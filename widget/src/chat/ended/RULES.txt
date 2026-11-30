@@ -17,6 +17,8 @@ Product
      "Visitor closed…" line still sitting in the transcript.
    - Close line must NOT flash away: stale join/rejoin WS replay must not call
      markChatContinuedFromClosed / dropTranscriptCloseLines after soft-close.
+   - Refresh / soft-boot MUST keep the latest agent close line (same wording after
+     rejoin is a new message id — never dedupe closes by text alone).
    - Watermark floor = close message id; only a NEWER join/message may reopen.
 
 3. THANKS STAYS until

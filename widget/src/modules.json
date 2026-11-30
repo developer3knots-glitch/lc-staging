@@ -70,6 +70,7 @@
   { "file": "chat/panel/01-panel.js", "desc": "Panel (1)" },
   { "file": "chat/panel/02-panel.js", "desc": "Panel (2)" },
   { "file": "chat/panel/03-panel.js", "desc": "Panel (3)" },
+  { "file": "chat/panel/03-panel-cont.js", "desc": "Panel (3) closed soft-boot" },
   { "file": "chat/panel/04-panel.js", "desc": "Panel (4)" },
   { "file": "chat/new-chat/01-guards.js", "desc": "New chat WS legacy guards" },
   { "file": "chat/new-chat/02-transcript.js", "desc": "New chat fresh transcript" },
