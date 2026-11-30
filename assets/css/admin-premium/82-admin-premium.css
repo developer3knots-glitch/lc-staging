@@ -1,4 +1,5 @@
-/* 82-admin-premium.css part 82 */
+/* 82-admin-premium.css part 82 — phone desk only (was leaking desktop fat sidebar) */
+@media (max-width: 900px) {
     body.lc-page-chats .lc-chat-header-av {
         width: 32px !important;
         height: 32px !important;

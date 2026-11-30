@@ -183,4 +183,18 @@ body.lc-page-chats .lc-chats-pro .lc-msg.is-note .lc-msg-time,
     body.lc-page-chats .lc-unassigned-actions .lc-btn,
     body.lc-page-chats .lc-reopen-actions .lc-btn {
         width: 100%;
-@import url("./80-admin-premium-xtra.css");
+        min-width: 0;
+    }
+    body.lc-page-chats .lc-chat-more-wrap .lc-transfer-panel,
+    body.lc-page-chats .lc-email-panel {
+        position: fixed;
+        left: 0.6rem;
+        right: 0.6rem;
+        top: auto;
+        bottom: calc(0.6rem + env(safe-area-inset-bottom));
+        width: auto;
+        max-height: min(78dvh, 560px);
+        overflow: auto;
+        z-index: 120;
+    }
+}

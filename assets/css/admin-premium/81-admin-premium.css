@@ -1,54 +1,4 @@
-/* 81-admin-premium.css part 81 */
-    body.lc-page-chats .lc-chat-details {
-        width: 100% !important;
-        max-width: 100% !important;
-        padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    .lc-content {
-        padding: 0.9rem 0.8rem calc(1.25rem + env(safe-area-inset-bottom));
-    }
-
-    body.lc-page-chats .lc-content {
-        padding: 0 !important;
-    }
-
-    .lc-hero,
-    .lc-card,
-    .lc-settings-layout,
-    .lc-settings-main,
-    .lc-notify-sound-row {
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    .lc-settings-nav {
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .lc-settings-nav-link {
-        flex: 0 0 auto;
-        white-space: nowrap;
-    }
-
-    .lc-notify-sound-row select,
-    .lc-notify-sound-row .lc-notify-sound-preview {
-        width: 100%;
-    }
-
-    .lc-cmdk-card {
-        width: min(100%, calc(100vw - 1rem));
-        max-height: min(80dvh, 640px);
-    }
-
-    .lc-ip-modal-card,
-    .lc-cmdk {
-        max-width: calc(100vw - 1rem);
-    }
-}
-
+/* 81-admin-premium.css part 81 — phone-only (split mid-@media fixed) */
 .lc-sidebar-drawer-close,
 .lc-topbar-close,
 .lc-inbox-return,
@@ -59,6 +9,22 @@
 }
 
 @media (max-width: 900px) {
+    body.lc-page-chats .lc-chat-details {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    .lc-content { padding: 0.9rem 0.8rem calc(1.25rem + env(safe-area-inset-bottom)); }
+    body.lc-page-chats .lc-content { padding: 0 !important; }
+    .lc-hero, .lc-card, .lc-settings-layout, .lc-settings-main, .lc-notify-sound-row {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .lc-settings-nav { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+    .lc-settings-nav-link { flex: 0 0 auto; white-space: nowrap; }
+    .lc-notify-sound-row select, .lc-notify-sound-row .lc-notify-sound-preview { width: 100%; }
+    .lc-cmdk-card { width: min(100%, calc(100vw - 1rem)); max-height: min(80dvh, 640px); }
+    .lc-ip-modal-card, .lc-cmdk { max-width: calc(100vw - 1rem); }
     .lc-topbar {
         z-index: 60;
         min-height: 48px;
@@ -201,3 +167,4 @@
         padding: 0.35rem 0.45rem !important;
         background: #fff !important;
     }
+}
