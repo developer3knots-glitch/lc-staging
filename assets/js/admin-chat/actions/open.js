@@ -52,8 +52,12 @@
         if (lastConversations && lastConversations.length) {
             for (var ri = 0; ri < lastConversations.length; ri++) {
                 if ((parseInt(lastConversations[ri].id, 10) || 0) !== id) continue;
-                var rowAgent = parseInt(lastConversations[ri].agent_id, 10) || 0;
-                iAmChatAssignee = rowAgent > 0 && rowAgent === myAgentId && lastConversations[ri].status !== 'closed';
+                if (typeof setAgentReactCapability === 'function') {
+                    setAgentReactCapability(lastConversations[ri]);
+                } else {
+                    var rowAgent = parseInt(lastConversations[ri].agent_id, 10) || 0;
+                    iAmChatAssignee = rowAgent > 0 && rowAgent === myAgentId && lastConversations[ri].status !== 'closed';
+                }
                 break;
             }
         }

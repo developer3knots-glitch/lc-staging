@@ -28,6 +28,11 @@
         }
 
         if (c.status === 'closed') {
+            if (typeof setAgentReactCapability === 'function') {
+                setAgentReactCapability(c);
+            } else {
+                iAmChatAssignee = false;
+            }
             isSupervising = false;
             chatTransferredAway = false;
             if (superviseBar) superviseBar.hidden = true;
@@ -85,6 +90,11 @@
         }
 
         if (isUnassigned) {
+            if (typeof setAgentReactCapability === 'function') {
+                setAgentReactCapability(c);
+            } else {
+                iAmChatAssignee = false;
+            }
             isSupervising = false;
             chatTransferredAway = false;
             if (superviseBar) superviseBar.hidden = true;
@@ -100,6 +110,11 @@
         }
 
         if (isAssignedToOther) {
+            if (typeof setAgentReactCapability === 'function') {
+                setAgentReactCapability(c);
+            } else {
+                iAmChatAssignee = false;
+            }
             // Supervise Mode: The supervisor observes and writes internal notes.
             // Only the first entry may reload the inbox and restart timers.
             // Doing that on every poll flashes the composer and the side panel.
@@ -167,4 +182,10 @@
         if (transferWrap) transferWrap.style.display = transfer ? 'block' : 'none';
         if (!transfer) closeTransferPanel();
         if (leavingSupervise) resetPollTimers();
+        // Enable message reactions for the assigned agent (open/reopen/WS paths).
+        if (typeof setAgentReactCapability === 'function') {
+            setAgentReactCapability(c);
+        } else {
+            iAmChatAssignee = assignedId > 0 && assignedId === myAgentId && c.status !== 'closed';
+        }
     }

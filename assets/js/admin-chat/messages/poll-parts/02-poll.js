@@ -55,7 +55,11 @@
                     updateChatReference(c.reference);
                 }
                 setVisitorMeta(formatVisitorMeta(c), true);
-                iAmChatAssignee = (parseInt(c.agent_id, 10) || 0) === myAgentId && c.status !== 'closed';
+                if (typeof setAgentReactCapability === 'function') {
+                    setAgentReactCapability(c);
+                } else {
+                    iAmChatAssignee = (parseInt(c.agent_id, 10) || 0) === myAgentId && c.status !== 'closed';
+                }
                 updateChatActions(c, data.can_compose);
                 loadChatTags(selectedId);
 

@@ -136,7 +136,7 @@ body.lc-traffic-meta-open .lc-traffic-meta-backdrop {
 }
 
 .lc-react-add {
-    opacity: 0;
+    opacity: 0.7;
     width: 28px;
     height: 28px;
     padding: 0;

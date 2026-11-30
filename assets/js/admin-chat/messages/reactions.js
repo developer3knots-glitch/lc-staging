@@ -72,6 +72,29 @@
         host.outerHTML = html;
     }
 
+    /** Re-bind +/− react UI after assign/reopen (poll is WS-only after first load). */
+    function refreshVisitorReactionBars() {
+        if (!messagesEl) return;
+        messagesEl.querySelectorAll('.lc-msg.visitor[data-id]:not([data-history])').forEach(function (el) {
+            paintAgentReactions(el, readAgentReactionRows(el));
+        });
+    }
+
+    function setAgentReactCapability(c) {
+        var assignedId = parseInt(c && c.agent_id, 10) || 0;
+        var status = String((c && c.status) || '').toLowerCase();
+        var next = assignedId > 0 && assignedId === myAgentId
+            && status !== 'closed'
+            && (status === 'active' || status === 'waiting');
+        if (next === iAmChatAssignee) {
+            if (next) refreshVisitorReactionBars();
+            return next;
+        }
+        iAmChatAssignee = next;
+        refreshVisitorReactionBars();
+        return next;
+    }
+
     function applyReactionSnapshot(rows) {
         if (!messagesEl || !rows) return;
         var byId = {};
@@ -105,7 +128,9 @@
     }
 
     function sendMessageReaction(msgEl, emoji) {
-        if (!iAmChatAssignee || !msgEl || !msgEl.classList.contains('visitor') || !selectedId || !window.LCEmoji || !window.LCEmoji.has(emoji)) return;
+        if (!iAmChatAssignee || !msgEl || !msgEl.classList.contains('visitor') || !selectedId) return;
+        emoji = String(emoji || '');
+        if (!emojiAllowed(emoji)) return;
         var messageId = parseInt(msgEl.getAttribute('data-id'), 10) || 0;
         if (messageId < 1) return;
         var convId = selectedId;
