@@ -5622,9 +5622,14 @@ var LC_WIDGET_BUILD = 311;
         if (window.LCTime) window.LCTime.scan(box);
         // Live bubble is enough to close. History batches pass suppressAgentState
         // and still close from the status=closed payload at the end of the load.
-        if (!options.suppressAgentState && m.sender_type === 'system' && isAgentCloseSystemMessage(m.message || '')) {
+        if (!options.suppressAgentState && m.sender_type === 'system') {
             var liveCloseId = parseInt(m.id, 10) || 0;
-            if (!(liveCloseId > 0 && liveCloseId <= (ignoreClosedBelowMsgId || 0))) {
+            var closeFresh = !(liveCloseId > 0 && liveCloseId <= (ignoreClosedBelowMsgId || 0));
+            if (closeFresh && isVisitorCloseSystemMessage(m.message || '')
+                && !/chat closed by agent/i.test(String(m.message || ''))) {
+                // Visitor X-close → Thanks (never soft compose).
+                showEndedState('visitor');
+            } else if (closeFresh && isAgentCloseSystemMessage(m.message || '')) {
                 showEndedState(isVisitorSelfCloseReason(m.closed_by) ? 'visitor' : 'agent');
             }
         }
@@ -6831,13 +6836,15 @@ var LC_WIDGET_BUILD = 311;
             if (msg && isAdminOnlySystemMessage(msg)) {
                 return;
             }
-            // Thanks screen: still allow agent reopen/rejoin/message over WS.
+            // Thanks screen: visitor close reinforces; only FRESH agent/join unlocks.
             if (isVisitorEndedScreen()) {
                 if (isVisitorCloseLine) {
                     showEndedState('visitor');
                     return;
                 }
-                if (isAgent || isJoinOrReopen) {
+                if ((isAgent || isJoinOrReopen)
+                    && !(alreadyPainted && isJoinOrReopen)
+                    && !(mid > 0 && mid <= (ignoreClosedBelowMsgId || 0))) {
                     unlockThanksForAgentReopen({
                         status: 'active',
                         agent: (msg && msg.agent_name)
@@ -7128,7 +7135,11 @@ var LC_WIDGET_BUILD = 311;
             var agentReopened = typeof agentPayloadMeansReopen === 'function'
                 ? agentPayloadMeansReopen(payload)
                 : (payload.reopened_by === 'agent' || payload.reopened_by === 'assign' || !!payload.proactive);
-            // Thanks until Resume/New chat — OR agent reopen/rejoin over WS.
+            if (agentReopened && typeof agentReopenFrameIsFresh === 'function'
+                && !agentReopenFrameIsFresh(payload)) {
+                agentReopened = false;
+            }
+            // Thanks until Resume/New chat — OR fresh explicit agent reopen over WS.
             if (visitorSelfEnded && !visitorReopened && !agentReopened) {
                 showEndedState('visitor');
                 return;
@@ -8388,7 +8399,7 @@ var LC_WIDGET_BUILD = 311;
  * chat/agent-reopen/01-unlock.js — Leave Thanks when agent reopens over WS
  *
  * Product: visitor Thanks stays until Resume / New chat OR agent rejoin/message.
- * No polling — unlock only from live WS frames.
+ * No polling — unlock only from live WS frames AFTER the visitor close.
  */
     function isAgentReopenMessage(msg) {
         if (!msg) return false;
@@ -8401,14 +8412,21 @@ var LC_WIDGET_BUILD = 311;
 
     function agentPayloadMeansReopen(payload) {
         if (!payload) return false;
+        // Bare status=active + agent_id is NOT reopen — that races visitor close
+        // (assignee still set while Thanks is showing) and steals the ended screen.
         var by = String(payload.reopened_by || '').toLowerCase();
         if (by === 'agent' || by === 'assign') return true;
         if (payload.proactive) return true;
-        if (String(payload.status || '') === 'active'
-            && (parseInt(payload.agent_id, 10) || 0) > 0) {
-            return true;
-        }
         return isAgentReopenMessage(payload.message);
+    }
+
+    function agentReopenFrameIsFresh(data) {
+        var mid = parseInt(data && (data.message_id || (data.message && data.message.id)), 10) || 0;
+        // Replay / older join must not leave Thanks.
+        if (mid > 0 && mid <= (ignoreClosedBelowMsgId || 0)) return false;
+        // Status-only during visitor-close grace → keep Thanks.
+        if (mid < 1 && Date.now() < (visitorCloseGraceUntil || 0)) return false;
+        return true;
     }
 
     /** Unlock Thanks for agent reopen; returns true if unlocked (or already open). */
@@ -8418,6 +8436,7 @@ var LC_WIDGET_BUILD = 311;
         if (typeof isFreshNewChatSession === 'function' && isFreshNewChatSession()) {
             return false;
         }
+        if (!agentReopenFrameIsFresh(data)) return false;
         markChatContinuedFromClosed(data || { status: 'active' }, {
             fromAgentReopen: true,
             fromVisitorAction: false
@@ -8610,9 +8629,10 @@ var LC_WIDGET_BUILD = 311;
         var closingId = parseInt(conversationId, 10) || 0;
         var closeEpoch = visitorCloseEpoch;
 
-        // Optimistic: show Resume / Email / New chat immediately so close never
-        // looks broken while the API runs (and never soft-close compose).
+        // Optimistic Thanks — visitor close must never land on soft compose.
+        // Bind: ended/RULES.txt — reinforce again on API + WS close frames.
         lastClosedBy = 'visitor';
+        chatClosed = true;
         showEndedState('visitor');
 
 /* widget/src/chat/panel/02-panel.js — part 2 of panel.js */

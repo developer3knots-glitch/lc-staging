@@ -180,7 +180,8 @@
         var closingId = parseInt(conversationId, 10) || 0;
         var closeEpoch = visitorCloseEpoch;
 
-        // Optimistic: show Resume / Email / New chat immediately so close never
-        // looks broken while the API runs (and never soft-close compose).
+        // Optimistic Thanks — visitor close must never land on soft compose.
+        // Bind: ended/RULES.txt — reinforce again on API + WS close frames.
         lastClosedBy = 'visitor';
+        chatClosed = true;
         showEndedState('visitor');

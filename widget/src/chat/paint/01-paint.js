@@ -172,9 +172,14 @@
         if (window.LCTime) window.LCTime.scan(box);
         // Live bubble is enough to close. History batches pass suppressAgentState
         // and still close from the status=closed payload at the end of the load.
-        if (!options.suppressAgentState && m.sender_type === 'system' && isAgentCloseSystemMessage(m.message || '')) {
+        if (!options.suppressAgentState && m.sender_type === 'system') {
             var liveCloseId = parseInt(m.id, 10) || 0;
-            if (!(liveCloseId > 0 && liveCloseId <= (ignoreClosedBelowMsgId || 0))) {
+            var closeFresh = !(liveCloseId > 0 && liveCloseId <= (ignoreClosedBelowMsgId || 0));
+            if (closeFresh && isVisitorCloseSystemMessage(m.message || '')
+                && !/chat closed by agent/i.test(String(m.message || ''))) {
+                // Visitor X-close → Thanks (never soft compose).
+                showEndedState('visitor');
+            } else if (closeFresh && isAgentCloseSystemMessage(m.message || '')) {
                 showEndedState(isVisitorSelfCloseReason(m.closed_by) ? 'visitor' : 'agent');
             }
         }

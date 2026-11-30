@@ -49,13 +49,15 @@
             if (msg && isAdminOnlySystemMessage(msg)) {
                 return;
             }
-            // Thanks screen: still allow agent reopen/rejoin/message over WS.
+            // Thanks screen: visitor close reinforces; only FRESH agent/join unlocks.
             if (isVisitorEndedScreen()) {
                 if (isVisitorCloseLine) {
                     showEndedState('visitor');
                     return;
                 }
-                if (isAgent || isJoinOrReopen) {
+                if ((isAgent || isJoinOrReopen)
+                    && !(alreadyPainted && isJoinOrReopen)
+                    && !(mid > 0 && mid <= (ignoreClosedBelowMsgId || 0))) {
                     unlockThanksForAgentReopen({
                         status: 'active',
                         agent: (msg && msg.agent_name)

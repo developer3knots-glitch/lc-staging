@@ -5,14 +5,19 @@ WHEN
 - Agent assigns / rejoins / sends a message on that conversation.
 
 MUST
-- Leave Thanks immediately on WS message.new or conversation.updated.
+- Leave Thanks only on explicit agent reopen: reopened_by agent/assign,
+  proactive, or a NEW agent/join/rejoin message AFTER the visitor close.
 - Paint join line + agent messages; show prior history (not a fresh new-chat).
 - No polling / no HTTP reopen watch.
 
 MUST NOT
+- Unlock from bare status=active + agent_id (races visitor Thanks).
 - Unlock from presence-only / admin-only system lines.
+- Unlock on replayed join (msg id ≤ ignoreClosedBelowMsgId).
+- Unlock status-only frames during visitorCloseGraceUntil.
 - Unlock a fresh Start-a-new-chat session (isFreshNewChatSession).
 - Require the visitor to press Resume for agent-driven reopen.
+- Steal Thanks away from a visitor who just closed.
 
 FILES
 - 01-unlock.js — agentPayloadMeansReopen + unlockThanksForAgentReopen

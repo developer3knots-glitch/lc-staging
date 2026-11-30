@@ -1,0 +1,37 @@
+chat/ended — Thanks screen / soft-close rules
+=============================================
+
+Product
+-------
+1. VISITOR CLOSE (X → confirm → Close the chat)
+   - MUST show Thanks screen immediately (optimistic + on API/WS confirm).
+   - Compose / head / transcript hidden; Resume / Email / Start new visible.
+   - Line "Visitor closed the live chat." is for agent + history — visitor sees Thanks, not soft compose.
+
+2. AGENT / INACTIVITY CLOSE
+   - Soft-close: transcript + compose stay (visitor can type to requeue).
+
+3. THANKS STAYS until
+   - Visitor presses Resume or Start a new chat, OR
+   - Agent explicitly rejoins / sends a NEW message after this close
+     (see chat/agent-reopen/RULES.txt).
+
+MUST NOT
+--------
+- Leave Thanks because conversation.updated still says status=active + agent_id
+  (assignee race after visitor close).
+- Leave Thanks on replayed join/reopen frames (msg id ≤ close watermark).
+- Show soft-close compose for visitor self-close.
+
+Bind points
+-----------
+- panel endChat → showEndedState('visitor') optimistic
+- visitor-close.php response → showEndedState('visitor')
+- message.new visitor close line → showEndedState('visitor')
+- chat.closed closed_by=visitor → showEndedState('visitor')
+- paint visitor close system line → showEndedState('visitor')
+
+Files
+-----
+- 01-ended.js — showEndedState / detectClosedBy
+- 02-ended.js — markChatContinuedFromClosed / soft agent path

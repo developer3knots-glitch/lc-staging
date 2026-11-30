@@ -1,7 +1,11 @@
             var agentReopened = typeof agentPayloadMeansReopen === 'function'
                 ? agentPayloadMeansReopen(payload)
                 : (payload.reopened_by === 'agent' || payload.reopened_by === 'assign' || !!payload.proactive);
-            // Thanks until Resume/New chat — OR agent reopen/rejoin over WS.
+            if (agentReopened && typeof agentReopenFrameIsFresh === 'function'
+                && !agentReopenFrameIsFresh(payload)) {
+                agentReopened = false;
+            }
+            // Thanks until Resume/New chat — OR fresh explicit agent reopen over WS.
             if (visitorSelfEnded && !visitorReopened && !agentReopened) {
                 showEndedState('visitor');
                 return;
