@@ -133,6 +133,8 @@
             if (!(payload && payload.status === 'closed' && pUid && myUid && pUid === myUid)) {
                 return;
             }
+            // Start-a-new-chat: never re-adopt the closed ticket cid (Thanks blink + history).
+            if (forceNewChat) return;
             var pCid = parseInt(payload.conversation_id, 10) || 0;
             if (pCid > 0) {
                 conversationId = pCid;

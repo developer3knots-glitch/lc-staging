@@ -39,6 +39,13 @@
             updateWidgetReference(data.reference);
         }
         if (chatClosed) {
+            // Start-a-new-chat must never land back on Thanks with prior history.
+            if (options.freshNewChat || forceNewChat) {
+                if (typeof rejectClosedBootForFreshNewChat === 'function') {
+                    rejectClosedBootForFreshNewChat();
+                }
+                return;
+            }
             if (!options.keepMessages) {
                 lastMsgId = 0;
                 lastDateLabel = '';

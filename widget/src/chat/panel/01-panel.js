@@ -92,7 +92,8 @@
         var hasChat = (parseInt(conversationId, 10) || 0) > 0
             || (parseInt(pendingResumeConvId, 10) || 0) > 0
             || (parseInt(getStoredConversationId(), 10) || 0) > 0;
-        if (!hasChat && !isIdleLandingVisible()) {
+        // Fresh new-chat composer is intentional — do not replace with idle.
+        if (!hasChat && !isIdleLandingVisible() && !forceNewChat) {
             var pre = document.getElementById('lc-panel-prechat');
             var preVisible = !!(pre && pre.style.display !== 'none' && !pre.hidden);
             if (!preVisible) {

@@ -11,6 +11,8 @@
         if (isFreshNewChatSession()) return true;
         var myCid = parseInt(conversationId, 10) || 0;
         var payloadCid = parseInt(payload && payload.conversation_id, 10) || 0;
+        // Any frame for a different cid is prior-ticket noise during force-new.
+        if (myCid > 0 && payloadCid > 0 && payloadCid !== myCid) return true;
         var msg = payload && payload.message;
         var text = String((msg && msg.message) || (payload && payload.message) || '');
         if (msg && msg.sender_type === 'system' && typeof isTranscriptCloseSystemMessage === 'function'
@@ -25,5 +27,8 @@
     }
 
     function shouldBlockLegacyHistoryLoad() {
-        return isFreshNewChatSession();
+        return !!forceNewChat && (
+            isFreshNewChatSession()
+            || !!(typeof pendingHistoryWipe !== 'undefined' && pendingHistoryWipe)
+        );
     }

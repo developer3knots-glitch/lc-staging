@@ -44,6 +44,10 @@
         stopVisitorReopenWatch();
         visitorCloseEpoch += 1;
         forceNewChat = true;
+        // Raise close floor so late prior-ticket close/join cannot re-lock Thanks.
+        ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, lastMsgId || 0);
+        ignoreClosedStatusUntil = Date.now() + 20000;
+        visitorCloseGraceUntil = 0;
         hideEndedState();
         hideEmojiPicker();
         if (typeof hideCloseConfirm === 'function') hideCloseConfirm();
@@ -72,6 +76,7 @@
         leaveCloseSent = false;
         lastClosedBy = '';
         chatInitInFlight = false;
+        proactiveInviteInFlight = false;
         fullHistoryMode = false;
         ticketResumeAwaitingAgent = false;
         pendingHistoryWipe = false;
@@ -84,6 +89,7 @@
         persistConversationId(null);
         persistChatToken('');
         try { chatStore().removeItem(LAST_MSG_KEY); } catch (eClear) {}
+        try { hideIdleIntro(); } catch (eIdle) {}
     }
 
     function startNewChat() {

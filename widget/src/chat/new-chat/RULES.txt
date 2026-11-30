@@ -28,3 +28,8 @@ Engineering
 - WebSocket-first for live frames; do not add inbox/message polling
 - forceNewChat + no conversationId = block legacy close/history frames
 - Zero tolerance: no new server-load loops for this feature
+- beginChatFromIdle must NOT clear forceNewChat then resume sessionStorage /
+  closed-or-unassigned tickets (that reloads prior history + Thanks blink)
+- showIdleIntro / forceOpenChatPopup must not steal a fresh composer
+- showEndedState must no-op while forceNewChat (no Thanks flash)
+- Helpers: 04-from-idle.js (beginFreshChatFromIdle / rejectClosedBootForFreshNewChat)

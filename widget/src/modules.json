@@ -74,6 +74,7 @@
   { "file": "chat/new-chat/01-guards.js", "desc": "New chat WS legacy guards" },
   { "file": "chat/new-chat/02-transcript.js", "desc": "New chat fresh transcript" },
   { "file": "chat/new-chat/03-start.js", "desc": "Start new chat / fresh composer" },
+  { "file": "chat/new-chat/04-from-idle.js", "desc": "Idle Let's chat → blank new session" },
   { "file": "chat/settings.js", "desc": "Settings" },
   { "file": "chat/tab-sync.js", "desc": "Multi-tab / same-origin sync" },
   { "file": "chat/routing/01-routing.js", "desc": "Routing (1)" },

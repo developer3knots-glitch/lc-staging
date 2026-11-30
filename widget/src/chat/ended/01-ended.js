@@ -92,7 +92,7 @@
         hideChatLoading();
         // Start a new chat is a blank composer until the first message.
         // A late close from the previous ticket must not restore Thanks.
-        if (forceNewChat && (parseInt(conversationId, 10) || 0) < 1) {
+        if (forceNewChat) {
             return;
         }
         // Resume is already on the closed transcript. Don't snap back to Thanks.

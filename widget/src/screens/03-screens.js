@@ -58,6 +58,10 @@
     }
 
     function showIdleIntro() {
+        // Never steal a fresh "Start a new chat" composer back to Let's chat.
+        if (forceNewChat && !(parseInt(conversationId, 10) > 0)) {
+            return;
+        }
         if (bootHoldForChat || chatInitInFlight || chatHistoryLoading || pendingResumeConvId || (parseInt(getStoredConversationId(), 10) || 0) || (parseInt(serverLiveConversationId, 10) || 0)) {
             return;
         }
@@ -136,14 +140,18 @@
             chatClosed = false;
             lastClosedBy = '';
         }
-        forceNewChat = false;
         var liveStatusNow = String(serverLiveConversationStatus || '').toLowerCase();
         var liveAlreadyOpen = liveStatusNow === 'active' || liveStatusNow === 'waiting';
-        var liveId = (!forceNewChat || liveAlreadyOpen)
-            ? (serverLiveConversationId || pendingResumeConvId || getStoredConversationId() || 0)
+        var liveId = liveAlreadyOpen
+            ? (parseInt(serverLiveConversationId, 10) || 0)
             : 0;
-        liveId = parseInt(liveId, 10) || 0;
+        // Start-a-new-chat / fresh composer: never resume the prior ticket (history leak).
+        // sessionStorage alone must not reopen a closed/unassigned thread as "new".
+        if (forceNewChat) {
+            liveId = 0;
+        }
         if (liveId > 0) {
+            forceNewChat = false;
             hideIdleIntro();
             showChatView();
             setComposeEnabled(true);
@@ -151,6 +159,12 @@
             initChat({ resumeConversationId: liveId });
             return;
         }
+        // Blank new session — welcome preview only, no prior close/history.
+        if (typeof beginFreshChatFromIdle === 'function') {
+            beginFreshChatFromIdle();
+            return;
+        }
+        forceNewChat = true;
         hideIdleIntro();
         showChatView();
         var box = document.getElementById('lc-panel-messages');
@@ -158,17 +172,7 @@
         lastDateLabel = '';
         showIdleWelcomePreview();
         setComposeEnabled(true);
-        var input = document.getElementById('lc-input');
-        if (input) {
-            input.disabled = false;
-            input.placeholder = 'Write a message...';
-            setTimeout(function () { input.focus(); }, 40);
-        }
-        var sendBtn = document.getElementById('lc-send');
-        if (sendBtn) sendBtn.disabled = false;
         updateStatus(agentsOnline > 0 ? 'Team online' : 'Send a message to start', agentsOnline > 0);
-        var headRole = document.getElementById('lc-panel-agent-role');
-        if (headRole) headRole.hidden = true;
     }
 
     function updatePrechatStatus(count) {

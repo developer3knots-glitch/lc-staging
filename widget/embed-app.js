@@ -2768,6 +2768,10 @@ var LC_WIDGET_BUILD = 311;
     }
 
     function showIdleIntro() {
+        // Never steal a fresh "Start a new chat" composer back to Let's chat.
+        if (forceNewChat && !(parseInt(conversationId, 10) > 0)) {
+            return;
+        }
         if (bootHoldForChat || chatInitInFlight || chatHistoryLoading || pendingResumeConvId || (parseInt(getStoredConversationId(), 10) || 0) || (parseInt(serverLiveConversationId, 10) || 0)) {
             return;
         }
@@ -2846,14 +2850,18 @@ var LC_WIDGET_BUILD = 311;
             chatClosed = false;
             lastClosedBy = '';
         }
-        forceNewChat = false;
         var liveStatusNow = String(serverLiveConversationStatus || '').toLowerCase();
         var liveAlreadyOpen = liveStatusNow === 'active' || liveStatusNow === 'waiting';
-        var liveId = (!forceNewChat || liveAlreadyOpen)
-            ? (serverLiveConversationId || pendingResumeConvId || getStoredConversationId() || 0)
+        var liveId = liveAlreadyOpen
+            ? (parseInt(serverLiveConversationId, 10) || 0)
             : 0;
-        liveId = parseInt(liveId, 10) || 0;
+        // Start-a-new-chat / fresh composer: never resume the prior ticket (history leak).
+        // sessionStorage alone must not reopen a closed/unassigned thread as "new".
+        if (forceNewChat) {
+            liveId = 0;
+        }
         if (liveId > 0) {
+            forceNewChat = false;
             hideIdleIntro();
             showChatView();
             setComposeEnabled(true);
@@ -2861,6 +2869,12 @@ var LC_WIDGET_BUILD = 311;
             initChat({ resumeConversationId: liveId });
             return;
         }
+        // Blank new session — welcome preview only, no prior close/history.
+        if (typeof beginFreshChatFromIdle === 'function') {
+            beginFreshChatFromIdle();
+            return;
+        }
+        forceNewChat = true;
         hideIdleIntro();
         showChatView();
         var box = document.getElementById('lc-panel-messages');
@@ -2868,17 +2882,7 @@ var LC_WIDGET_BUILD = 311;
         lastDateLabel = '';
         showIdleWelcomePreview();
         setComposeEnabled(true);
-        var input = document.getElementById('lc-input');
-        if (input) {
-            input.disabled = false;
-            input.placeholder = 'Write a message...';
-            setTimeout(function () { input.focus(); }, 40);
-        }
-        var sendBtn = document.getElementById('lc-send');
-        if (sendBtn) sendBtn.disabled = false;
         updateStatus(agentsOnline > 0 ? 'Team online' : 'Send a message to start', agentsOnline > 0);
-        var headRole = document.getElementById('lc-panel-agent-role');
-        if (headRole) headRole.hidden = true;
     }
 
     function updatePrechatStatus(count) {
@@ -7078,6 +7082,8 @@ var LC_WIDGET_BUILD = 311;
             if (!(payload && payload.status === 'closed' && pUid && myUid && pUid === myUid)) {
                 return;
             }
+            // Start-a-new-chat: never re-adopt the closed ticket cid (Thanks blink + history).
+            if (forceNewChat) return;
             var pCid = parseInt(payload.conversation_id, 10) || 0;
             if (pCid > 0) {
                 conversationId = pCid;
@@ -8148,7 +8154,7 @@ var LC_WIDGET_BUILD = 311;
         hideChatLoading();
         // Start a new chat is a blank composer until the first message.
         // A late close from the previous ticket must not restore Thanks.
-        if (forceNewChat && (parseInt(conversationId, 10) || 0) < 1) {
+        if (forceNewChat) {
             return;
         }
         // Resume is already on the closed transcript. Don't snap back to Thanks.
@@ -8541,7 +8547,8 @@ var LC_WIDGET_BUILD = 311;
         var hasChat = (parseInt(conversationId, 10) || 0) > 0
             || (parseInt(pendingResumeConvId, 10) || 0) > 0
             || (parseInt(getStoredConversationId(), 10) || 0) > 0;
-        if (!hasChat && !isIdleLandingVisible()) {
+        // Fresh new-chat composer is intentional — do not replace with idle.
+        if (!hasChat && !isIdleLandingVisible() && !forceNewChat) {
             var pre = document.getElementById('lc-panel-prechat');
             var preVisible = !!(pre && pre.style.display !== 'none' && !pre.hidden);
             if (!preVisible) {
@@ -8714,6 +8721,13 @@ var LC_WIDGET_BUILD = 311;
             updateWidgetReference(data.reference);
         }
         if (chatClosed) {
+            // Start-a-new-chat must never land back on Thanks with prior history.
+            if (options.freshNewChat || forceNewChat) {
+                if (typeof rejectClosedBootForFreshNewChat === 'function') {
+                    rejectClosedBootForFreshNewChat();
+                }
+                return;
+            }
             if (!options.keepMessages) {
                 lastMsgId = 0;
                 lastDateLabel = '';
@@ -8943,6 +8957,8 @@ var LC_WIDGET_BUILD = 311;
         if (isFreshNewChatSession()) return true;
         var myCid = parseInt(conversationId, 10) || 0;
         var payloadCid = parseInt(payload && payload.conversation_id, 10) || 0;
+        // Any frame for a different cid is prior-ticket noise during force-new.
+        if (myCid > 0 && payloadCid > 0 && payloadCid !== myCid) return true;
         var msg = payload && payload.message;
         var text = String((msg && msg.message) || (payload && payload.message) || '');
         if (msg && msg.sender_type === 'system' && typeof isTranscriptCloseSystemMessage === 'function'
@@ -8957,7 +8973,10 @@ var LC_WIDGET_BUILD = 311;
     }
 
     function shouldBlockLegacyHistoryLoad() {
-        return isFreshNewChatSession();
+        return !!forceNewChat && (
+            isFreshNewChatSession()
+            || !!(typeof pendingHistoryWipe !== 'undefined' && pendingHistoryWipe)
+        );
     }
 
 /**
@@ -9040,6 +9059,10 @@ var LC_WIDGET_BUILD = 311;
         stopVisitorReopenWatch();
         visitorCloseEpoch += 1;
         forceNewChat = true;
+        // Raise close floor so late prior-ticket close/join cannot re-lock Thanks.
+        ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, lastMsgId || 0);
+        ignoreClosedStatusUntil = Date.now() + 20000;
+        visitorCloseGraceUntil = 0;
         hideEndedState();
         hideEmojiPicker();
         if (typeof hideCloseConfirm === 'function') hideCloseConfirm();
@@ -9068,6 +9091,7 @@ var LC_WIDGET_BUILD = 311;
         leaveCloseSent = false;
         lastClosedBy = '';
         chatInitInFlight = false;
+        proactiveInviteInFlight = false;
         fullHistoryMode = false;
         ticketResumeAwaitingAgent = false;
         pendingHistoryWipe = false;
@@ -9080,6 +9104,7 @@ var LC_WIDGET_BUILD = 311;
         persistConversationId(null);
         persistChatToken('');
         try { chatStore().removeItem(LAST_MSG_KEY); } catch (eClear) {}
+        try { hideIdleIntro(); } catch (eIdle) {}
     }
 
     function startNewChat() {
@@ -9120,6 +9145,40 @@ var LC_WIDGET_BUILD = 311;
         document.getElementById('lc-panel-toolbar').style.display = 'none';
         setComposeEnabled(false);
         beginNewConversationFlow({ forceNew: true });
+    }
+
+/**
+ * chat/new-chat/04-from-idle.js — Let's chat → blank new session (no history)
+ */
+    /** Idle / Let's chat when there is no live active|waiting ticket to resume. */
+    function beginFreshChatFromIdle() {
+        forceNewChat = true;
+        pendingResumeConvId = null;
+        serverLiveConversationId = 0;
+        serverLiveConversationStatus = '';
+        persistConversationId(null);
+        persistChatToken('');
+        hideIdleIntro();
+        showFreshComposer();
+    }
+
+    /**
+     * widget-init returned a closed ticket during Start-a-new-chat — stay on
+     * blank composer; never flash Thanks with prior history.
+     */
+    function rejectClosedBootForFreshNewChat() {
+        forceNewChat = true;
+        conversationId = null;
+        chatToken = '';
+        chatClosed = false;
+        lastClosedBy = '';
+        persistConversationId(null);
+        persistChatToken('');
+        hideChatLoading();
+        try { showFreshComposer(); } catch (eFreshClosed) {
+            paintFreshNewChatTranscript();
+            showChatView();
+        }
     }
 
 /**
