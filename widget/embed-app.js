@@ -6827,9 +6827,13 @@ var LC_WIDGET_BUILD = 311;
                 isAgentJoinMessage(msg)
                 || /reopened this chat/i.test(msgText)
             ));
-            // Agent + join/reopen system lines may retarget cid after soft-close / resume.
-            var adoptLive = isAgent || isJoinOrReopen || isCloseLine;
-            if (payloadCid > 0 && (myCidNow < 1 || (adoptLive && payloadCid !== myCidNow))) {
+            // Hard isolate threads: never paint/adopt another conversation's frames.
+            // (force_new left an old Unassigned ticket live — agent join/hi was
+            // stealing the new chat cid and flooding the visitor transcript.)
+            if (payloadCid > 0 && myCidNow > 0 && payloadCid !== myCidNow) {
+                return;
+            }
+            if (payloadCid > 0 && myCidNow < 1 && !forceNewChat) {
                 conversationId = payloadCid;
                 try { persistConversationId(payloadCid); } catch (eP) {}
                 try { ensureVisitorConvChannel(); } catch (eSub2) {}
@@ -7076,15 +7080,18 @@ var LC_WIDGET_BUILD = 311;
             return;
         }
         if (!sameConversation(payload && payload.conversation_id)) {
+            var pCid = parseInt(payload && payload.conversation_id, 10) || 0;
+            var myCidLive = parseInt(conversationId, 10) || 0;
+            // Live/new thread: never adopt another ticket (Unassigned dupe / history steal).
+            if (forceNewChat || myCidLive > 0) {
+                return;
+            }
             // Allow close frames that carry visitor_uid even if cid briefly drifted.
             var pUid = payload && payload.visitor_uid ? String(payload.visitor_uid) : '';
             var myUid = visitorUid ? String(visitorUid) : '';
             if (!(payload && payload.status === 'closed' && pUid && myUid && pUid === myUid)) {
                 return;
             }
-            // Start-a-new-chat: never re-adopt the closed ticket cid (Thanks blink + history).
-            if (forceNewChat) return;
-            var pCid = parseInt(payload.conversation_id, 10) || 0;
             if (pCid > 0) {
                 conversationId = pCid;
                 try { persistConversationId(pCid); } catch (eCidClose) {}
@@ -8802,10 +8809,18 @@ var LC_WIDGET_BUILD = 311;
             if (!options.keepMessages) {
                 try { paintFreshNewChatTranscript(); } catch (eFresh) { wipeNewChatTranscript(); }
             } else {
-                try { dropTranscriptCloseLines({ onlyStale: false }); } catch (eDropFresh) {}
+                // Keep optimistic visitor hi; strip leaked agent/join/close rows.
+                try { keepOnlyVisitorBubblesForFreshNewChat(); } catch (eKeep) {
+                    try { dropTranscriptCloseLines({ onlyStale: false }); } catch (eDropFresh) {}
+                }
             }
             pendingHistoryWipe = false;
             fullHistoryMode = false;
+            try { applyFreshNewChatConnecting(data); } catch (eConn) {
+                updateHeaderAgent(null);
+                setWaitingState(true, { soft: false });
+                updateStatus('Connecting to live agent...', agentsOnline > 0);
+            }
         } else if (bootMsgs.length) {
             bootMsgs.forEach(function (m) {
                 try {
@@ -8997,6 +9012,19 @@ var LC_WIDGET_BUILD = 311;
         } catch (eClr) {}
     }
 
+    /** Keep only visitor bubbles (optimistic first hi) — strip leaked agent/join rows. */
+    function keepOnlyVisitorBubblesForFreshNewChat() {
+        var box = document.getElementById('lc-panel-messages');
+        if (!box) return;
+        var nodes = box.querySelectorAll('.lcw-msg-wrap, .lcw-join-event, .lcw-msg.lcw-system');
+        for (var i = nodes.length - 1; i >= 0; i--) {
+            var n = nodes[i];
+            if (n.classList && n.classList.contains('lcw-visitor-wrap')) continue;
+            if (n.classList && n.classList.contains('lcw-visitor')) continue;
+            if (n.parentNode) n.parentNode.removeChild(n);
+        }
+    }
+
     /**
      * Fresh new-chat paint: empty OR brand welcome only — never prior close history.
      */
@@ -9011,6 +9039,17 @@ var LC_WIDGET_BUILD = 311;
         if (welcome && typeof showIdleWelcomePreview === 'function') {
             showIdleWelcomePreview();
         }
+    }
+
+    /** After first hi on new chat — Connecting chrome, no prior ticket noise. */
+    function applyFreshNewChatConnecting(data) {
+        keepOnlyVisitorBubblesForFreshNewChat();
+        updateHeaderAgent(null);
+        currentAgent = { name: '', avatar: null };
+        setWaitingState(true, { soft: false });
+        var online = data && (parseInt(data.agents_online, 10) || 0) > 0;
+        if (!online) online = (parseInt(agentsOnline, 10) || 0) > 0;
+        updateStatus('Connecting to live agent...', online);
     }
 
 /**

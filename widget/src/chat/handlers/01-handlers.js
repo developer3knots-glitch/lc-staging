@@ -36,9 +36,13 @@
                 isAgentJoinMessage(msg)
                 || /reopened this chat/i.test(msgText)
             ));
-            // Agent + join/reopen system lines may retarget cid after soft-close / resume.
-            var adoptLive = isAgent || isJoinOrReopen || isCloseLine;
-            if (payloadCid > 0 && (myCidNow < 1 || (adoptLive && payloadCid !== myCidNow))) {
+            // Hard isolate threads: never paint/adopt another conversation's frames.
+            // (force_new left an old Unassigned ticket live — agent join/hi was
+            // stealing the new chat cid and flooding the visitor transcript.)
+            if (payloadCid > 0 && myCidNow > 0 && payloadCid !== myCidNow) {
+                return;
+            }
+            if (payloadCid > 0 && myCidNow < 1 && !forceNewChat) {
                 conversationId = payloadCid;
                 try { persistConversationId(payloadCid); } catch (eP) {}
                 try { ensureVisitorConvChannel(); } catch (eSub2) {}

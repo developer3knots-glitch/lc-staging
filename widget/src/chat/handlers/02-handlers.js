@@ -127,15 +127,18 @@
             return;
         }
         if (!sameConversation(payload && payload.conversation_id)) {
+            var pCid = parseInt(payload && payload.conversation_id, 10) || 0;
+            var myCidLive = parseInt(conversationId, 10) || 0;
+            // Live/new thread: never adopt another ticket (Unassigned dupe / history steal).
+            if (forceNewChat || myCidLive > 0) {
+                return;
+            }
             // Allow close frames that carry visitor_uid even if cid briefly drifted.
             var pUid = payload && payload.visitor_uid ? String(payload.visitor_uid) : '';
             var myUid = visitorUid ? String(visitorUid) : '';
             if (!(payload && payload.status === 'closed' && pUid && myUid && pUid === myUid)) {
                 return;
             }
-            // Start-a-new-chat: never re-adopt the closed ticket cid (Thanks blink + history).
-            if (forceNewChat) return;
-            var pCid = parseInt(payload.conversation_id, 10) || 0;
             if (pCid > 0) {
                 conversationId = pCid;
                 try { persistConversationId(pCid); } catch (eCidClose) {}

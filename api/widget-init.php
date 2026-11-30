@@ -301,6 +301,42 @@ try {
         || in_array((string) ($input['force_new'] ?? ''), ['1', 'true', 'yes'], true);
     if ($forceNew) {
         $resumeConvId = 0;
+        // Close prior same-day waiting/active tickets so Unassigned is not
+        // duplicated when the visitor starts a brand-new chat (hi → Connecting).
+        try {
+            $priorStmt = $db->prepare("
+                SELECT id FROM conversations
+                WHERE visitor_id = ? AND brand_id = ?
+                  AND status IN ('waiting', 'active')
+                  AND DATE(started_at) = CURDATE()
+            ");
+            $priorStmt->execute([$visitorId, $brandId]);
+            $priorRows = $priorStmt->fetchAll() ?: [];
+            if ($priorRows) {
+                $db->prepare("
+                    UPDATE conversations
+                    SET status = 'closed', closed_at = NOW(), agent_id = NULL
+                    WHERE visitor_id = ? AND brand_id = ?
+                      AND status IN ('waiting', 'active')
+                      AND DATE(started_at) = CURDATE()
+                ")->execute([$visitorId, $brandId]);
+                foreach ($priorRows as $priorRow) {
+                    $priorId = (int) ($priorRow['id'] ?? 0);
+                    if ($priorId < 1) {
+                        continue;
+                    }
+                    if (function_exists('lc_realtime_publish_conversation_event')) {
+                        lc_realtime_publish_conversation_event($priorId, 'conversation.updated', [
+                            'conversation_id' => $priorId,
+                            'status' => 'closed',
+                            'closed_by' => 'visitor',
+                            'force_new_replaced' => true,
+                        ]);
+                    }
+                }
+            }
+        } catch (Throwable $eForceClose) {
+        }
     }
 
     $conv = null;

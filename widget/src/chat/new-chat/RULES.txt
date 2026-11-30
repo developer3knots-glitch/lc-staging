@@ -9,6 +9,9 @@ Product
    - If brand welcome / new-chat message is ON → show that preview only.
    - If OFF → empty transcript + compose ready.
    - History from the previous ticket must NOT load.
+   - First visitor message (hi) → force_new creates ONE waiting ticket + Connecting.
+   - Server closes prior same-day waiting/active for that visitor (no Unassigned dupes).
+   - WS frames from other conversation_ids must never paint or retarget cid.
 
 2. RESUME (visitor resumes same ticket)
    - Full prior history is shown (including close lines as needed).

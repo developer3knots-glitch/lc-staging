@@ -120,10 +120,18 @@
             if (!options.keepMessages) {
                 try { paintFreshNewChatTranscript(); } catch (eFresh) { wipeNewChatTranscript(); }
             } else {
-                try { dropTranscriptCloseLines({ onlyStale: false }); } catch (eDropFresh) {}
+                // Keep optimistic visitor hi; strip leaked agent/join/close rows.
+                try { keepOnlyVisitorBubblesForFreshNewChat(); } catch (eKeep) {
+                    try { dropTranscriptCloseLines({ onlyStale: false }); } catch (eDropFresh) {}
+                }
             }
             pendingHistoryWipe = false;
             fullHistoryMode = false;
+            try { applyFreshNewChatConnecting(data); } catch (eConn) {
+                updateHeaderAgent(null);
+                setWaitingState(true, { soft: false });
+                updateStatus('Connecting to live agent...', agentsOnline > 0);
+            }
         } else if (bootMsgs.length) {
             bootMsgs.forEach(function (m) {
                 try {
