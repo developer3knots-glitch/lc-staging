@@ -1,0 +1,48 @@
+/* Supervise — tint the entire composer bar (not just the note field) */
+body.lc-page-chats .lc-supervise-bar:not([hidden]) + .lc-chat-compose,
+body.lc-page-chats .lc-chat-compose.is-supervise-mode {
+    background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+    border-top-color: #fdba74;
+}
+
+body.lc-page-chats .lc-supervise-bar:not([hidden]) + .lc-chat-compose .lc-compose-shell,
+body.lc-page-chats .lc-chat-compose.is-supervise-mode .lc-compose-shell {
+    border-color: #fb923c;
+    background: #fff7ed;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
+}
+
+body.lc-page-chats .lc-supervise-bar:not([hidden]) + .lc-chat-compose .lc-compose-toolbar,
+body.lc-page-chats .lc-chat-compose.is-supervise-mode .lc-compose-toolbar {
+    background: rgba(255, 237, 213, 0.7);
+    border-radius: 10px 10px 0 0;
+}
+
+body.lc-page-chats .lc-supervise-bar:not([hidden]) + .lc-chat-compose .lc-chat-compose-inner,
+body.lc-page-chats .lc-chat-compose.is-supervise-mode .lc-chat-compose-inner {
+    background: #ffedd5;
+    border-color: #fdba74;
+}
+
+body.lc-page-chats .lc-supervise-bar:not([hidden]) + .lc-chat-compose .lc-chat-compose-inner:focus-within,
+body.lc-page-chats .lc-chat-compose.is-supervise-mode .lc-chat-compose-inner:focus-within {
+    border-color: #ea580c;
+    background: #fff7ed;
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}
+
+body.lc-page-chats .lc-supervise-bar:not([hidden]) + .lc-chat-compose #lc-reply-input,
+body.lc-page-chats .lc-chat-compose.is-supervise-mode #lc-reply-input {
+    background: transparent;
+}
+
+body.lc-page-chats .lc-supervise-bar:not([hidden]) + .lc-chat-compose .lc-chat-send-btn,
+body.lc-page-chats .lc-chat-compose.is-supervise-mode .lc-chat-send-btn {
+    background: #ea580c !important;
+    color: #fff !important;
+}
+
+body.lc-page-chats .lc-supervise-bar:not([hidden]) + .lc-chat-compose .lc-chat-send-btn:hover:not(:disabled),
+body.lc-page-chats .lc-chat-compose.is-supervise-mode .lc-chat-send-btn:hover:not(:disabled) {
+    background: #c2410c !important;
+}

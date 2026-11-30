@@ -24,6 +24,7 @@
             if (superviseBar) superviseBar.hidden = true;
             setTakeoverMenuVisible(false);
             setComposeMode('reply');
+            if (typeof syncSuperviseComposeClass === 'function') syncSuperviseComposeClass();
             if (replyInput) {
                 replyInput.disabled = false;
                 replyInput.placeholder = 'Type a message...';
@@ -108,6 +109,7 @@
             isSupervising = false;
             chatTransferredAway = false;
             if (superviseBar) superviseBar.hidden = true;
+            if (typeof syncSuperviseComposeClass === 'function') syncSuperviseComposeClass();
             setTakeoverMenuVisible(false);
             noteAdminThreadReopened(data.message_id || (data.message && data.message.id) || 0);
             syncConversationListStatus({

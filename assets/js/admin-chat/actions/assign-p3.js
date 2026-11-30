@@ -36,6 +36,7 @@
             isSupervising = false;
             chatTransferredAway = false;
             if (superviseBar) superviseBar.hidden = true;
+            if (typeof syncSuperviseComposeClass === 'function') syncSuperviseComposeClass();
             setTakeoverMenuVisible(false);
             replyInput.disabled = true;
             if (sendBtn) sendBtn.disabled = true;
@@ -79,6 +80,7 @@
             isSupervising = false;
             chatTransferredAway = false;
             if (superviseBar) superviseBar.hidden = true;
+            if (typeof syncSuperviseComposeClass === 'function') syncSuperviseComposeClass();
             setTakeoverMenuVisible(false);
             replyInput.disabled = true;
             if (sendBtn) sendBtn.disabled = true;
@@ -98,6 +100,7 @@
             isSupervising = false;
             chatTransferredAway = false;
             if (superviseBar) superviseBar.hidden = true;
+            if (typeof syncSuperviseComposeClass === 'function') syncSuperviseComposeClass();
             setTakeoverMenuVisible(false);
             replyInput.disabled = true;
             if (sendBtn) sendBtn.disabled = true;
@@ -151,6 +154,7 @@
                 moreCloseBtn.innerHTML = '<i class="ti ti-x"></i> Stop supervising';
             }
             if (composeMode !== 'note') setComposeMode('note');
+            else if (typeof syncSuperviseComposeClass === 'function') syncSuperviseComposeClass();
             replyInput.disabled = false;
             if (sendBtn) sendBtn.disabled = false;
             if (transferWrap) transferWrap.style.display = 'none';
@@ -173,10 +177,12 @@
         chatTransferredAway = false;
         setUnassignedMode(false);
         if (superviseBar) superviseBar.hidden = true;
-        setTakeoverMenuVisible(false);
         if (composeMode !== 'note') {
             setComposeMode('reply');
+        } else if (typeof syncSuperviseComposeClass === 'function') {
+            syncSuperviseComposeClass();
         }
+        setTakeoverMenuVisible(false);
         replyInput.disabled = false;
         if (sendBtn) sendBtn.disabled = false;
         if (transferWrap) transferWrap.style.display = transfer ? 'block' : 'none';
