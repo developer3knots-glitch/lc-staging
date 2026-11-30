@@ -38,11 +38,7 @@ function publish(channel, event, data) {
   return n;
 }
 
-/**
- * Fan out once per WebSocket client (agents often sit on brand + agent + conv + staff).
- * Prevents duplicate handler races and guarantees every subscriber gets the event.
- */
-/** Recent message.new frames — replay on late subscribe (missed live publish). */
+/** Recent message.new — replay on late subscribe (missed live publish). */
 const recentMessageNew = new Map(); // key: conv:ID | visitor:UID → [{payload, ts}]
 const RECENT_MAX = 25;
 const RECENT_TTL_MS = 120000;
@@ -99,6 +95,9 @@ function replayMessageNew(ws, channel) {
 
 function publishMany(channels, event, data) {
   data = slimEventData(event, data || {});
+  if (event === 'visitor.presence') {
+    try { rememberVisitorPresence(channels, data); } catch (eMemPres) { /* ignore */ }
+  }
   const payload = JSON.stringify({
     type: 'event',
     channel: String((channels && channels[0]) || ''),

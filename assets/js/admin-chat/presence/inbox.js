@@ -180,9 +180,12 @@
             presence = liftPresenceOverLeft(presence, cid);
             if (cid) applyVisitorPresenceToInbox(cid, presence);
             var st = String(presence.status || '').toLowerCase();
-            var forcePaint = lastPresenceStatusKey === 'left'
+            // Never force-stomp a live WS badge (supervise open + stale widget_open).
+            var forcePaint = livePresenceSource !== 'ws' && (
+                lastPresenceStatusKey === 'left'
                 || (st === 'minimized' && lastPresenceStatusKey !== 'minimized')
-                || (st === 'active' && lastPresenceStatusKey === 'minimized');
+                || (st === 'active' && lastPresenceStatusKey === 'minimized')
+            );
             setVisitorPresenceBadge(presence, {
                 source: 'poll',
                 force: forcePaint

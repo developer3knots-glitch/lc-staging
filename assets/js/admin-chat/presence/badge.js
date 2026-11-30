@@ -50,14 +50,15 @@
                 return;
             }
         }
-        // HTTP/inbox must NEVER overwrite a newer live WS status (root cause of 3–4s lag + flap)
-        if (source !== 'ws' && !opts.force) {
+        // HTTP/inbox must NEVER overwrite a newer live WS status — even with force
+        // (supervise open used force+stale DB Minimized to stomp WS Active).
+        if (source !== 'ws') {
             if (livePresenceSource === 'ws' && livePresenceTs > 0) {
-                if (!incomingTs || incomingTs < livePresenceTs) {
+                if (!incomingTs || incomingTs <= livePresenceTs) {
                     return;
                 }
             }
-            if (incomingTs > 0 && livePresenceTs > 0 && incomingTs < livePresenceTs) {
+            if (!opts.force && incomingTs > 0 && livePresenceTs > 0 && incomingTs < livePresenceTs) {
                 return;
             }
         }

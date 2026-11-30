@@ -96,6 +96,7 @@ function wireWebSocket(server) {
           const name = String(ch || '');
           if (/^(conv|visitor|staff:conv|agent):/.test(name)) {
             replayMessageNew(ws, name);
+            replayVisitorPresence(ws, name);
           }
         });
         flushVisitorPending(String(claims.visitor_uid || ''));
@@ -132,6 +133,8 @@ function wireWebSocket(server) {
           ws.send(JSON.stringify({ type: 'subscribed', channel: ch }));
           if (/^(conv|visitor|staff:conv|agent):/.test(ch)) {
             replayMessageNew(ws, ch);
+            // Supervisor/agent open chat late — catch up live Active (DB often stale).
+            replayVisitorPresence(ws, ch);
           }
         }
         return;

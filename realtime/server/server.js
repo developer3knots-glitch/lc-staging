@@ -55,7 +55,7 @@ const visitorSse = new Map();
 const visitorMsgAcks = new Map();
 /** Last message.new publish — exposed on /health for live debugging */
 let lastMessageNew = null;
-const REALTIME_BUILD = 37;
+const REALTIME_BUILD = 38;
 /** Optional PHP visitor-ack bridge (e.g. http://127.0.0.1/api/visitor-ack.php or full https URL). */
 const VISITOR_ACK_URL = String(process.env.LC_VISITOR_ACK_URL || '').trim();
 /** Browser never POSTs visitor-send. Node saves the row, then replies on the same socket. */
@@ -647,92 +647,34 @@ function refreshVisitorSocket(ws) {
     if (String(key).indexOf(prefix) !== 0 || !entry || !entry.raw) return;
     try { ws.send(entry.raw); } catch (eAck) { /* ignore */ }
   });
-  replayVisitorCloseFrames(ws, uid);
   replayVisitorJoinFrames(ws, uid);
 }
 
-/** Latest agent/visitor close message id in a recent conv buffer. */
-function latestCloseMidInRecent(list, now) {
-  let maxClose = 0;
-  (list || []).forEach(function (item) {
-    if (!item || !item.raw || (now - (item.ts || 0)) > RECENT_TTL_MS) return;
-    try {
-      const parsed = JSON.parse(item.raw);
-      const data = parsed && parsed.data;
-      const text = String((data && data.message && data.message.message) || '');
-      const mid = parseInt((data && data.message && data.message.id) || data.message_id || 0, 10) || 0;
-      const isClose = (parsed && parsed.event === 'chat.closed')
-        || (parsed && parsed.event === 'conversation.updated' && String((data && data.status) || '') === 'closed')
-        || /chat closed by agent|closed the chat|closed automatically due to inactivity|closed the live chat|IP blocked|chat moved to history/i.test(text);
-      if (isClose && mid > maxClose) maxClose = mid;
-    } catch (eC) { /* ignore */ }
-  });
-  return maxClose;
-}
-
-/** Resend recent "joined the chat" frames for THIS conversation only.
- * Never replay visitor:uid backlog. Never replay joins at/below the latest close
- * (that flashed soft-close away on the visitor widget). */
+/** Resend recent "joined the chat" frames. Later agent text can arrive on a
+ * socket that missed Assign; the widget dedupes by message id. */
 function replayVisitorJoinFrames(ws, uid) {
   if (!ws || ws.readyState !== 1) return;
   const cid = parseInt((ws._lcClaims && ws._lcClaims.conversation_id) || 0, 10) || 0;
-  if (cid < 1) return;
-  const list = recentMessageNew.get('conv:' + cid) || [];
+  const keys = ['visitor:' + String(uid || '')];
+  if (cid > 0) keys.push('conv:' + cid);
   const now = Date.now();
-  const closeFloor = latestCloseMidInRecent(list, now);
   const seen = {};
-  list.forEach(function (item) {
-    if (!item || !item.raw || (now - (item.ts || 0)) > RECENT_TTL_MS) return;
-    let text = '';
-    let frameCid = 0;
-    let mid = 0;
-    try {
-      const parsed = JSON.parse(item.raw);
-      const data = parsed && parsed.data;
-      text = String((data && data.message && data.message.message) || '');
-      frameCid = parseInt((data && data.conversation_id) || 0, 10) || 0;
-      mid = parseInt((data && data.message && data.message.id) || 0, 10) || 0;
-      if (mid && seen[mid]) return;
-      if (mid) seen[mid] = 1;
-    } catch (eParse) { return; }
-    if (frameCid > 0 && frameCid !== cid) return;
-    if (!/joined the (?:chat|conversation)/i.test(text)) return;
-    if (closeFloor > 0 && mid > 0 && mid <= closeFloor) return;
-    try { ws.send(item.raw); } catch (eSend) { /* ignore */ }
+  keys.forEach(function (key) {
+    const list = recentMessageNew.get(key) || [];
+    list.forEach(function (item) {
+      if (!item || !item.raw || (now - (item.ts || 0)) > RECENT_TTL_MS) return;
+      let text = '';
+      try {
+        const parsed = JSON.parse(item.raw);
+        text = String((parsed && parsed.data && parsed.data.message && parsed.data.message.message) || '');
+        const mid = (parsed && parsed.data && parsed.data.message && parsed.data.message.id) || 0;
+        if (mid && seen[mid]) return;
+        if (mid) seen[mid] = 1;
+      } catch (eParse) { return; }
+      if (!/joined the (?:chat|conversation)/i.test(text)) return;
+      try { ws.send(item.raw); } catch (eSend) { /* ignore */ }
+    });
   });
-}
-
-/** Replay the newest close frame for this conv so soft-close is not lost on reconnect. */
-function replayVisitorCloseFrames(ws, uid) {
-  if (!ws || ws.readyState !== 1) return;
-  const cid = parseInt((ws._lcClaims && ws._lcClaims.conversation_id) || 0, 10) || 0;
-  if (cid < 1) return;
-  const list = recentMessageNew.get('conv:' + cid) || [];
-  const now = Date.now();
-  let best = null;
-  let bestMid = 0;
-  list.forEach(function (item) {
-    if (!item || !item.raw || (now - (item.ts || 0)) > RECENT_TTL_MS) return;
-    try {
-      const parsed = JSON.parse(item.raw);
-      const data = parsed && parsed.data;
-      const text = String((data && data.message && data.message.message) || '');
-      const mid = parseInt((data && data.message && data.message.id) || data.message_id || 0, 10) || 0;
-      const frameCid = parseInt((data && data.conversation_id) || 0, 10) || 0;
-      if (frameCid > 0 && frameCid !== cid) return;
-      const isClose = (parsed && parsed.event === 'chat.closed')
-        || (parsed && parsed.event === 'conversation.updated' && String((data && data.status) || '') === 'closed')
-        || /chat closed by agent|closed the chat|closed automatically due to inactivity|IP blocked|chat moved to history/i.test(text);
-      if (!isClose) return;
-      if (mid >= bestMid) {
-        bestMid = mid;
-        best = item.raw;
-      }
-    } catch (eR) { /* ignore */ }
-  });
-  if (best) {
-    try { ws.send(best); } catch (eSend) { /* ignore */ }
-  }
 }
 
 function registerVisitorSse(uid, res) {
@@ -976,20 +918,15 @@ function publish(channel, event, data) {
   return n;
 }
 
-/**
- * Fan out once per WebSocket client (agents often sit on brand + agent + conv + staff).
- * Prevents duplicate handler races and guarantees every subscriber gets the event.
- */
-/** Recent message.new frames — replay on late subscribe (missed live publish). */
+/** Recent message.new — replay on late subscribe (missed live publish). */
 const recentMessageNew = new Map(); // key: conv:ID | visitor:UID → [{payload, ts}]
 const RECENT_MAX = 25;
 const RECENT_TTL_MS = 120000;
 
-function rememberMessageNew(channels, data, eventName) {
-  const event = String(eventName || 'message.new');
+function rememberMessageNew(channels, data) {
   const payload = {
     type: 'event',
-    event: event,
+    event: 'message.new',
     data: data || {},
   };
   const raw = JSON.stringify(payload);
@@ -1038,6 +975,9 @@ function replayMessageNew(ws, channel) {
 
 function publishMany(channels, event, data) {
   data = slimEventData(event, data || {});
+  if (event === 'visitor.presence') {
+    try { rememberVisitorPresence(channels, data); } catch (eMemPres) { /* ignore */ }
+  }
   const payload = JSON.stringify({
     type: 'event',
     channel: String((channels && channels[0]) || ''),
@@ -1112,7 +1052,7 @@ function publishMany(channels, event, data) {
       }
       // SSE path — independent of WS ghosts (EventSource is the reliable visitor pipe)
       if (event === 'message.new' || event === 'typing' || event === 'message.receipts'
-        || event === 'conversation.updated' || event === 'chat.closed') {
+        || event === 'conversation.updated') {
         const sseN = sseDeliverToVisitorUid(uid, event, data);
         if (sseN > 0) {
           n += sseN;
@@ -1133,6 +1073,79 @@ function readJson(req) {
     });
     req.on('error', reject);
   });
+}
+
+/* realtime/server/modules/05b-presence-cache.js — last visitor.presence catch-up */
+/** Last visitor.presence per staff room — replay when supervisor/agent joins late. */
+const recentVisitorPresence = new Map(); // channel → { raw, ts }
+const PRESENCE_REPLAY_TTL_MS = 300000;
+
+function presenceReplayKeys(channels, data) {
+  const keys = [];
+  const cid = parseInt(data && data.conversation_id, 10) || 0;
+  if (cid > 0) {
+    keys.push('conv:' + cid);
+    keys.push('staff:conv:' + cid);
+  }
+  (channels || []).forEach(function (ch) {
+    const name = String(ch || '');
+    if (
+      /^conv:\d+$/.test(name)
+      || /^staff:conv:\d+$/.test(name)
+      || /^agent:\d+$/.test(name)
+      || /^brand:\d+:inbox$/.test(name)
+    ) {
+      if (keys.indexOf(name) === -1) keys.push(name);
+    }
+  });
+  return keys;
+}
+
+function rememberVisitorPresence(channels, data) {
+  data = data || {};
+  const presence = data.visitor_presence || null;
+  if (!presence || typeof presence !== 'object') return;
+  const status = String(presence.status || '').toLowerCase();
+  if (!status) return;
+  const cid = parseInt(data.conversation_id, 10) || 0;
+  if (cid < 1) return;
+  const body = {
+    conversation_id: cid,
+    visitor_presence: presence,
+  };
+  const ts = Date.now();
+  presenceReplayKeys(channels, body).forEach(function (key) {
+    recentVisitorPresence.set(key, {
+      raw: JSON.stringify({
+        type: 'event',
+        channel: key,
+        event: 'visitor.presence',
+        data: body,
+      }),
+      ts: ts,
+    });
+  });
+}
+
+function replayVisitorPresence(ws, channel) {
+  const key = String(channel || '');
+  if (!ws || ws.readyState !== 1) return 0;
+  if (
+    !/^conv:\d+$/.test(key)
+    && !/^staff:conv:\d+$/.test(key)
+    && !/^agent:\d+$/.test(key)
+    && !/^brand:\d+:inbox$/.test(key)
+  ) {
+    return 0;
+  }
+  const item = recentVisitorPresence.get(key);
+  if (!item || (Date.now() - (item.ts || 0)) > PRESENCE_REPLAY_TTL_MS) return 0;
+  try {
+    ws.send(item.raw);
+    return 1;
+  } catch (eReplay) {
+    return 0;
+  }
 }
 
 /* realtime/server/modules/06-server.js — part 6 of server.js */
@@ -1161,11 +1174,9 @@ const requestHandler = async function (req, res) {
         return;
       }
       const slimData = slimEventData(event, body.data || {});
-      // Remember BEFORE fanout so an immediate refresh/replay includes this frame.
-      // Close + join lifecycle must survive reconnect (no lost soft-close).
-      if (event === 'message.new' || event === 'chat.closed'
-        || (event === 'conversation.updated' && String((slimData && slimData.status) || '') === 'closed')) {
-        rememberMessageNew(channels, slimData, event);
+      // Remember BEFORE fanout so an immediate refresh/replay includes this frame
+      if (event === 'message.new') {
+        rememberMessageNew(channels, slimData);
       }
       const result = publishMany(channels, event, slimData);
       // Backward compatible if an old publishMany returned a bare number
@@ -1413,6 +1424,7 @@ function wireWebSocket(server) {
           const name = String(ch || '');
           if (/^(conv|visitor|staff:conv|agent):/.test(name)) {
             replayMessageNew(ws, name);
+            replayVisitorPresence(ws, name);
           }
         });
         flushVisitorPending(String(claims.visitor_uid || ''));
@@ -1449,6 +1461,8 @@ function wireWebSocket(server) {
           ws.send(JSON.stringify({ type: 'subscribed', channel: ch }));
           if (/^(conv|visitor|staff:conv|agent):/.test(ch)) {
             replayMessageNew(ws, ch);
+            // Supervisor/agent open chat late — catch up live Active (DB often stale).
+            replayVisitorPresence(ws, ch);
           }
         }
         return;
