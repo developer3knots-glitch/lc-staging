@@ -15,6 +15,9 @@ Product
    - Bind: chat.closed + conversation.updated + message.new close line.
    - Never drop agent close because cid was omitted, history defer, or an older
      "Visitor closed…" line still sitting in the transcript.
+   - Close line must NOT flash away: stale join/rejoin WS replay must not call
+     markChatContinuedFromClosed / dropTranscriptCloseLines after soft-close.
+   - Watermark floor = close message id; only a NEWER join/message may reopen.
 
 3. THANKS STAYS until
    - Visitor presses Resume or Start a new chat, OR

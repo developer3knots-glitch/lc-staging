@@ -190,8 +190,13 @@
                 lastAgentCloseMsgId = parseInt(payload.message_id, 10)
                     || parseInt(payload.message && payload.message.id, 10)
                     || 0;
+                if (lastAgentCloseMsgId > 0) {
+                    ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, lastAgentCloseMsgId);
+                    try { advanceLastMsgId(lastAgentCloseMsgId); } catch (eAdv) {}
+                }
                 showEndedState(payload.closed_by || 'agent', lastAgentCloseLine);
                 startLiveMessageSync();
+                try { ensureVisitorConvChannel(); } catch (eSubAgClose) {}
             }
             return;
         }

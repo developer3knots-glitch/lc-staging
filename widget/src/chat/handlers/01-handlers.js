@@ -78,6 +78,20 @@
                 }
             }
             if (isJoinOrReopen && chatClosed) {
+                // Stale join/rejoin replay must NEVER wipe a soft-close / Thanks.
+                // (Was: markChatContinued → dropTranscriptCloseLines → close line flash.)
+                var closeFloor = Math.max(ignoreClosedBelowMsgId || 0, lastAgentCloseMsgId || 0);
+                if (alreadyPainted || mid < 1 || mid <= closeFloor) {
+                    if (lastClosedBy === 'visitor') {
+                        showEndedState('visitor');
+                    } else if (lastClosedBy) {
+                        showEndedState(lastClosedBy, lastAgentCloseLine);
+                        try {
+                            ensureVisitorCloseLine(lastAgentCloseLine, lastAgentCloseMsgId);
+                        } catch (eKeepClose) {}
+                    }
+                    return;
+                }
                 markChatContinuedFromClosed({
                     status: 'active',
                     agent: (msg && msg.agent_name)
@@ -110,6 +124,10 @@
                 if (!(mid > 0 && mid <= (ignoreClosedBelowMsgId || 0))) {
                     lastAgentCloseLine = msgText;
                     lastAgentCloseMsgId = mid;
+                    if (mid > 0) {
+                        ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, mid);
+                        try { advanceLastMsgId(mid); } catch (eAdvClose) {}
+                    }
                     // Force soft-close UI even if conversation.updated was missed.
                     showEndedState('agent', msgText);
                 }

@@ -24,6 +24,9 @@
         if (lineToShow) {
             lastAgentCloseLine = lineToShow;
             ensureVisitorCloseLine(lineToShow, lastAgentCloseMsgId);
+            if (lastAgentCloseMsgId > 0) {
+                ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, lastAgentCloseMsgId);
+            }
         }
         updateStatus('Chat closed', false);
         var closedRole = document.getElementById('lc-panel-agent-role');
@@ -41,8 +44,9 @@
             stickToBottom = true;
             try { box.scrollTop = box.scrollHeight; } catch (e) {}
         }
+        // Keep WS for reopen/assign — do NOT HTTP gap-fill (that can wipe the close line).
         startLiveMessageSync();
-        scheduleGapFill();
+        try { ensureVisitorConvChannel(); } catch (eSubClose) {}
     }
 
     function stopVisitorReopenWatch() {

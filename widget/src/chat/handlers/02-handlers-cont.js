@@ -10,6 +10,17 @@
                 showEndedState('visitor');
                 return;
             }
+            // Soft agent-close: ignore stale active/waiting frames (no reopen signal).
+            // Otherwise close line flashes away via markChatContinuedFromClosed.
+            if (chatClosed && !visitorReopened && !agentReopened) {
+                if (lastClosedBy && lastClosedBy !== 'visitor') {
+                    showEndedState(lastClosedBy, lastAgentCloseLine);
+                    try {
+                        ensureVisitorCloseLine(lastAgentCloseLine, lastAgentCloseMsgId);
+                    } catch (eKeepAg) {}
+                }
+                return;
+            }
             if (chatClosed) {
                 markChatContinuedFromClosed({
                     status: payload.status,

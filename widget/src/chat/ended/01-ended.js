@@ -142,8 +142,12 @@
         if (typeof hideMinimizeConfirm === 'function') hideMinimizeConfirm();
         chatClosed = true;
         resumeGraceUntil = 0;
-        // Applied close becomes the new floor so the same frame cannot re-apply.
-        ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, lastMsgId || 0);
+        // Floor includes the close line id so stale join replays cannot reopen.
+        ignoreClosedBelowMsgId = Math.max(
+            ignoreClosedBelowMsgId || 0,
+            lastMsgId || 0,
+            lastAgentCloseMsgId || 0
+        );
         ignoreClosedStatusUntil = 0;
         clearPendingAttachment();
         stopOwnTyping();

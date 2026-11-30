@@ -6869,6 +6869,20 @@ var LC_WIDGET_BUILD = 311;
                 }
             }
             if (isJoinOrReopen && chatClosed) {
+                // Stale join/rejoin replay must NEVER wipe a soft-close / Thanks.
+                // (Was: markChatContinued → dropTranscriptCloseLines → close line flash.)
+                var closeFloor = Math.max(ignoreClosedBelowMsgId || 0, lastAgentCloseMsgId || 0);
+                if (alreadyPainted || mid < 1 || mid <= closeFloor) {
+                    if (lastClosedBy === 'visitor') {
+                        showEndedState('visitor');
+                    } else if (lastClosedBy) {
+                        showEndedState(lastClosedBy, lastAgentCloseLine);
+                        try {
+                            ensureVisitorCloseLine(lastAgentCloseLine, lastAgentCloseMsgId);
+                        } catch (eKeepClose) {}
+                    }
+                    return;
+                }
                 markChatContinuedFromClosed({
                     status: 'active',
                     agent: (msg && msg.agent_name)
@@ -6901,6 +6915,10 @@ var LC_WIDGET_BUILD = 311;
                 if (!(mid > 0 && mid <= (ignoreClosedBelowMsgId || 0))) {
                     lastAgentCloseLine = msgText;
                     lastAgentCloseMsgId = mid;
+                    if (mid > 0) {
+                        ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, mid);
+                        try { advanceLastMsgId(mid); } catch (eAdvClose) {}
+                    }
                     // Force soft-close UI even if conversation.updated was missed.
                     showEndedState('agent', msgText);
                 }
@@ -7148,8 +7166,13 @@ var LC_WIDGET_BUILD = 311;
                 lastAgentCloseMsgId = parseInt(payload.message_id, 10)
                     || parseInt(payload.message && payload.message.id, 10)
                     || 0;
+                if (lastAgentCloseMsgId > 0) {
+                    ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, lastAgentCloseMsgId);
+                    try { advanceLastMsgId(lastAgentCloseMsgId); } catch (eAdv) {}
+                }
                 showEndedState(payload.closed_by || 'agent', lastAgentCloseLine);
                 startLiveMessageSync();
+                try { ensureVisitorConvChannel(); } catch (eSubAgClose) {}
             }
             return;
         }
@@ -7171,6 +7194,17 @@ var LC_WIDGET_BUILD = 311;
             // Thanks until Resume/New chat — OR fresh explicit agent reopen over WS.
             if (visitorSelfEnded && !visitorReopened && !agentReopened) {
                 showEndedState('visitor');
+                return;
+            }
+            // Soft agent-close: ignore stale active/waiting frames (no reopen signal).
+            // Otherwise close line flashes away via markChatContinuedFromClosed.
+            if (chatClosed && !visitorReopened && !agentReopened) {
+                if (lastClosedBy && lastClosedBy !== 'visitor') {
+                    showEndedState(lastClosedBy, lastAgentCloseLine);
+                    try {
+                        ensureVisitorCloseLine(lastAgentCloseLine, lastAgentCloseMsgId);
+                    } catch (eKeepAg) {}
+                }
                 return;
             }
             if (chatClosed) {
@@ -8227,8 +8261,12 @@ var LC_WIDGET_BUILD = 311;
         if (typeof hideMinimizeConfirm === 'function') hideMinimizeConfirm();
         chatClosed = true;
         resumeGraceUntil = 0;
-        // Applied close becomes the new floor so the same frame cannot re-apply.
-        ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, lastMsgId || 0);
+        // Floor includes the close line id so stale join replays cannot reopen.
+        ignoreClosedBelowMsgId = Math.max(
+            ignoreClosedBelowMsgId || 0,
+            lastMsgId || 0,
+            lastAgentCloseMsgId || 0
+        );
         ignoreClosedStatusUntil = 0;
         clearPendingAttachment();
         stopOwnTyping();
@@ -8315,6 +8353,9 @@ var LC_WIDGET_BUILD = 311;
         if (lineToShow) {
             lastAgentCloseLine = lineToShow;
             ensureVisitorCloseLine(lineToShow, lastAgentCloseMsgId);
+            if (lastAgentCloseMsgId > 0) {
+                ignoreClosedBelowMsgId = Math.max(ignoreClosedBelowMsgId || 0, lastAgentCloseMsgId);
+            }
         }
         updateStatus('Chat closed', false);
         var closedRole = document.getElementById('lc-panel-agent-role');
@@ -8332,8 +8373,9 @@ var LC_WIDGET_BUILD = 311;
             stickToBottom = true;
             try { box.scrollTop = box.scrollHeight; } catch (e) {}
         }
+        // Keep WS for reopen/assign — do NOT HTTP gap-fill (that can wipe the close line).
         startLiveMessageSync();
-        scheduleGapFill();
+        try { ensureVisitorConvChannel(); } catch (eSubClose) {}
     }
 
     function stopVisitorReopenWatch() {
