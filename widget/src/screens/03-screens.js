@@ -129,6 +129,14 @@
         }
         // Lock entry routing — late settings_only must not yank back to Let's chat
         entryRouted = true;
+        // Let's chat is an explicit visitor start — clear prior ended lock.
+        // Otherwise showChatView() no-ops when lastClosedBy === 'visitor' and
+        // the idle screen disappears with no composer (click feels broken).
+        try { hideEndedState(); } catch (eEnd) {
+            chatClosed = false;
+            lastClosedBy = '';
+        }
+        forceNewChat = false;
         var liveStatusNow = String(serverLiveConversationStatus || '').toLowerCase();
         var liveAlreadyOpen = liveStatusNow === 'active' || liveStatusNow === 'waiting';
         var liveId = (!forceNewChat || liveAlreadyOpen)
@@ -138,6 +146,7 @@
         if (liveId > 0) {
             hideIdleIntro();
             showChatView();
+            setComposeEnabled(true);
             updateStatus('Connecting...', agentsOnline > 0);
             initChat({ resumeConversationId: liveId });
             return;
@@ -151,9 +160,12 @@
         setComposeEnabled(true);
         var input = document.getElementById('lc-input');
         if (input) {
+            input.disabled = false;
             input.placeholder = 'Write a message...';
             setTimeout(function () { input.focus(); }, 40);
         }
+        var sendBtn = document.getElementById('lc-send');
+        if (sendBtn) sendBtn.disabled = false;
         updateStatus(agentsOnline > 0 ? 'Team online' : 'Send a message to start', agentsOnline > 0);
         var headRole = document.getElementById('lc-panel-agent-role');
         if (headRole) headRole.hidden = true;

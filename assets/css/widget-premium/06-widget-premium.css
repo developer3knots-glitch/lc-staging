@@ -110,6 +110,10 @@
     background: #e8edf3;
     box-shadow: 0 1px 0 rgba(255,255,255,0.65) inset;
     transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
 }
 .lcw-lets-chat:hover {
     background: #dde4ec;

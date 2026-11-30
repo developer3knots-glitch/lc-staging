@@ -1430,7 +1430,7 @@ var LC_WIDGET_BUILD = 311;
         var link = document.createElement('link');
         link.id = 'lc-widget-styles';
         link.rel = 'stylesheet';
-        link.href = siteUrl + '/assets/css/widget-premium.css?v=81';
+        link.href = siteUrl + '/assets/css/widget-premium.css?v=82';
         link.onload = markWidgetStylesReady;
         link.onerror = markWidgetStylesReady;
         document.head.appendChild(link);
@@ -2839,6 +2839,14 @@ var LC_WIDGET_BUILD = 311;
         }
         // Lock entry routing — late settings_only must not yank back to Let's chat
         entryRouted = true;
+        // Let's chat is an explicit visitor start — clear prior ended lock.
+        // Otherwise showChatView() no-ops when lastClosedBy === 'visitor' and
+        // the idle screen disappears with no composer (click feels broken).
+        try { hideEndedState(); } catch (eEnd) {
+            chatClosed = false;
+            lastClosedBy = '';
+        }
+        forceNewChat = false;
         var liveStatusNow = String(serverLiveConversationStatus || '').toLowerCase();
         var liveAlreadyOpen = liveStatusNow === 'active' || liveStatusNow === 'waiting';
         var liveId = (!forceNewChat || liveAlreadyOpen)
@@ -2848,6 +2856,7 @@ var LC_WIDGET_BUILD = 311;
         if (liveId > 0) {
             hideIdleIntro();
             showChatView();
+            setComposeEnabled(true);
             updateStatus('Connecting...', agentsOnline > 0);
             initChat({ resumeConversationId: liveId });
             return;
@@ -2861,9 +2870,12 @@ var LC_WIDGET_BUILD = 311;
         setComposeEnabled(true);
         var input = document.getElementById('lc-input');
         if (input) {
+            input.disabled = false;
             input.placeholder = 'Write a message...';
             setTimeout(function () { input.focus(); }, 40);
         }
+        var sendBtn = document.getElementById('lc-send');
+        if (sendBtn) sendBtn.disabled = false;
         updateStatus(agentsOnline > 0 ? 'Team online' : 'Send a message to start', agentsOnline > 0);
         var headRole = document.getElementById('lc-panel-agent-role');
         if (headRole) headRole.hidden = true;
