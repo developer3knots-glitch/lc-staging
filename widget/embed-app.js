@@ -1430,7 +1430,7 @@ var LC_WIDGET_BUILD = 311;
         var link = document.createElement('link');
         link.id = 'lc-widget-styles';
         link.rel = 'stylesheet';
-        link.href = siteUrl + '/assets/css/widget-premium.css?v=80';
+        link.href = siteUrl + '/assets/css/widget-premium.css?v=81';
         link.onload = markWidgetStylesReady;
         link.onerror = markWidgetStylesReady;
         document.head.appendChild(link);
@@ -4387,9 +4387,12 @@ var LC_WIDGET_BUILD = 311;
 
     function autoResizeTextarea(el) {
         if (!el) return;
+        el.style.overflow = 'hidden';
         el.style.height = '34px';
         var next = Math.min(Math.max(el.scrollHeight, 34), 88);
         el.style.height = next + 'px';
+        // Keep scrollbar hidden even when multi-line; grow the field instead.
+        el.style.overflow = next >= 88 ? 'auto' : 'hidden';
     }
 
     function hideEmojiPicker() {

@@ -1,17 +1,1 @@
-    line-height: 1.35;
-    align-self: center;
-    overflow-x: hidden;
-    overflow-y: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-.lcw-compose textarea::-webkit-scrollbar,
-#lc-input::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
-}
-.lcw-compose textarea:focus,
-#lc-input:focus { outline: none; }
-#lc-send {
-
+/* merged into 08-widget-premium.css — kept empty for old caches */

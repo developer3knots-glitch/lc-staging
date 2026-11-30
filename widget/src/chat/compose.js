@@ -55,9 +55,12 @@
 
     function autoResizeTextarea(el) {
         if (!el) return;
+        el.style.overflow = 'hidden';
         el.style.height = '34px';
         var next = Math.min(Math.max(el.scrollHeight, 34), 88);
         el.style.height = next + 'px';
+        // Keep scrollbar hidden even when multi-line; grow the field instead.
+        el.style.overflow = next >= 88 ? 'auto' : 'hidden';
     }
 
     function hideEmojiPicker() {

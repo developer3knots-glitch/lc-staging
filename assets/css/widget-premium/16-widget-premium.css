@@ -190,4 +190,33 @@
     border: 1px solid #e2e8f0;
 }
 #lc-panel.lcw-theme-light.lcw-chat-active .lcw-compose-pill:focus-within {
-@import url("./16-widget-premium-xtra.css");
+    border-color: #cbd5e1;
+    box-shadow: none;
+    background: #fff;
+}
+#lc-panel.lcw-theme-light.lcw-chat-active #lc-input {
+    font-size: 0.86rem;
+    min-height: 34px;
+    height: 34px;
+    padding: 0.45rem 0.25rem;
+    line-height: 1.35;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    caret-color: #0f172a;
+    overflow: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+#lc-panel.lcw-theme-light.lcw-chat-active #lc-input::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+#lc-panel.lcw-theme-light.lcw-chat-active #lc-input:focus,
+#lc-panel.lcw-theme-light.lcw-chat-active #lc-input:focus-visible {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}

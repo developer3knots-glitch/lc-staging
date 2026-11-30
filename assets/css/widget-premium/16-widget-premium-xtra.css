@@ -1,17 +1,1 @@
-    border-color: color-mix(in srgb, var(--lcw-primary) 45%, #e2e8f0);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--lcw-primary) 14%, transparent);
-    background: #fff;
-}
-#lc-panel.lcw-theme-light.lcw-chat-active #lc-input {
-    font-size: 0.86rem;
-    min-height: 34px;
-    height: 34px;
-    padding: 0.5rem 0.2rem;
-    line-height: 1.35;
-    border: none;
-    background: transparent;
-    caret-color: #0f172a;
-}
-#lc-panel.lcw-theme-light.lcw-chat-active .lcw-compose-plus,
-#lc-panel.lcw-theme-light.lcw-chat-active .lcw-compose-emoji,
-
+/* merged into 16-widget-premium.css — kept empty for old caches */
