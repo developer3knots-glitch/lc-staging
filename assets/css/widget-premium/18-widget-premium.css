@@ -183,4 +183,18 @@
         max-width: none;
         border-radius: 18px 18px 0 0;
         padding-bottom: calc(1.15rem + env(safe-area-inset-bottom));
-@import url("./18-widget-premium-xtra.css");
+    }
+    #lc-widget-root.lcw-panel-open .lcw-teaser {
+        max-width: calc(100vw - 88px);
+        right: 0;
+    }
+    #lc-widget-root.lcw-panel-open .lcw-attach-link-text strong,
+    #lc-widget-root.lcw-panel-open .lcw-attach-file-body strong {
+        max-width: 46vw;
+    }
+}
+
+#lc-widget-root .lcw-msg-wrap,
+#lc-widget-root .lcw-msg-row {
+    position: relative;
+}

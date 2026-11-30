@@ -1430,7 +1430,7 @@ var LC_WIDGET_BUILD = 311;
         var link = document.createElement('link');
         link.id = 'lc-widget-styles';
         link.rel = 'stylesheet';
-        link.href = siteUrl + '/assets/css/widget-premium.css?v=82';
+        link.href = siteUrl + '/assets/css/widget-premium.css?v=83';
         link.onload = markWidgetStylesReady;
         link.onerror = markWidgetStylesReady;
         document.head.appendChild(link);

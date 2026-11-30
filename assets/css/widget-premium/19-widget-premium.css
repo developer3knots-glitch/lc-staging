@@ -68,15 +68,17 @@
 
 #lc-widget-root .lcw-react-add {
     position: absolute;
-    top: 8px;
-    z-index: 3;
+    top: 2px;
+    z-index: 5;
     width: 28px;
     height: 28px;
     margin: 0;
     padding: 0;
     justify-content: center;
     color: #475569;
-    opacity: 0;
+    /* Always discoverable — hover-only hid the control for most visitors */
+    opacity: 0.88;
+    pointer-events: auto;
 }
 
 #lc-widget-root .lcw-react-add svg {
@@ -85,18 +87,37 @@
 }
 
 #lc-widget-root .lcw-visitor-wrap .lcw-react-add {
-    left: -26px;
+    left: 0;
 }
 
 #lc-widget-root .lcw-agent-wrap .lcw-react-add,
 #lc-widget-root .lcw-agent-row .lcw-react-add {
-    right: -4px;
+    /* Keep inside the bubble row — negative offsets were clipped */
+    right: 0;
 }
 
 #lc-widget-root .lcw-msg-row:hover .lcw-react-add,
 #lc-widget-root .lcw-msg-wrap:hover .lcw-react-add,
-#lc-widget-root .lcw-react-add:focus {
+#lc-widget-root .lcw-react-add:hover,
+#lc-widget-root .lcw-react-add:focus,
+#lc-widget-root .lcw-react-add:focus-visible {
     opacity: 1;
+}
+
+#lc-panel.lcw-theme-dark .lcw-react-add,
+#lc-panel.lcw-theme-dark.lcw-chat-active .lcw-react-add {
+    background: #2a2a2e;
+    border-color: #3f3f46;
+    color: #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+#lc-panel.lcw-theme-dark .lcw-react-chip,
+#lc-panel.lcw-theme-dark.lcw-chat-active .lcw-react-chip {
+    background: #2a2a2e;
+    border-color: #3f3f46;
+    color: #e5e7eb;
+    box-shadow: none;
 }
 
 #lc-widget-root .lcw-react-native {
@@ -194,6 +215,7 @@
 
 @media (hover: none) {
     #lc-widget-root .lcw-react-add {
-        opacity: 0.85;
+        opacity: 1;
     }
 }
+
