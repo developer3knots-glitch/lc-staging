@@ -17,6 +17,7 @@ LC Widget — Engineering / product rules
 
 4. New chat vs Resume vs Agent reopen
    - See widget/src/chat/new-chat/RULES.txt
+   - Agent reopen unlock: widget/src/chat/agent-reopen/
 
 5. Build
    - Edit modules under widget/src/

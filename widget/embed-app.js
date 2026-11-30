@@ -6831,11 +6831,23 @@ var LC_WIDGET_BUILD = 311;
             if (msg && isAdminOnlySystemMessage(msg)) {
                 return;
             }
-            // Visitor already chose Thanks. Join/close/agent frames must not
-            // blink the transcript back. Resume and Start a new chat opt out.
+            // Thanks screen: still allow agent reopen/rejoin/message over WS.
             if (isVisitorEndedScreen()) {
-                if (isVisitorCloseLine) showEndedState('visitor');
-                return;
+                if (isVisitorCloseLine) {
+                    showEndedState('visitor');
+                    return;
+                }
+                if (isAgent || isJoinOrReopen) {
+                    unlockThanksForAgentReopen({
+                        status: 'active',
+                        agent: (msg && msg.agent_name)
+                            ? { name: msg.agent_name, avatar: msg.agent_avatar }
+                            : (payload && payload.agent) || null,
+                        message_id: mid
+                    }, { focusCompose: true });
+                } else {
+                    return;
+                }
             }
             if (isJoinOrReopen && chatClosed) {
                 markChatContinuedFromClosed({
@@ -7113,9 +7125,11 @@ var LC_WIDGET_BUILD = 311;
             var visitorSelfEnded = chatClosed && lastClosedBy === 'visitor';
             var visitorReopened = payload.reopened_by === 'visitor' || !!payload.resumed;
 
-            var agentReopened = payload.reopened_by === 'agent' || payload.reopened_by === 'assign' || !!payload.proactive;
-            // Visitor close stays on Thanks until they press Resume or Start a new chat.
-            if (visitorSelfEnded && !visitorReopened) {
+            var agentReopened = typeof agentPayloadMeansReopen === 'function'
+                ? agentPayloadMeansReopen(payload)
+                : (payload.reopened_by === 'agent' || payload.reopened_by === 'assign' || !!payload.proactive);
+            // Thanks until Resume/New chat — OR agent reopen/rejoin over WS.
+            if (visitorSelfEnded && !visitorReopened && !agentReopened) {
                 showEndedState('visitor');
                 return;
             }
@@ -8287,10 +8301,8 @@ var LC_WIDGET_BUILD = 311;
 
     function markChatContinuedFromClosed(data, opts) {
         opts = opts || {};
-        // Visitor Thanks screen must not flip open from late agent WS / polls.
-        // Resume / New chat / server reopen (after grace) pass through.
-        // Thanks stays until the visitor presses Resume or Start a new chat.
-        if (lastClosedBy === 'visitor' && !opts.fromVisitorAction) {
+        // Thanks stays until: visitor Resume/New chat, OR agent reopen/rejoin/message.
+        if (lastClosedBy === 'visitor' && !opts.fromVisitorAction && !opts.fromAgentReopen) {
             showEndedState('visitor');
             return;
         }
@@ -8322,6 +8334,11 @@ var LC_WIDGET_BUILD = 311;
         var forceConnecting = !!opts.fromVisitorAction
             || status === 'waiting'
             || !!(data && (data.reopened || data.reopened_by === 'visitor'));
+        // Agent reopen/rejoin → live chat, not Connecting.
+        if (opts.fromAgentReopen && status !== 'waiting') {
+            forceConnecting = false;
+            status = 'active';
+        }
         if (forceConnecting && status !== 'active') {
             status = 'waiting';
         }
@@ -8335,6 +8352,9 @@ var LC_WIDGET_BUILD = 311;
             if (data && data.agent && data.agent.name) {
                 updateHeaderAgent(data.agent);
                 updateStatus('Chatting with ' + data.agent.name, true);
+            } else if (opts.fromAgentReopen) {
+                setWaitingState(false);
+                updateStatus('Chatting', true);
             }
         }
         // WS-only: keep the live socket. Re-init only when disconnected — tearing down
@@ -8362,6 +8382,50 @@ var LC_WIDGET_BUILD = 311;
         if (ended) ended.style.display = 'none';
         // Do not enable compose here — caller must show idle / prechat / chat view.
         // Enabling compose alone left toolbar + empty black panel ("Start new chat" break).
+    }
+
+/**
+ * chat/agent-reopen/01-unlock.js — Leave Thanks when agent reopens over WS
+ *
+ * Product: visitor Thanks stays until Resume / New chat OR agent rejoin/message.
+ * No polling — unlock only from live WS frames.
+ */
+    function isAgentReopenMessage(msg) {
+        if (!msg) return false;
+        if (msg.sender_type === 'agent') return true;
+        if (typeof isAgentJoinMessage === 'function' && isAgentJoinMessage(msg)) return true;
+        if (typeof isAgentRejoinMessage === 'function' && isAgentRejoinMessage(msg)) return true;
+        var t = String(msg.message || '');
+        return /reopened this chat/i.test(t) || /re-?joined the (?:chat|conversation)/i.test(t);
+    }
+
+    function agentPayloadMeansReopen(payload) {
+        if (!payload) return false;
+        var by = String(payload.reopened_by || '').toLowerCase();
+        if (by === 'agent' || by === 'assign') return true;
+        if (payload.proactive) return true;
+        if (String(payload.status || '') === 'active'
+            && (parseInt(payload.agent_id, 10) || 0) > 0) {
+            return true;
+        }
+        return isAgentReopenMessage(payload.message);
+    }
+
+    /** Unlock Thanks for agent reopen; returns true if unlocked (or already open). */
+    function unlockThanksForAgentReopen(data, opts) {
+        opts = opts || {};
+        if (!isVisitorEndedScreen()) return true;
+        if (typeof isFreshNewChatSession === 'function' && isFreshNewChatSession()) {
+            return false;
+        }
+        markChatContinuedFromClosed(data || { status: 'active' }, {
+            fromAgentReopen: true,
+            fromVisitorAction: false
+        });
+        try {
+            ensureChatMaximized({ silenceFlow: true, focusComposeOnOpen: !!opts.focusCompose });
+        } catch (eMax) {}
+        return !isVisitorEndedScreen();
     }
 
 /* widget/src/chat/panel/01-panel.js — part 1 of panel.js */

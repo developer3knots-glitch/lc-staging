@@ -59,10 +59,8 @@
 
     function markChatContinuedFromClosed(data, opts) {
         opts = opts || {};
-        // Visitor Thanks screen must not flip open from late agent WS / polls.
-        // Resume / New chat / server reopen (after grace) pass through.
-        // Thanks stays until the visitor presses Resume or Start a new chat.
-        if (lastClosedBy === 'visitor' && !opts.fromVisitorAction) {
+        // Thanks stays until: visitor Resume/New chat, OR agent reopen/rejoin/message.
+        if (lastClosedBy === 'visitor' && !opts.fromVisitorAction && !opts.fromAgentReopen) {
             showEndedState('visitor');
             return;
         }
@@ -94,6 +92,11 @@
         var forceConnecting = !!opts.fromVisitorAction
             || status === 'waiting'
             || !!(data && (data.reopened || data.reopened_by === 'visitor'));
+        // Agent reopen/rejoin → live chat, not Connecting.
+        if (opts.fromAgentReopen && status !== 'waiting') {
+            forceConnecting = false;
+            status = 'active';
+        }
         if (forceConnecting && status !== 'active') {
             status = 'waiting';
         }
@@ -107,6 +110,9 @@
             if (data && data.agent && data.agent.name) {
                 updateHeaderAgent(data.agent);
                 updateStatus('Chatting with ' + data.agent.name, true);
+            } else if (opts.fromAgentReopen) {
+                setWaitingState(false);
+                updateStatus('Chatting', true);
             }
         }
         // WS-only: keep the live socket. Re-init only when disconnected — tearing down

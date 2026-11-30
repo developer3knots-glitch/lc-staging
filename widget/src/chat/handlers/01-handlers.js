@@ -49,11 +49,23 @@
             if (msg && isAdminOnlySystemMessage(msg)) {
                 return;
             }
-            // Visitor already chose Thanks. Join/close/agent frames must not
-            // blink the transcript back. Resume and Start a new chat opt out.
+            // Thanks screen: still allow agent reopen/rejoin/message over WS.
             if (isVisitorEndedScreen()) {
-                if (isVisitorCloseLine) showEndedState('visitor');
-                return;
+                if (isVisitorCloseLine) {
+                    showEndedState('visitor');
+                    return;
+                }
+                if (isAgent || isJoinOrReopen) {
+                    unlockThanksForAgentReopen({
+                        status: 'active',
+                        agent: (msg && msg.agent_name)
+                            ? { name: msg.agent_name, avatar: msg.agent_avatar }
+                            : (payload && payload.agent) || null,
+                        message_id: mid
+                    }, { focusCompose: true });
+                } else {
+                    return;
+                }
             }
             if (isJoinOrReopen && chatClosed) {
                 markChatContinuedFromClosed({

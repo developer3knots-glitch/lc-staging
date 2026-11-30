@@ -1,6 +1,8 @@
-            var agentReopened = payload.reopened_by === 'agent' || payload.reopened_by === 'assign' || !!payload.proactive;
-            // Visitor close stays on Thanks until they press Resume or Start a new chat.
-            if (visitorSelfEnded && !visitorReopened) {
+            var agentReopened = typeof agentPayloadMeansReopen === 'function'
+                ? agentPayloadMeansReopen(payload)
+                : (payload.reopened_by === 'agent' || payload.reopened_by === 'assign' || !!payload.proactive);
+            // Thanks until Resume/New chat — OR agent reopen/rejoin over WS.
+            if (visitorSelfEnded && !visitorReopened && !agentReopened) {
                 showEndedState('visitor');
                 return;
             }

@@ -66,6 +66,7 @@
   { "file": "chat/transcript-email/03-transcript-email.js", "desc": "Transcript email (3)" },
   { "file": "chat/ended/01-ended.js", "desc": "Ended (1)" },
   { "file": "chat/ended/02-ended.js", "desc": "Ended (2)" },
+  { "file": "chat/agent-reopen/01-unlock.js", "desc": "Unlock Thanks on agent reopen (WS)" },
   { "file": "chat/panel/01-panel.js", "desc": "Panel (1)" },
   { "file": "chat/panel/02-panel.js", "desc": "Panel (2)" },
   { "file": "chat/panel/03-panel.js", "desc": "Panel (3)" },

@@ -1,0 +1,20 @@
+chat/agent-reopen — Unlock Thanks when agent rejoins
+
+WHEN
+- Visitor is on Thanks (closed the chat).
+- Agent assigns / rejoins / sends a message on that conversation.
+
+MUST
+- Leave Thanks immediately on WS message.new or conversation.updated.
+- Paint join line + agent messages; show prior history (not a fresh new-chat).
+- No polling / no HTTP reopen watch.
+
+MUST NOT
+- Unlock from presence-only / admin-only system lines.
+- Unlock a fresh Start-a-new-chat session (isFreshNewChatSession).
+- Require the visitor to press Resume for agent-driven reopen.
+
+FILES
+- 01-unlock.js — agentPayloadMeansReopen + unlockThanksForAgentReopen
+- Handlers wire: handlers/01 (message.new), handlers/02-cont (conversation.updated)
+- Gate: ended/02 markChatContinuedFromClosed({ fromAgentReopen: true })
