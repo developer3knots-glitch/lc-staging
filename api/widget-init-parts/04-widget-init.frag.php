@@ -4,12 +4,10 @@
             $visitorMsgId = (int) $db->lastInsertId();
         }
         lc_touch_conversation($convId);
-        // Start a new chat stays in the queue. The agent Assigns, then joins.
+        // Visitor-started chats always stay Unassigned / Connecting.
+        // Agent must Assign (agent-accept) — never auto-join on hi.
         $assignedId = 0;
-        if (!$forceNew) {
-            $assignedId = lc_assign_agent($convId);
-        }
-        $status = $assignedId ? 'active' : 'waiting';
+        $status = 'waiting';
         $alertIncoming = true;
 
         if (function_exists('lc_detect_returning_visitor') && function_exists('lc_mark_conversation_returning')) {
@@ -57,12 +55,7 @@
         } elseif ($initialMessage !== '' && $status === 'active' && $visitorMsgId > 0) {
             $alertMessageId = $visitorMsgId;
         }
-        if ($status === 'waiting') {
-            $assignedId = lc_assign_agent($convId);
-            if ($assignedId) {
-                $status = 'active';
-            }
-        }
+        // Do not auto-assign on resume/continue — keep Connecting until agent Assigns.
     }
 
     if (!empty($prechatChecked['answers']) && function_exists('lc_prechat_answers_note')) {

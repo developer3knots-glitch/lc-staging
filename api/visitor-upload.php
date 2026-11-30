@@ -76,11 +76,7 @@ try {
         $reopened = true;
     }
     $uploadIncoming = ($status === 'waiting');
-    // Soft-continue after close stays Unassigned — do not auto-assign.
-    if ($status === 'waiting' && !$reopened) {
-        lc_assign_agent($conversationId);
-        $status = (string) ($db->query("SELECT status FROM conversations WHERE id = " . (int) $conversationId)->fetchColumn() ?: $status);
-    }
+    // Stay Unassigned / Connecting — agent Assigns manually (no auto-join on upload).
     if (function_exists('lc_realtime_publish_message')) {
         lc_realtime_publish_message(
             $conversationId,

@@ -650,30 +650,32 @@ function refreshVisitorSocket(ws) {
   replayVisitorJoinFrames(ws, uid);
 }
 
-/** Resend recent "joined the chat" frames. Later agent text can arrive on a
- * socket that missed Assign; the widget dedupes by message id. */
+/** Resend recent "joined the chat" frames for THIS conversation only.
+ * Never replay visitor:uid backlog — that re-paints old-ticket joins on a
+ * brand-new Connecting session after hi. */
 function replayVisitorJoinFrames(ws, uid) {
   if (!ws || ws.readyState !== 1) return;
   const cid = parseInt((ws._lcClaims && ws._lcClaims.conversation_id) || 0, 10) || 0;
-  const keys = ['visitor:' + String(uid || '')];
-  if (cid > 0) keys.push('conv:' + cid);
+  if (cid < 1) return;
+  const list = recentMessageNew.get('conv:' + cid) || [];
   const now = Date.now();
   const seen = {};
-  keys.forEach(function (key) {
-    const list = recentMessageNew.get(key) || [];
-    list.forEach(function (item) {
-      if (!item || !item.raw || (now - (item.ts || 0)) > RECENT_TTL_MS) return;
-      let text = '';
-      try {
-        const parsed = JSON.parse(item.raw);
-        text = String((parsed && parsed.data && parsed.data.message && parsed.data.message.message) || '');
-        const mid = (parsed && parsed.data && parsed.data.message && parsed.data.message.id) || 0;
-        if (mid && seen[mid]) return;
-        if (mid) seen[mid] = 1;
-      } catch (eParse) { return; }
-      if (!/joined the (?:chat|conversation)/i.test(text)) return;
-      try { ws.send(item.raw); } catch (eSend) { /* ignore */ }
-    });
+  list.forEach(function (item) {
+    if (!item || !item.raw || (now - (item.ts || 0)) > RECENT_TTL_MS) return;
+    let text = '';
+    let frameCid = 0;
+    try {
+      const parsed = JSON.parse(item.raw);
+      const data = parsed && parsed.data;
+      text = String((data && data.message && data.message.message) || '');
+      frameCid = parseInt((data && data.conversation_id) || 0, 10) || 0;
+      const mid = (data && data.message && data.message.id) || 0;
+      if (mid && seen[mid]) return;
+      if (mid) seen[mid] = 1;
+    } catch (eParse) { return; }
+    if (frameCid > 0 && frameCid !== cid) return;
+    if (!/joined the (?:chat|conversation)/i.test(text)) return;
+    try { ws.send(item.raw); } catch (eSend) { /* ignore */ }
   });
 }
 

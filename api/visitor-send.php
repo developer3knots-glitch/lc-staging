@@ -159,12 +159,7 @@ try {
                         ]);
                     }
                 }
-                // Soft-continue after close must stay Unassigned — agent Assigns manually.
-                // Auto-assign only for brand-new waiting chats, not visitor reopen.
-                if ($status === 'waiting' && !$publishReopened && function_exists('lc_assign_agent')) {
-                    lc_assign_agent($conversationId);
-                    $status = (string) ($db->query("SELECT status FROM conversations WHERE id = {$conversationId}")->fetchColumn() ?: $status);
-                }
+                // Stay Unassigned / Connecting — agent Assigns manually (no auto-join on visitor hi).
                 if (function_exists('lc_realtime_publish_conversation_event')) {
                     // Refresh status for agents (waiting or auto-assigned active)
                     if (!$publishReopened || $status !== 'waiting') {
@@ -202,10 +197,7 @@ try {
             }
         });
     } else {
-        if ($status === 'waiting' && !$reopened && function_exists('lc_assign_agent')) {
-            lc_assign_agent($conversationId);
-            $status = (string) ($db->query("SELECT status FROM conversations WHERE id = {$conversationId}")->fetchColumn() ?: $status);
-        }
+        // No auto-assign on visitor send — queue stays waiting until agent Assigns.
         if (function_exists('lc_realtime_publish_conversation_event')) {
             if (!$reopened || $status !== 'waiting') {
                 lc_realtime_publish_conversation_event($conversationId, 'conversation.updated', [

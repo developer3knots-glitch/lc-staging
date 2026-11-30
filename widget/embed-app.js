@@ -6828,8 +6828,6 @@ var LC_WIDGET_BUILD = 311;
                 || /reopened this chat/i.test(msgText)
             ));
             // Hard isolate threads: never paint/adopt another conversation's frames.
-            // (force_new left an old Unassigned ticket live — agent join/hi was
-            // stealing the new chat cid and flooding the visitor transcript.)
             if (payloadCid > 0 && myCidNow > 0 && payloadCid !== myCidNow) {
                 return;
             }
@@ -6839,6 +6837,12 @@ var LC_WIDGET_BUILD = 311;
                 try { ensureVisitorConvChannel(); } catch (eSub2) {}
             }
             var mid = parseInt(msg && msg.id, 10) || parseInt(payload && payload.message_id, 10) || 0;
+            // Stale join replay (pre-session watermark) while still Connecting — drop.
+            // Real Assign publishes a new join id after the visitor's hi.
+            if (isJoinOrReopen && isWaitingForAgent && mid > 0
+                && mid <= (ignoreClosedBelowMsgId || 0)) {
+                return;
+            }
             var alreadyPainted = mid > 0 && !!document.querySelector('#lc-panel-messages [data-msg-id="' + mid + '"]');
             // Presence / ops lines are agent-only. They must never reopen a closed chat.
             if (msg && isAdminOnlySystemMessage(msg)) {

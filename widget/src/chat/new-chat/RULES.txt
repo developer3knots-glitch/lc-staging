@@ -12,6 +12,8 @@ Product
    - First visitor message (hi) → force_new creates ONE waiting ticket + Connecting.
    - Server closes prior same-day waiting/active for that visitor (no Unassigned dupes).
    - WS frames from other conversation_ids must never paint or retarget cid.
+   - Connecting stays until agent Assigns — no auto-join on visitor hi
+     (widget-init / visitor-send must not call lc_assign_agent).
 
 2. RESUME (visitor resumes same ticket)
    - Full prior history is shown (including close lines as needed).
