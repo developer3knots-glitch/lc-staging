@@ -45,6 +45,12 @@
             return;
         }
         if (shouldSkipStaleCloseSystemMessage(m)) return;
+        // Fresh new chat: never paint prior close lines into the blank transcript.
+        if (typeof isFreshNewChatSession === 'function' && isFreshNewChatSession()
+            && m.sender_type === 'system' && typeof isTranscriptCloseSystemMessage === 'function'
+            && isTranscriptCloseSystemMessage(m.message || '') && !m._idlePreview) {
+            return;
+        }
         // Never show ticket / internal transfer notes to the visitor
         if (m.sender_type === 'system' && /transferred this chat/i.test(String(m.message || ''))) {
             var transferText = String(m.message || '').trim();

@@ -30,6 +30,7 @@
                 return;
             }
             pendingResumeConvId = null;
+            var freshNewPre = !!forceNewChat;
             forceNewChat = false;
             if (visitorHasKnownIdentity()) serverIdentityComplete = true;
             hideTeaser(true);
@@ -53,7 +54,7 @@
             if (awayPanel) awayPanel.classList.remove('is-away');
             try { sessionStorage.removeItem(AWAY_THANKS_KEY); } catch (eThanksClr) {}
             showChatView();
-            handleChatStarted(data, { keepMessages: false });
+            handleChatStarted(data, { keepMessages: false, freshNewChat: freshNewPre });
         })
         .catch(function () {
             chatInitInFlight = false;

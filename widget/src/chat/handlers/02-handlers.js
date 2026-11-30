@@ -120,6 +120,9 @@
     }
 
     function handleVisitorConversationUpdated(payload) {
+        if (typeof shouldBlockLegacyChatFrame === 'function' && shouldBlockLegacyChatFrame(payload)) {
+            return;
+        }
         if (forceNewChat && (parseInt(conversationId, 10) || 0) < 1) {
             return;
         }

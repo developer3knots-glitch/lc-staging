@@ -4,8 +4,10 @@
  */
     function handleVisitorMessageNew(payload) {
         try {
-            // Fresh composer has no conversation yet. Old close frames must not
-            // adopt the previous ticket or pull Thanks back over the composer.
+            // Fresh new-chat session: never adopt prior-ticket close/history frames.
+            if (typeof shouldBlockLegacyChatFrame === 'function' && shouldBlockLegacyChatFrame(payload)) {
+                return;
+            }
             if (forceNewChat && (parseInt(conversationId, 10) || 0) < 1) {
                 return;
             }

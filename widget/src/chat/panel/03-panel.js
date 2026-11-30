@@ -106,8 +106,18 @@
             || ticketResumeAwaitingAgent
             || true
         );
+        var freshNewChat = !!options.freshNewChat;
         var bootMsgs = Array.isArray(data.messages) ? data.messages : [];
-        if (bootMsgs.length) {
+        if (freshNewChat) {
+            // New chat: never seed prior close/history — welcome or empty only.
+            if (!options.keepMessages) {
+                try { paintFreshNewChatTranscript(); } catch (eFresh) { wipeNewChatTranscript(); }
+            } else {
+                try { dropTranscriptCloseLines({ onlyStale: false }); } catch (eDropFresh) {}
+            }
+            pendingHistoryWipe = false;
+            fullHistoryMode = false;
+        } else if (bootMsgs.length) {
             bootMsgs.forEach(function (m) {
                 try {
                     appendMessage(m, { suppressAgentState: bootSuppressAgent });
@@ -122,7 +132,7 @@
             }
         }
 
-        var isResume = !!(options.resumeConversationId);
+        var isResume = !!(options.resumeConversationId) && !freshNewChat;
         if (isResume && transcriptHasBubbles()) {
             // Same-IP / refresh resume often seeds bubbles — still apply waiting chrome.
             hideChatLoading();
@@ -168,11 +178,16 @@
             }
         }
         resetVisitorPollTimers();
-        pollMessages(true, function () {
-            if (isResume || chatHistoryLoading) {
-                hideChatLoading();
-            }
-        });
+        // Fresh new chat: WS-only after init — do not HTTP-poll prior ticket history.
+        if (!freshNewChat) {
+            pollMessages(true, function () {
+                if (isResume || chatHistoryLoading) {
+                    hideChatLoading();
+                }
+            });
+        } else {
+            hideChatLoading();
+        }
         startLiveMessageSync();
         var seedToken = data.realtime_token || '';
         loadRealtimeScript(function () {

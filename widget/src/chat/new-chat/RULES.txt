@@ -1,0 +1,28 @@
+LC widget — New chat / Resume / History rules
+==============================================
+
+Product
+-------
+1. NEW CHAT (visitor closed → Start new chat / fresh composer)
+   - Transcript is blank for the new session.
+   - Never show prior "Visitor closed the live chat" (or other old close lines).
+   - If brand welcome / new-chat message is ON → show that preview only.
+   - If OFF → empty transcript + compose ready.
+   - History from the previous ticket must NOT load.
+
+2. RESUME (visitor resumes same ticket)
+   - Full prior history is shown (including close lines as needed).
+
+3. AGENT REOPEN
+   - Full prior history is shown for that conversation.
+
+4. History for a new chat starts only from messages created after the new
+   session begins (first send / new conversation_id).
+
+Engineering
+-----------
+- Feature files live under widget/src/chat/new-chat/
+- Max ~200 lines per file
+- WebSocket-first for live frames; do not add inbox/message polling
+- forceNewChat + no conversationId = block legacy close/history frames
+- Zero tolerance: no new server-load loops for this feature

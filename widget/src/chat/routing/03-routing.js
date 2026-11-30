@@ -95,9 +95,10 @@
             }
             hideTeaser(true);
             clearIdleWelcomePreview();
+            var freshNew = !!forceNewChat;
             forceNewChat = false;
             // Keep optimistic bubble; Connecting stays until agent joins
-            handleChatStarted(data, { keepMessages: !!firstMsg });
+            handleChatStarted(data, { keepMessages: !!firstMsg, freshNewChat: freshNew });
             if (tempId && (data.status === 'waiting' || !data.agent)) {
                 setWaitingState(true);
                 updateStatus('Connecting to live agent...', agentsOnline > 0);

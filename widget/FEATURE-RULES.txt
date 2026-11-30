@@ -1,0 +1,24 @@
+LC Widget — Engineering / product rules
+=======================================
+
+1. Feature folders
+   - Each feature lives under widget/src/<area>/<feature>/
+   - Example: widget/src/chat/new-chat/
+
+2. File size
+   - Prefer ≤200 lines per source file
+   - Split into 01- / 02- parts when growing
+
+3. Transport
+   - WebSocket-first for live visitor ↔ agent events
+   - Zero tolerance for new polling loops or server-load busywork
+   - HTTP only for: boot/settings, one-shot history seed when WS cannot,
+     beacon presence on unload, intentional visitor actions (send/close/react)
+
+4. New chat vs Resume vs Agent reopen
+   - See widget/src/chat/new-chat/RULES.txt
+
+5. Build
+   - Edit modules under widget/src/
+   - Register in widget/src/modules.json
+   - Run: node widget/build.mjs

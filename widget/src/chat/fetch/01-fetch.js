@@ -24,6 +24,11 @@
     }
 
     function pollMessages(isHistoryLoad, done) {
+        // Fresh new-chat session: never HTTP-load prior ticket history.
+        if (typeof shouldBlockLegacyHistoryLoad === 'function' && shouldBlockLegacyHistoryLoad()) {
+            if (typeof done === 'function') done();
+            return;
+        }
         if (!conversationId) {
             if (typeof done === 'function') done();
             return;
