@@ -74,6 +74,13 @@
 
         var next = String(presence.status || '').toLowerCase();
         var leftNow = next === 'left' || presence.left_site === true || presence.left_site === 1 || presence.left_site === '1';
+        // Stale clients may send minimized while the tab is hidden — Tab wins.
+        var pageHidden = presence.page_visible === false || presence.page_visible === 0 || presence.page_visible === '0';
+        if (!leftNow && pageHidden && (next === 'minimized' || next === 'active')) {
+            next = 'away';
+            presence.status = 'away';
+            presence.label = 'Tab';
+        }
         // Minimized only when status says so (or Active with widget_open false).
         // Never collapse Tab/Away into Minimized — that hid realtime tab switches.
         var panelClosed = !leftNow && next !== 'away' && (next === 'minimized' || (next === 'active' && presence.widget_open === false));

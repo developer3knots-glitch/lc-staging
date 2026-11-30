@@ -174,7 +174,7 @@
 
         /**
          * Map fields → one of: active | minimized | away | left.
-         * Minimized never becomes Tab just because the tab is hidden.
+         * Tab hide wins over Minimized (launcher + background tab → Tab), same as PHP.
          */
         function localPresencePayload(fields, ts) {
             fields = fields || engagementFields();

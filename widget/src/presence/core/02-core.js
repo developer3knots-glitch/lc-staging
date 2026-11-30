@@ -2,23 +2,15 @@
             if (fields.left_site || force === 'left' || force === 'tab_closed' || force === 'site_left') {
                 status = 'left';
                 label = 'Left website';
-            } else if (force === 'away' || force === 'tab') {
+            } else if (force === 'away' || force === 'tab' || tabHidden) {
                 status = 'away';
                 label = 'Tab';
             } else if (force === 'minimized' || !fields.chat_open) {
                 status = 'minimized';
                 label = 'Chat minimized';
-            } else if (force === 'active') {
-                if (tabHidden) {
-                    status = 'away';
-                    label = 'Tab';
-                } else {
-                    status = 'active';
-                    label = 'Active';
-                }
-            } else if (tabHidden) {
-                status = 'away';
-                label = 'Tab';
+            } else if (force === 'active' || fields.chat_open) {
+                status = 'active';
+                label = 'Active';
             }
 
             return {

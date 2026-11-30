@@ -23,9 +23,16 @@
      */
     function emitPresenceMinimized(forceSend) {
         if (siteLeaveSent) return;
+        // Background tab owns Tab — do not stomp with Minimized.
+        if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+            if (typeof emitPresenceTabChange === 'function') {
+                emitPresenceTabChange(forceSend);
+                return;
+            }
+        }
         reportEngagementPresence(false, forceSend !== false, {
             chat_open: 0,
-            page_visible: (typeof document !== 'undefined' && document.visibilityState === 'hidden') ? 0 : 1,
+            page_visible: 1,
             force_status: 'minimized'
         });
     }
@@ -130,10 +137,14 @@
             if (epoch !== presenceEpoch) return;
             if (siteLeaveSent) return;
             if (isChatPanelOpen()) return;
-            // No force_status here — avoids duplicate "Visitor minimized…" transcript lines.
+            if (document.visibilityState === 'hidden') {
+                if (typeof emitPresenceTabChange === 'function') emitPresenceTabChange(true);
+                return;
+            }
+            // No force_status — avoids duplicate "Visitor minimized…" transcript lines.
             reportEngagementPresence(false, true, {
                 chat_open: 0,
-                page_visible: document.visibilityState === 'hidden' ? 0 : 1
+                page_visible: 1
             });
         }
         minimizeReassertTimers.push(setTimeout(reassertMin, 0));

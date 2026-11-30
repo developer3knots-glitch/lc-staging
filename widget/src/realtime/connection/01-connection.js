@@ -151,11 +151,23 @@
         } else {
             reportEngagementPresence(false, true);
         }
-        // Staff open/supervise → Node presence.refresh → re-emit live Active/Tab/Minimized
+        // Staff open/supervise → Node presence.refresh → re-emit correct live status
         if (client && !client._lcPresenceRefreshBound && typeof client.on === 'function') {
             client._lcPresenceRefreshBound = true;
             client.on('presence.refresh', function () {
-                try { reportEngagementPresence(false, true); } catch (eRef) {}
+                try {
+                    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+                        if (typeof emitPresenceTabChange === 'function') emitPresenceTabChange(true);
+                        return;
+                    }
+                    if (typeof isChatPanelOpen === 'function' && isChatPanelOpen()) {
+                        if (typeof emitPresenceActive === 'function') emitPresenceActive(true);
+                        else reportEngagementPresence(false, true);
+                        return;
+                    }
+                    if (typeof emitPresenceMinimized === 'function') emitPresenceMinimized(true);
+                    else reportEngagementPresence(false, true);
+                } catch (eRef) {}
             });
         }
         // Self-test + keepalive: server flushes pending message.new on visitor traffic

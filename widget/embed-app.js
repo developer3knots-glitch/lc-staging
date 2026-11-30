@@ -620,7 +620,7 @@ var LC_WIDGET_BUILD = 311;
 
         /**
          * Map fields → one of: active | minimized | away | left.
-         * Minimized never becomes Tab just because the tab is hidden.
+         * Tab hide wins over Minimized (launcher + background tab → Tab), same as PHP.
          */
         function localPresencePayload(fields, ts) {
             fields = fields || engagementFields();
@@ -634,23 +634,15 @@ var LC_WIDGET_BUILD = 311;
             if (fields.left_site || force === 'left' || force === 'tab_closed' || force === 'site_left') {
                 status = 'left';
                 label = 'Left website';
-            } else if (force === 'away' || force === 'tab') {
+            } else if (force === 'away' || force === 'tab' || tabHidden) {
                 status = 'away';
                 label = 'Tab';
             } else if (force === 'minimized' || !fields.chat_open) {
                 status = 'minimized';
                 label = 'Chat minimized';
-            } else if (force === 'active') {
-                if (tabHidden) {
-                    status = 'away';
-                    label = 'Tab';
-                } else {
-                    status = 'active';
-                    label = 'Active';
-                }
-            } else if (tabHidden) {
-                status = 'away';
-                label = 'Tab';
+            } else if (force === 'active' || fields.chat_open) {
+                status = 'active';
+                label = 'Active';
             }
 
             return {
@@ -1090,9 +1082,16 @@ var LC_WIDGET_BUILD = 311;
      */
     function emitPresenceMinimized(forceSend) {
         if (siteLeaveSent) return;
+        // Background tab owns Tab — do not stomp with Minimized.
+        if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+            if (typeof emitPresenceTabChange === 'function') {
+                emitPresenceTabChange(forceSend);
+                return;
+            }
+        }
         reportEngagementPresence(false, forceSend !== false, {
             chat_open: 0,
-            page_visible: (typeof document !== 'undefined' && document.visibilityState === 'hidden') ? 0 : 1,
+            page_visible: 1,
             force_status: 'minimized'
         });
     }
@@ -1197,10 +1196,14 @@ var LC_WIDGET_BUILD = 311;
             if (epoch !== presenceEpoch) return;
             if (siteLeaveSent) return;
             if (isChatPanelOpen()) return;
-            // No force_status here — avoids duplicate "Visitor minimized…" transcript lines.
+            if (document.visibilityState === 'hidden') {
+                if (typeof emitPresenceTabChange === 'function') emitPresenceTabChange(true);
+                return;
+            }
+            // No force_status — avoids duplicate "Visitor minimized…" transcript lines.
             reportEngagementPresence(false, true, {
                 chat_open: 0,
-                page_visible: document.visibilityState === 'hidden' ? 0 : 1
+                page_visible: 1
             });
         }
         minimizeReassertTimers.push(setTimeout(reassertMin, 0));
@@ -3943,11 +3946,23 @@ var LC_WIDGET_BUILD = 311;
         } else {
             reportEngagementPresence(false, true);
         }
-        // Staff open/supervise → Node presence.refresh → re-emit live Active/Tab/Minimized
+        // Staff open/supervise → Node presence.refresh → re-emit correct live status
         if (client && !client._lcPresenceRefreshBound && typeof client.on === 'function') {
             client._lcPresenceRefreshBound = true;
             client.on('presence.refresh', function () {
-                try { reportEngagementPresence(false, true); } catch (eRef) {}
+                try {
+                    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+                        if (typeof emitPresenceTabChange === 'function') emitPresenceTabChange(true);
+                        return;
+                    }
+                    if (typeof isChatPanelOpen === 'function' && isChatPanelOpen()) {
+                        if (typeof emitPresenceActive === 'function') emitPresenceActive(true);
+                        else reportEngagementPresence(false, true);
+                        return;
+                    }
+                    if (typeof emitPresenceMinimized === 'function') emitPresenceMinimized(true);
+                    else reportEngagementPresence(false, true);
+                } catch (eRef) {}
             });
         }
         // Self-test + keepalive: server flushes pending message.new on visitor traffic
